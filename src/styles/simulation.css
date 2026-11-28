@@ -1,13 +1,19 @@
 .app {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: stretch;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns:
+    minmax(260px, 320px)
+    minmax(0, 1fr);
 
-  width: min(var(--layout-content-width), var(--layout-content-max-width));
-  margin: clamp(1.5rem, 3vw, 2.5rem) auto clamp(2.5rem, 5vw, 4.5rem);
-  padding-block: clamp(1.25rem, 3vw, 2.25rem);
-  border-block: 0.0625rem solid var(--border);
+  gap: 2rem;
+
+  width: min(1000px, calc(100% - 3rem));
+
+  margin: 1.5rem auto;
+
+  padding-top: 2rem;
+  padding-right: 0;
+  padding-bottom: 4rem;
+  padding-left: 0;
 }
 
 .pedal-panel {
@@ -15,15 +21,20 @@
   flex-direction: column;
   gap: 0.5rem;
 
-  min-width: 0;
+  min-height: auto;
+  padding: 1.5rem;
+
 }
 
 .visualization-panel {
-  display: grid;
-  grid-template-rows: auto 1fr;
+  position: relative;
+
   min-width: 0;
-  padding-inline-start: clamp(1.5rem, 4vw, 3rem);
-  border-inline-start: 0.0625rem solid var(--border);
+  padding: 1.5rem;
+
+  border-radius: 0;
+
+  box-shadow: none;
 }
 
 .pedal-product-name {
@@ -53,6 +64,10 @@
   font-size: clamp(1.25rem, 3vw, 1.8rem);
   font-weight: 400;
   letter-spacing: 0.02em;
+}
+
+.pedal-header {
+  padding-top: 1.5rem;
 }
 
 .control {
@@ -85,7 +100,7 @@
   min-width: 3.5rem;
   padding: 0.35rem 0.6rem;
 
-  border: 0.0625rem solid var(--border);
+  border: 1px solid var(--border);
   border-radius: 0.5rem;
 
   color: var(--accent);
@@ -136,8 +151,8 @@
   margin: 0;
   padding: 0;
 
-  border: 0.125rem solid var(--text);
-  border-radius: 62.4375rem;
+  border: 2px solid var(--text);
+  border-radius: 999px;
 
   background-color: var(--control-surface);
 
@@ -178,8 +193,8 @@
 }
 
 .control--horizontal > input[type="checkbox"]:focus-visible {
-  outline: 0.125rem solid var(--text);
-  outline-offset: 0.1875rem;
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
 }
 
 input[type="range"] {
@@ -189,78 +204,81 @@ input[type="range"] {
   -webkit-appearance: none;
 
   width: 100%;
-  height: 1.5rem;
+  height: 2px;
   margin: 0;
-  border-block: 0.6875rem solid transparent;
 
-  border-radius: 62.4375rem;
+  border-radius: 999px;
 
   background:
     linear-gradient(
       to right,
       var(--range-accent, var(--text)) 0%,
       var(--range-accent, var(--text)) var(--range-percentage),
-      rgb(var(--text-rgb) / 50%)
+      rgb(var(--text-rgb) / 30%)
         var(--range-percentage),
-      rgb(var(--text-rgb) / 50%) 100%
+      rgb(var(--text-rgb) / 30%) 100%
     );
-  background-clip: padding-box;
 
   cursor: pointer;
 }
 
 input[type="range"]::-webkit-slider-runnable-track {
-  height: 0.125rem;
+  height: 2px;
 
   background: transparent;
 
-  border-radius: 62.4375rem;
+  border-radius: 999px;
 }
 
 input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
 
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-top: -0.3125rem;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
 
-  border: 0.0625rem solid var(--range-accent, var(--text));
+  border: 1px solid var(--range-accent, var(--text));
   border-radius: 50%;
 
   background: var(--range-accent, var(--text));
 }
 
 input[type="range"]::-moz-range-track {
-  height: 0.125rem;
+  height: 2px;
 
   background:
-    rgb(var(--text-rgb) / 50%);
+    rgb(var(--text-rgb) / 30%);
 
-  border-radius: 62.4375rem;
+  border-radius: 999px;
 }
 
 input[type="range"]::-moz-range-progress {
-  height: 0.125rem;
+  height: 2px;
 
   background: var(--range-accent, var(--text));
 
-  border-radius: 62.4375rem;
+  border-radius: 999px;
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 0.75rem;
-  height: 0.75rem;
+  width: 12px;
+  height: 12px;
 
-  border: 0.0625rem solid var(--range-accent, var(--text));
+  border: 1px solid var(--range-accent, var(--text));
   border-radius: 50%;
 
   background: var(--range-accent, var(--text));
 }
 
 input[type="range"]:focus-visible {
-  outline: 0.0625rem solid var(--text);
-  outline-offset: 0.125rem;
+  outline: none;
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb,
+input[type="range"]:focus-visible::-moz-range-thumb {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
 }
 
 
@@ -272,7 +290,7 @@ input[type="range"]:focus-visible {
   min-width: 5.5rem;
   padding: 0.65rem 0.8rem;
 
-  border: 0.0625rem solid var(--border);
+  border: 1px solid var(--border);
   border-radius: 0.65rem;
 
   background:
@@ -300,7 +318,7 @@ input[type="range"]:focus-visible {
 }
 
 .expression-pedal-illustration {
-  width: min(100%, 47.5rem);
+  width: min(100%, 760px);
   margin: 0 auto;
 }
 
@@ -350,8 +368,8 @@ input[type="range"]:focus-visible {
 .expression-pedal-illustration__brand {
   fill: var(--muted);
   font-family: "Times New Roman", Times, serif;
-  font-size: 0.9375rem;
-  letter-spacing: 0.1875rem;
+  font-size: 15px;
+  letter-spacing: 3px;
 }
 
 .expression-pedal-illustration__ground {
@@ -410,7 +428,6 @@ input[type="range"]:focus-visible {
 .input-source-option {
   display: inline-flex;
   align-items: center;
-  min-height: 1.5rem;
   gap: 0.45rem;
 
   color:
@@ -440,7 +457,7 @@ input[type="range"]:focus-visible {
   gap: 0.65rem;
 
   border:
-    0.09375rem solid rgb(var(--text-rgb) / 75%);
+    1.5px solid rgb(var(--text-rgb) / 75%);
 }
 
 .input-source-option span {
@@ -530,7 +547,7 @@ input[type="range"]:focus-visible {
   height: 1.2rem;
   margin: 0;
 
-  border: 0.125rem solid var(--text);
+  border: 2px solid var(--text);
   border-radius: 50%;
 
   background: var(--background);
@@ -549,12 +566,74 @@ input[type="range"]:focus-visible {
 }
 
 #simulation {
-  padding-block: clamp(2.5rem, 5vw, 4.5rem) 0;
+  padding-block:
+    clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .simulation-showcase-start {
   border-top:
-    0.0625rem solid rgb(var(--text-rgb) / 12.16%);
+    1px solid rgb(var(--text-rgb) / 12.16%);
+}
+
+.simulation-showcase-end::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 0;
+
+  width: 100vw;
+  height: 1px;
+
+  transform: translateX(-50%);
+
+  background:
+    rgb(var(--text-rgb) / 12.16%);
+}
+
+@media (max-width: 1180px) {
+  .visualization-panel {
+    border-left: none;
+  }
+
+  .control {
+    margin-top: 0;
+  }
+
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .pedal-panel {
+    min-height: auto;
+    padding: 1.25rem;
+  }
+
+  .visualization-header {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 500px) {
+  .app {
+    width: min(100% - 1rem, 1280px);
+    padding: 0.5rem 0;
+  }
+
+  .pedal-panel,
+  .visualization-panel {
+    padding: 1.25rem;
+    border-radius: 1rem;
+  }
+
+  .live-values {
+    width: 100%;
+  }
+
+  .live-values div {
+    flex: 1;
+  }
 }
 
 @media (max-width: 600px) {
@@ -567,6 +646,19 @@ input[type="range"]:focus-visible {
     flex-wrap: wrap;
   }
   
+}
+/* Simulation layout: input and controls together, illustration on the right. */
+.app {
+  grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  align-items: start;
+}
+.pedal-panel,
+.visualization-panel {
+  padding: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+.pedal-header {
+  padding-top: 0;
 }
 .pedal-product-name {
   margin-bottom: 1.3rem;
@@ -595,7 +687,7 @@ input[type="range"]:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  border-top: 0.0625rem solid var(--border);
+  border-top: 1px solid var(--border);
   padding-top: 1rem;
 }
 .pedal-panel .control {
@@ -603,19 +695,23 @@ input[type="range"]:focus-visible {
   margin-bottom: 0.7rem;
 }
 .visualization-header {
-  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: clamp(2rem, 5vw, 4rem);
 }
 .visualization-header h3 {
   max-width: none;
   font-size: clamp(1.3rem, 2.4vw, 1.85rem);
 }
 .expression-pedal-stage {
-  align-self: center;
   width: 100%;
+  padding-block: 0.5rem 1rem;
+}
+.expression-pedal-illustration {
+  width: 100%;
+  max-width: 580px;
 }
 .expression-position-meter {
   position: relative;
-  height: 0.125rem;
+  height: 2px;
   margin-top: 0.9rem;
   background: var(--border);
   overflow: visible;
@@ -627,16 +723,13 @@ input[type="range"]:focus-visible {
   background: var(--tertiary);
   transition: width 80ms linear;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .app {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
+    gap: 1.25rem;
   }
   .visualization-panel {
-    padding-inline-start: 0;
-    padding-block-start: 1.5rem;
-    border-inline-start: 0;
-    border-block-start: 0.0625rem solid var(--border);
+    padding-top: 0;
   }
   .visualization-header {
     margin-bottom: 1.5rem;

@@ -19,9 +19,9 @@
     );
 
   border-bottom:
-    0.0625rem solid rgb(var(--text-rgb) / 18%);
+    1px solid rgb(var(--text-rgb) / 18%);
 
-  backdrop-filter: blur(0.75rem);
+  backdrop-filter: blur(12px);
 }
 
 .site-header-brand {
@@ -93,7 +93,7 @@
   bottom: 0;
   left: 0;
 
-  height: 0.0625rem;
+  height: 1px;
 
   background: currentColor;
 
@@ -116,7 +116,7 @@
 
 .site-header-navigation a:focus-visible,
 .site-header-brand:focus-visible {
-  outline: 0.0625rem solid var(--text);
+  outline: 1px solid var(--text);
   outline-offset: 0.4rem;
 }
 
@@ -133,7 +133,7 @@
 
   border: 0;
   border-left:
-    0.0625rem solid rgb(var(--text-rgb) / 18%);
+    1px solid rgb(var(--text-rgb) / 18%);
 
   background: transparent;
 
@@ -166,7 +166,7 @@
 }
 
 .site-header-cart:focus-visible {
-  outline: 0.0625rem solid var(--text);
+  outline: 1px solid var(--text);
   outline-offset: 0.4rem;
 }
 
@@ -203,7 +203,7 @@
 }
 
 .site-header-theme-toggle:focus-visible {
-  outline: 0.0625rem solid var(--text);
+  outline: 1px solid var(--text);
   outline-offset: 0.25rem;
 }
 
@@ -263,7 +263,7 @@
 }
 
 .site-header-menu-toggle:focus-visible {
-  outline: 0.0625rem solid var(--text);
+  outline: 1px solid var(--text);
   outline-offset: 0.25rem;
 }
 
@@ -271,7 +271,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.25rem;
+  gap: 4px;
 
   width: 1.3rem;
 }
@@ -280,7 +280,7 @@
   display: block;
 
   width: 100%;
-  height: 0.0625rem;
+  height: 1px;
 
   background: currentColor;
 
@@ -294,7 +294,7 @@
 
 /* Mobile */
 
-@media (max-width: 1360px) {
+@media (max-width: 900px) {
 
     
 .site-header--legal
@@ -328,16 +328,10 @@
     display: inline-flex;
   }
 
-  .has-js .site-header:not(.site-header--legal) {
-    grid-template-rows: minmax(2.5rem, auto);
-  }
-
   .site-header-navigation {
     grid-column: 1 / -1;
 
     width: 100%;
-    max-block-size: calc(100dvh - 5rem);
-    overflow-y: auto;
 
     flex-direction: column;
     align-items: stretch;
@@ -349,10 +343,6 @@
 
   .site-header.has-mobile-menu
   .site-header-navigation {
-    display: none;
-  }
-
-  .has-js .site-header:not(.is-menu-open) #site-header-navigation {
     display: none;
   }
 
@@ -380,7 +370,7 @@
   .site-header.is-menu-open
   .site-header-menu-icon span:nth-child(1) {
     transform:
-      translateY(0.3125rem)
+      translateY(5px)
       rotate(45deg);
   }
 
@@ -392,7 +382,7 @@
   .site-header.is-menu-open
   .site-header-menu-icon span:nth-child(3) {
     transform:
-      translateY(-0.3125rem)
+      translateY(-5px)
       rotate(-45deg);
   }
 }

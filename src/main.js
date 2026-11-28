@@ -33,13 +33,9 @@ import {
   initializeThemeToggle,
 } from "./theme.js";
 
-import { initializeProductGallery } from './product-gallery.js';
-import { initializeModelControls } from './model-controls.js';
-import { initializeRotaryControls } from './rotary-controls.js';
+import "@google/model-viewer";
 
 initializeDemoCarousel();
-initializeProductGallery();
-initializeModelControls();
 
 initializeMobileMenu();
 
@@ -54,16 +50,19 @@ initializeRevealSections();
 
 pedalSimulation.render();
 
-initializeRangeFills();
-initializeRotaryControls();
-
-import './studio-preview.js';
-
 initializeSectionParticles()
-  .then(() => updateParticleWobble(pedalSimulation.getCurrentOutput()))
-  .catch(error => console.error('Particle initialization failed:', error));
-import './editorial-motion.js';
+  .then(() => {
+    updateParticleWobble(
+      pedalSimulation.getCurrentOutput(),
+    );
+  })
+  .catch((error) => {
+    console.error(
+      "Section particles could not be initialized:",
+      error,
+    );
+  });
 
-import './application-visuals.js';
+pedalSimulation.start();
 
-import './hold-input.js';
+initializeRangeFills();

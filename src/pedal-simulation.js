@@ -75,8 +75,8 @@ export function createPedalSimulation() {
   const currentOutputValue =
     document.querySelector('#current-output');
 
-  const inputMeterFill = document.querySelector('#expression-input-fill');
-  const motionPlate = document.querySelector('#expression-motion-plate');
+  const pedalTreadle =
+    document.querySelector('#expression-pedal-treadle');
 
   const positionMeterMaximum =
     document.querySelector('#expression-position-meter-maximum');
@@ -90,9 +90,7 @@ export function createPedalSimulation() {
   const liveAudioStatus =
     document.querySelector('#live-audio-status');
 
-  const liveAudioAnnouncement = document.querySelector('#live-audio-announcement');
   const liveAudioMessages = {
-    listening: liveAudioStatus?.textContent.trim(),
     requesting:
       liveAudioInfo?.dataset.requesting,
 
@@ -121,6 +119,7 @@ export function createPedalSimulation() {
     || !invertInput
     || !currentInputValue
     || !currentOutputValue
+    || !pedalTreadle
     || !liveAudioInfo
     || !liveAudioStatus
   ) {
@@ -137,18 +136,22 @@ export function createPedalSimulation() {
     };
   }
 
-  let outputFrame = null;
-  let previousFrameTime = null;
-
   function updateTargetOutput() {
-    state.targetOutput = calculateOutput(state.input, getSettings());
-    scheduleOutput();
-  }
+    state.targetOutput =
+      calculateOutput(
+        state.input,
+        getSettings(),
+      );
+      if (positionMeterMaximum) {
+  const maximumOutput = calculateOutput(
+    1,
+    getSettings(),
+  );
 
-  function scheduleOutput() {
-    if (outputFrame === null && Math.abs(state.targetOutput - state.currentOutput) > 0.0001) {
-      outputFrame = requestAnimationFrame(animateOutput);
-    }
+  const percentage = maximumOutput / 5 * 100;
+
+  positionMeterMaximum.style.width = `${percentage}%`;
+}
   }
 
   updateTargetOutput();
@@ -157,10 +160,6 @@ export function createPedalSimulation() {
     state.targetOutput;
 
   function renderControls() {
-    if (positionMeterMaximum) {
-      const percentage = calculateOutput(1, getSettings()) / 5 * 100;
-      positionMeterMaximum.style.width = `${percentage}%`;
-    }
     baseValue.textContent =
       state.base.toFixed(2);
 
@@ -195,15 +194,27 @@ export function createPedalSimulation() {
 
     currentInputValue.textContent =
       state.input.toFixed(2);
-    if (inputMeterFill) inputMeterFill.style.width = `${Math.max(0, Math.min(1, state.input)) * 100}%`;
 
     inputLevelInput.value =
       String(state.input);
   }
 
-function renderExpressionPosition() {
-  const position = Math.max(0, Math.min(1, state.currentOutput / 5));
-  if (motionPlate) motionPlate.setAttribute('transform', `rotate(${(12 * (1 - position)).toFixed(2)} 365 155)`);
+function renderPedalPosition() {
+  if (!pedalTreadle) return;
+
+
+  const position = Math.max(
+    0,
+    Math.min(1, state.currentOutput / 5),
+  );
+
+
+  const angle = 3 - position * 13;
+  pedalTreadle.setAttribute(
+    'transform',
+    `rotate(${angle.toFixed(2)} 440 207)`,
+  );
+
   if (positionMeter && positionMeterFill) {
     const percentage = position * 100;
     positionMeterFill.style.width = `${percentage}%`;
@@ -215,7 +226,7 @@ function renderExpressionPosition() {
     currentOutputValue.textContent =
       state.currentOutput.toFixed(2);
 
-    renderExpressionPosition();
+    renderPedalPosition();
   }
 
   function render() {
@@ -262,8 +273,12 @@ function renderExpressionPosition() {
     return operationPromise;
   }
 
+  let previousFrameTime = null;
+
   function animateOutput(frameTime) {
-    outputFrame = null;
+    requestAnimationFrame(
+      animateOutput,
+    );
 
     if (previousFrameTime === null) {
       previousFrameTime = frameTime;
@@ -283,7 +298,6 @@ function renderExpressionPosition() {
       - state.currentOutput;
 
     if (Math.abs(difference) <= 0.0001) {
-      previousFrameTime = null;
       return;
     }
 
@@ -325,20 +339,23 @@ function renderExpressionPosition() {
         error,
       );
     }
-
-    scheduleOutput();
-    if (outputFrame === null) previousFrameTime = null;
   }
 
-  function showLiveAudioInfo(message = liveAudioMessages.listening) {
+  function showLiveAudioInfo(message = '') {
     liveAudioInfo.hidden = false;
-    liveAudioStatus.textContent = message;
-    if (liveAudioAnnouncement) liveAudioAnnouncement.textContent = message;
+
+    if (message) {
+      liveAudioStatus.textContent =
+        message;
+
+      liveAudioStatus.hidden = false;
+    } else {
+      liveAudioStatus.hidden = true;
+    }
   }
 
   function hideLiveAudioInfo() {
     liveAudioInfo.hidden = true;
-    if (liveAudioAnnouncement) liveAudioAnnouncement.textContent = '';
   }
 
   inputSourceInputs.forEach(input => {
@@ -559,6 +576,12 @@ function renderExpressionPosition() {
 
   return {
     render,
+
+    start() {
+      requestAnimationFrame(
+        animateOutput,
+      );
+    },
 
     getCurrentOutput() {
       return state.currentOutput;

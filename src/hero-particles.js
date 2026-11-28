@@ -17,9 +17,6 @@ const particleWobbleFactors =
 let particlesEngineReady = false;
 let themeObserver = null;
 let lastKnownOutput = 0;
-let motionEnabled = true;
-const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-let motionUpdate = Promise.resolve();
 
 function getParticleColor() {
   const rootStyles =
@@ -133,7 +130,7 @@ function createParticleOptions() {
       },
 
       number: {
-        value: 30,
+        value: 25,
 
         density: {
           enable: true,
@@ -144,8 +141,8 @@ function createParticleOptions() {
 
       opacity: {
         value: {
-          min: isLightMode ? 0.4 : 0.25,
-          max: isLightMode ? 0.85 : 0.7,
+          min: isLightMode ? 0.25 : 0.1,
+          max: isLightMode ? 0.65 : 0.45,
         },
         animation: {
           enable: true,
@@ -200,8 +197,7 @@ async function initializeParticles(containerId) {
     });
 
   if (container) {
-    if (!motionEnabled || motionPreference.matches) container.destroy();
-    else particleContainers.push(container);
+    particleContainers.push(container);
   }
 }
 async function initializeAllParticleContainers() {
@@ -246,47 +242,42 @@ function initializeThemeObserver() {
 
 
 export async function initializeSectionParticles() {
-  const toggle = document.querySelector("[data-particle-motion]");
-  toggle?.addEventListener("click", () => {
-    motionEnabled = !motionEnabled;
-    toggle.setAttribute("aria-pressed", String(motionEnabled));
-    synchronizeMotion().catch(reportMotionError);
-  });
+  const prefersReducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-  motionPreference.addEventListener("change", () => {
-    if (toggle) toggle.hidden = motionPreference.matches;
-    synchronizeMotion().catch(reportMotionError);
-  });
-  await synchronizeMotion();
-  if (toggle) toggle.hidden = motionPreference.matches;
-}
-
-function reportMotionError(error) {
-  console.error("Section particles could not be refreshed:", error);
-}
-
-function synchronizeMotion() {
-  motionUpdate = motionUpdate.catch(() => {}).then(async () => {
-    if (!motionEnabled || motionPreference.matches) {
-      clearParticleContainers();
-      return;
-    }
-    if (!particlesEngineReady) {
-      await loadSlim(tsParticles);
-      await loadWobbleUpdater(tsParticles);
-      particlesEngineReady = true;
-    }
-    initializeThemeObserver();
-    if (motionEnabled && !motionPreference.matches) await initializeAllParticleContainers();
-  });
-  return motionUpdate;
-}
-
-export function refreshSectionParticles() {
-  if (!motionEnabled || motionPreference.matches || !particlesEngineReady) {
-    return Promise.resolve();
+  if (prefersReducedMotion) {
+    return;
   }
-  return synchronizeMotion();
+
+  if (!particlesEngineReady) {
+    await loadSlim(tsParticles);
+    await loadWobbleUpdater(tsParticles);
+
+    particlesEngineReady = true;
+  }
+
+  initializeThemeObserver();
+
+  await initializeAllParticleContainers();
+}
+
+export async function refreshSectionParticles() {
+  const prefersReducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+  if (prefersReducedMotion) {
+    return;
+  }
+
+  if (!particlesEngineReady) {
+    return;
+  }
+
+  await initializeAllParticleContainers();
 }
 
 export function updateParticleWobble(currentOutput) {
@@ -308,10 +299,10 @@ export function updateParticleWobble(currentOutput) {
     normalizedPosition * 1.5;
 
   const minimumOpacity =
-    0.45 + normalizedPosition * 0.2;
+    0.3 + normalizedPosition * 0.25;
 
   const maximumOpacity =
-    0.85 + normalizedPosition * 0.15;
+    0.7 + normalizedPosition * 0.25;
 
   particleContainers.forEach(
     container => {

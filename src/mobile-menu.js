@@ -77,37 +77,30 @@ export function initializeMobileMenu() {
           'a, button',
         );
 
-      if (!navigationItem || navigationItem.matches('.site-header-theme-toggle, .site-header-motion-toggle')) {
+      if (!navigationItem) {
         return;
       }
 
-      const section = navigationItem.hash
-        ? document.getElementById(navigationItem.hash.slice(1))
-        : null;
-      const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
       setMenuOpen(false);
-      if (section && wasOpen && event.detail === 0) {
-        section.setAttribute('tabindex', '-1');
-        section.focus({ preventScroll: true });
-      }
     },
   );
 
   document.addEventListener(
     'keydown',
     event => {
-      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') {
+      if (
+        event.key !== 'Escape'
+      ) {
         return;
       }
 
       setMenuOpen(false);
-      if (header.contains(document.activeElement)) toggle.focus();
     },
   );
 
   const mobileBreakpoint =
     window.matchMedia(
-      '(max-width: 1360px)',
+      '(max-width: 900px)',
     );
 
   mobileBreakpoint.addEventListener(

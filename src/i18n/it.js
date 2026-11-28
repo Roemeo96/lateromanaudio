@@ -1,45 +1,22 @@
 export default {
-  stage: {
-    "modelFallback": "3D non disponibile in questo browser. È mostrata la foto del prodotto.",
-    "setup": "Il tuo setup",
-    "technical": "I dettagli",
-  "category": "Expression controllata dalla dinamica",
-  "kicker": "Il tuo modo di suonare, al comando.",
-  "title": "Ogni nota mette in movimento.",
-  "intro": "Trasforma la dinamica del tuo strumento in controllo di espressione per i pedali che già possiedi.",
-  "explore": "Esplora Weltgeist",
-  "product": "Il pedale",
-  "caption": "Progettato per reagire.",
-  "footer": "Due uscite di espressione. Un gesto musicale.",
-  "scroll": "Entra",
-  "studioLabel": "Lo studio",
-  "studioTitle": "Trova la tua prossima espressione.",
-  "studioIntro": "Sei modi per far reagire gli effetti al tuo modo di suonare. Scegli un’applicazione ed esplora la risposta.",
-  "applications": "Applicazioni",
-  "principle": "Come funziona",
-  "play": "Tu suoni",
-  "playText": "Il tuo tocco dà l’impulso.",
-  "respondText": "Trasforma la dinamica in controllo di espressione.",
-  "effect": "Il tuo effetto reagisce",
-  "effectText": "Il parametro assegnato segue l’uscita di espressione.",
-  "try": "Prova i controlli",
-  "demoNote": "Anteprima delle applicazioni. La simulazione mostra i segnali di controllo senza generare suoni di effetti.",
-  "details": "Lo strumento",
-  "detailsTitle": "Uno sguardo da vicino.",
-  "model": "Esplora il pedale e i controlli"
-},
   lang: "it",
 
   seo: {
-    title: "Late Roman Audio | {product.name}: Pedale d’espressione controllato dalla dinamica",
+    canonical: "https://lateromanaudio.de/it/",
+    title: "Late Roman Audio | Weltgeist – Expression Pedal controllato dalla dinamica",
     description:
-      "{product.name} usa la dinamica dello strumento per controllare gli effetti compatibili tramite il loro ingresso d’espressione.",
+      "Weltgeist trasforma la dinamica del tuo strumento in Expression Control, permettendoti di controllare effetti compatibili direttamente attraverso il tuo modo di suonare.",
     productDescription:
       "Expression Pedal controllato dalla dinamica di Late Roman Audio.",
+    productUrl: "https://lateromanaudio.de/it/#pedal",
+  },
+
+  links: {
+    home: "/it/",
   },
 
   header: {
-    homeAriaLabel: "Late Roman Avdio, pagina iniziale",
+    homeAriaLabel: "Late Roman Audio – Home",
     openNavigationAriaLabel: "Apri navigazione",
     closeNavigationAriaLabel: "Chiudi navigazione",
     themeToggleAriaLabel: "Passa alla modalità chiara",
@@ -49,9 +26,8 @@ export default {
   },
 
   nav: {
-    skipToContent: "Vai al contenuto principale",
     ariaLabel: "Navigazione principale",
-    pedal: "Pedale",
+    pedal: "Pedal",
     features: "Funzioni",
     demo: "Demo",
     simulation: "Simulazione",
@@ -63,43 +39,41 @@ export default {
   },
 
   hero: {
-    heading: "{product.name}: Pedale d’espressione controllato dalla dinamica",
+    heading: "Weltgeist – Un Expression Pedal controllato dalla dinamica del tuo modo di suonare",
     presents: "presenta",
-    tagline1: "La dinamica persa con la compressione",
-    tagline2: "Diventa un segnale di controllo",
+    tagline1: "The Dynamics You Lost After Compression",
+    tagline2: "Reborn as Control",
     description1: {
-      before: "{product.name} usa la dinamica del tuo strumento",
-      accent: "per controllare l’ingresso d’espressione di un pedale per effetti compatibile",
+      before: "Weltgeist trasforma la ",
+      accent: "dinamica del tuo strumento in Expression Control",
       after:
-        ".",
+        ". Invece di muovere un Expression Pedal tradizionale con il piede, puoi controllare effetti compatibili direttamente attraverso quanto delicatamente o aggressivamente suoni.",
     },
-    description2: "",
+    description2: "Controlla la profondità o la velocità di un pedale di modulazione con la dinamica del tuo modo di suonare. Varia la frequenza di una banda dell’equalizzatore mentre suoni per ottenere un filtro d’inviluppo, oppure controlla il livello per creare un effetto auto-swell. Invia a Weltgeist un segnale sidechain separato per ottenere il ducking. Fai arretrare il riverbero mentre suoni e fallo riemergere nelle pause, oppure usa la dinamica per far durare più a lungo le ripetizioni del delay o farle svanire più in fretta.",
   },
 
   purchase: {
-    gallery: {
-      top: "{product.name}: Vista dall’alto",
-      front: "{product.name}: Vista frontale",
-      lowAngle: "{product.name}: Vista dal basso",
-    },
-    imageAlt: "Pedale {product.name} di Late Roman Audio",
-    figcaption: "{product.name} di Late Roman Audio",
-    status: { OutOfStock: "Disponibile a breve" },
+    heading: "Weltgeist Pedal",
+    imageAlt: "Weltgeist Pedal di Late Roman Audio",
+    figcaption: "Weltgeist di Late Roman Audio",
+    price: "229,00 €",
+    status: "Disponibile a breve",
     quantity: "Quantità",
     addToCart: "Aggiungi al carrello",
+    itemUrl: "/it/",
     
-description: "Pedale d’espressione controllato dalla dinamica esecutiva, realizzato da Late Roman Audio. Include {product.cables.count} cavi {product.cables.connector} da {product.cables.lengthCm} cm.",
-cablesIncluded: "Sono inclusi {product.cables.count} cavi {product.cables.connector} da {product.cables.lengthCm} cm ciascuno.",
-cablesDescription: "",
+description: "Pedale d’espressione controllato dalla dinamica esecutiva, realizzato da Late Roman Audio. Include 2 cavi TRS da 60 cm.",
+cablesIncluded: "2 cavi TRS inclusi (60 cm ciascuno)",
+cablesDescription: "Sono inclusi due semplici cavi TRS per permetterti di collegare Weltgeist appena estratto dalla confezione. Poiché lunghezza, colore e tipo di connettore dipendono dalla tua pedaliera, sono pensati come una pratica soluzione iniziale, non come una soluzione universale.",
 
   },
 
 why: {
-  heading: "Perché {product.name}?",
+  heading: "Perché Weltgeist?",
   principle:
-    "Controlla un parametro di un pedale compatibile con la dinamica della pennata.",
+    "Weltgeist emula il potenziometro di un pedale di espressione tradizionale. Mentre suoni, varia la resistenza rilevata da un ingresso di espressione compatibile e controlla in tempo reale il parametro assegnato.",
   benefit:
-    "Puoi anche controllare quel parametro con un segnale separato.",
+    "Così i pedali che hai già possono rispondere alla dinamica del tuo modo di suonare, anche senza un controllo dinamico integrato. Ecco qualche esempio.",
   effects: {
     modulation: "Modulazione dinamica",
     swell: "Auto-Swell",
@@ -108,105 +82,90 @@ why: {
     delayReverb: "Delay e riverbero dinamici",
     ducking: "Sidechain Ducking",
   },
-  effectDescriptions: {
-    modulation: "Fai seguire alla velocità o alla profondità di un tremolo la dinamica della tua pennata.",
-    swell: "Regola il livello per far entrare ogni nota gradualmente.",
-    filters: "Varia la frequenza di una banda di EQ con la dinamica del tuo modo di suonare.",
-    dirt: "Controlla il mix di un overdrive o di un fuzz con la tua pennata.",
-    delayReverb: "Fai durare più a lungo le ripetizioni del delay o attenua il riverbero mentre suoni.",
-    ducking: "Usa un segnale separato per attenuare un effetto in un altro percorso audio.",
-  },
   manual: {
-    title: "Manuale {product.name}",
+    title: "Manuale Weltgeist",
     description: "Percorso del segnale, controlli ed esempi di configurazione.",
-    action: "Apri il manuale (in inglese)",
+    action: "Apri il manuale (EN)",
   },
 },
 
   model: {
-    actions: {
-      label: "Comandi del modello 3D",
-      rotate: "Ruota il modello",
-      zoomIn: "Ingrandisci",
-      zoomOut: "Riduci",
-      motion: "Animazione di sfondo",
-    },
-    kicker: "{product.uppercaseName} / MODELLO 3D INTERATTIVO",
-    heading: "Esplora il pedale",
+    kicker: "WELTGEIST / MODELLO 3D INTERATTIVO",
+    heading: "Scopri il pedal",
     description:
-      "Esamina i controlli, i selettori e le connessioni.",
+      "Osserva da vicino controlli, switch e struttura fisica di Weltgeist.",
     interactiveLabel: "MODELLO INTERATTIVO",
-    alt: "{product.name}, pedale d’espressione controllato dalla dinamica",
+    alt: "Weltgeist Expression Control Pedal",
     instructions: "TRASCINA PER RUOTARE · SCORRI PER ZOOMARE",
     meta: {
       controls: "CONTROLLI",
-      switches: "SELETTORI",
-      levelDisplay: "INDICATORE DI LIVELLO",
-      expressionControl: "CONTROLLO D’ESPRESSIONE",
+      switches: "SWITCH",
+      levelDisplay: "LEVEL DISPLAY",
+      expressionControl: "EXPRESSION CONTROL",
     },
   },
 
   features: {
-    heading: "Controlli di {product.name}",
+    heading: "Funzioni di Weltgeist",
     base: {
       label: "Base",
       description:
-        "Imposta la posizione d’espressione a livelli d’ingresso bassi.",
+        "Imposta la Expression Position utilizzata quando il segnale in ingresso è basso.",
     },
     sensitivity: {
       label: "Sensitivity",
       description:
-        "Determina di quanto si sposta la posizione d’espressione quando cambia il livello d’ingresso.",
+        "Determina quanto intensamente l'Expression Output reagisce alle variazioni del livello in ingresso.",
     },
     rise: {
       label: "Rise",
       description:
-        "Regola la velocità di risposta quando il livello d’ingresso sale.",
+        "Determina quanto rapidamente il pedal reagisce quando il livello in ingresso aumenta.",
     },
     fall: {
       label: "Fall",
       description:
-        "Regola la velocità di risposta quando il livello d’ingresso scende.",
+        "Determina quanto rapidamente il pedal reagisce quando il livello in ingresso diminuisce.",
     },
     invert: {
       label: "Invert",
       description:
-        "Inverte il senso di movimento della posizione d’espressione quando varia il livello d’ingresso.",
+        "Inverte la risposta, facendo sì che un'esecuzione più forte sposti la Expression Position nella direzione opposta.",
     },
   },
 
   demo: {
-    eyebrow: "",
-    heading: "Demo di {product.name}",
+    eyebrow: "Guardalo in azione",
+    heading: "Weltgeist Live",
     previousAriaLabel: "Demo precedente",
     nextAriaLabel: "Demo successiva",
     video1: {
       label: "Video 01",
-      heading: "Due uscite d’espressione",
+      heading: "Dual Expression",
       description:
-        "EXP 1 controlla il tremolo. EXP 2 regola il mix del delay con risposta invertita.",
+        "EXP1 controlla il tremolo. EXP2 regola un Delay Mix invertito. Poi entrambi prendono vita insieme.",
     },
     video2: {
       label: "Video 02",
       heading: "Sidechain",
       description:
-        "Un segnale d’ingresso separato controlla un parametro di un effetto in un altro percorso audio.",
+        "Un segnale esterno controlla la risposta Expression, trasformando la dinamica in controllo lungo un altro percorso del segnale.",
     },
   },
 
   simulation: {
-    heading: "Simulazione del pedale",
+    heading: "Simulazione del pedal",
     description: {
       before:
-        "{product.name} riproduce il comportamento del potenziometro di un pedale d’espressione ",
-      accent: "variando la resistenza vista da un ingresso d’espressione compatibile",
+        "Prova la simulazione interattiva e scopri come Weltgeist ",
+      accent: "trasforma la dinamica del tuo modo di suonare in Expression Control",
       after:
-        ". Imposta il livello d’ingresso a mano oppure seleziona «Audio in tempo reale» per usare il microfono. Prova i controlli e osserva la posizione d’espressione simulata.",
+        ". Passa dalla curva di trasferimento al percorso del segnale per osservare la stessa risposta da due prospettive diverse.",
     },
-    panelHeading: "Simulazione interattiva di {product.name}",
+    panelHeading: "Simulazione interattiva di Weltgeist",
     pedal: {
-      heelDown: "Tallone giù",
-      toeDown: "Punta giù",
+      heelDown: "HEEL-DOWN",
+      toeDown: "TOE-DOWN",
     },
     controls: {
       sensitivity: "Sensitivity",
@@ -215,23 +174,23 @@ why: {
       fall: "Fall",
       invert: "Invert",
     },
-    invertAriaLabel: "Inverti il senso della risposta d’espressione",
+    invertAriaLabel: "Inverti la direzione Expression",
     visualization: {
-      eyebrow: "Posizione d’espressione",
-      heading: "Dalla dinamica all’espressione",
+      eyebrow: "Expression Mapping",
+      heading: "Dalla dinamica all'Expression",
     },
     input: {
-      source: "Sorgente d’ingresso",
+      source: "Sorgente di ingresso",
       manual: "Manuale",
-      liveAudio: "Audio in tempo reale",
+      liveAudio: "Live Audio",
       listening: "In ascolto…",
-      privacy: "L’audio viene elaborato nel browser. Non viene inviato alcun dato audio.",
-      level: "Livello d’ingresso",
+      privacy: "Elaborato localmente nel browser. Nessun upload.",
+      level: "Livello in ingresso",
 
-      requesting: "Richiesta di accesso all’audio…",
-      accessDenied: "Accesso all’ingresso audio negato.",
-      noDevice: "Nessun dispositivo audio d’ingresso trovato.",
-      startFailed: "Impossibile avviare l’ingresso audio.",
+      requesting: "Richiesta di accesso all'audio…",
+      accessDenied: "Accesso all'ingresso audio negato.",
+      noDevice: "Nessun dispositivo di ingresso audio trovato.",
+      startFailed: "Impossibile avviare l'ingresso audio.",
     },
     values: {
       input: "Ingresso",
@@ -241,50 +200,54 @@ why: {
 
 
   specifications: {
-    approximate: "ca.",
     heading: "Specifiche tecniche",
     input: {
       label: "Ingresso",
-      value: "{product.connections.input.count}× ingresso {product.connections.input.connector}",
+      value: "1× ingresso TS",
     },
     expression: {
-      label: "Uscite d’espressione",
-      value: "{product.connections.expression.count}× uscite {product.connections.expression.connector} Expression",
+      label: "Expression",
+      value: "2× uscite TRS Expression",
     },
     output: {
       label: "Uscita",
-      value: "{product.connections.output.count}× uscita {product.connections.output.connector}",
+      value: "1× uscita TS",
     },
     outputImpedance: {
       label: "Impedenza di uscita",
+      value: "100 Ω",
     },
     powerSupply: {
       label: "Alimentazione",
-      polarity: { centerNegative: "centro negativo" },
+      value: "9 V DC, centro negativo",
     },
     currentDraw: {
       label: "Assorbimento",
+      value: "20 mA",
     },
     bypass: {
       label: "Bypass",
+      value: "True Bypass",
     },
     dimensions: {
       label: "Dimensioni",
+      value: "145 mm × 100 mm × 100 mm",
     },
     weight: {
       label: "Peso",
+      value: "300 g",
     },
 compatibility: {
   heading: "Avvertenza sulla compatibilità",
   description:
-    "La linearità della risposta e la costanza della resistenza totale lungo tutta la corsa emulata non sono garantite. Usa {product.name} solo con dispositivi che non richiedono un valore preciso di resistenza del potenziometro. L’uscita d’espressione non fornisce un vero segnale CV. La compatibilità dipende dal dispositivo.",
+    "Il pedale emula il comportamento del potenziometro di un pedale d’espressione, ma non garantisce né una curva di risposta perfettamente lineare né una resistenza totale costante lungo l’intera corsa emulata. Utilizzalo solo con dispositivi che non richiedono uno specifico valore di resistenza del potenziometro. L’uscita non è un vero segnale CV e potrebbe non essere compatibile con tutti i dispositivi.",
 },
   },
 
   footer: {
-    ariaLabel: "Navigazione a piè di pagina",
+    ariaLabel: "Navigazione footer",
     imprint: "Impressum",
-    privacy: "Informativa sulla privacy",
+    privacy: "Privacy Policy",
     contact: "Contatti",
     instagramAriaLabel: "Late Roman Audio su Instagram",
   },

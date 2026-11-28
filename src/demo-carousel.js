@@ -20,7 +20,12 @@ export function initializeDemoCarousel() {
       ),
     );
 
-  const status = carousel.querySelector('.demo-carousel-status');
+  const indicators =
+    Array.from(
+      carousel.querySelectorAll(
+        '.demo-carousel-status span',
+      ),
+    );
 
   const previousButton =
     carousel.querySelector(
@@ -40,9 +45,6 @@ export function initializeDemoCarousel() {
   ) {
     return;
   }
-
-  const indicators = cards.map(() => document.createElement('span'));
-  status?.replaceChildren(...indicators);
 
   let activeIndex = 0;
 
@@ -71,11 +73,6 @@ export function initializeDemoCarousel() {
   }
 
   function updateControls() {
-    cards.forEach((card, index) => {
-      card.classList.toggle('is-active', index === activeIndex);
-      card.classList.toggle('is-before-active', index < activeIndex);
-    });
-
     indicators.forEach(
       (indicator, index) => {
         indicator.classList.toggle(
@@ -85,9 +82,11 @@ export function initializeDemoCarousel() {
       },
     );
 
-    previousButton.setAttribute('aria-disabled', String(activeIndex === 0));
+    previousButton.disabled =
+      activeIndex === 0;
 
-    nextButton.setAttribute('aria-disabled', String(activeIndex === cards.length - 1));
+    nextButton.disabled =
+      activeIndex === cards.length - 1;
 
     pauseInactiveVideos();
   }
@@ -110,7 +109,7 @@ export function initializeDemoCarousel() {
         getCardScrollPosition(
           cards[newIndex],
         ),
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      behavior: 'smooth',
     });
 
     updateControls();
@@ -119,7 +118,6 @@ export function initializeDemoCarousel() {
   previousButton.addEventListener(
     'click',
     () => {
-      if (activeIndex === 0) return;
       goToSlide(
         activeIndex - 1,
       );
@@ -129,20 +127,11 @@ export function initializeDemoCarousel() {
   nextButton.addEventListener(
     'click',
     () => {
-      if (activeIndex === cards.length - 1) return;
       goToSlide(
         activeIndex + 1,
       );
     },
   );
-
-  cards.forEach((card, index) => {
-    card.addEventListener('click', () => {
-      if (index !== activeIndex) {
-        goToSlide(index);
-      }
-    });
-  });
 
   let scrollFrame = null;
 
