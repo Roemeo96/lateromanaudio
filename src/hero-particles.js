@@ -141,8 +141,8 @@ function createParticleOptions() {
 
       opacity: {
         value: {
-          min: isLightMode ? 0.25 : 0.1,
-          max: isLightMode ? 0.65 : 0.45,
+          min: isLightMode ? 0.35 : 0.1,
+          max: isLightMode ? 0.85 : 0.45,
         },
         animation: {
           enable: true,
