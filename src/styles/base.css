@@ -55,8 +55,8 @@
 --background: #f4f1e6;
 --background-rgb: 244 241 230;
 
---surface: #fffade;
---surface-rgb: 241 240 236;
+--surface: #f7f6f0;
+--surface-rgb: 247 246 240;
 --surface-deep: #fdfcfa;
 --control-surface: #e5e4df;
 
@@ -70,7 +70,7 @@
 --on-accent: #faf9f6;
 
 --tertiary: #B433AB;
---tertiary-rgb: 180 33 38;
+--tertiary-rgb: 180 51 171;
 --tertiary-strong: #96191e;
 
   --border: rgb(0 0 0 / 14%);
@@ -146,8 +146,8 @@ main,
 main section {
   background-image:
     linear-gradient(
-      rgba(247, 245, 236, 0.85),
-      rgba(247, 245, 236, 0.85)
+      rgba(252, 250, 243, 0.85),
+      rgba(252, 250, 243, 0.85)
     ),
     url("/buried.png") !important;
   background-repeat: repeat !important;
