@@ -138,3 +138,19 @@ input {
 
   border: 0;
 }
+
+
+/* Buried-Textur mit abgestimmter Creme-Schicht */
+body,
+main,
+main section {
+  background-image:
+    linear-gradient(
+      rgba(247, 245, 236, 0.85),
+      rgba(247, 245, 236, 0.85)
+    ),
+    url("/buried.png") !important;
+  background-repeat: repeat !important;
+  background-size: auto !important;
+  background-attachment: scroll !important;
+}
