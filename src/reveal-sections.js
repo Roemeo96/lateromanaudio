@@ -2,6 +2,10 @@ export function initializeRevealSections() {
   const sections =
     document.querySelectorAll('.reveal-section');
 
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.documentElement.classList.add('has-section-reveals');
+
   const observer =
     new IntersectionObserver(
       entries => {

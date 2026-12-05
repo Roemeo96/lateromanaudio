@@ -27,7 +27,8 @@
 .site-header-brand {
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  min-width: 0;
+  gap: min(1rem, 3vw);
 
   color: var(--text);
   text-decoration: none;
@@ -39,7 +40,6 @@
   line-height: 1;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .site-header-symbol {
@@ -48,6 +48,7 @@
   gap: 0.3rem;
 
   height: 1.25rem;
+  flex: 0 0 auto;
 }
 
 .site-header-symbol span {
@@ -63,6 +64,8 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  min-width: 0;
   gap: clamp(1rem, 2.5vw, 2.5rem);
 }
 
@@ -70,6 +73,7 @@
   position: relative;
 
   padding: 0.3rem 0;
+  min-height: 24px;
 
   color:
     var(--header-label);
@@ -186,6 +190,8 @@
 
   width: 2.5rem;
   height: 2.5rem;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
 
   border: 0;
@@ -250,12 +256,17 @@
     display: inline-flex;
   }
 
+  .site-header-menu-toggle[hidden] {
+    visibility: hidden;
+  }
+
   .site-header-navigation {
     grid-column: 1 / -1;
 
     width: 100%;
 
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
     justify-content: flex-start;
     gap: 0;
@@ -271,10 +282,14 @@
   .site-header.has-mobile-menu.is-menu-open
   .site-header-navigation {
     display: flex;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-inline: 0.5rem;
   }
 
   .site-header-navigation a {
     width: 100%;
+    min-height: 44px;
     padding: 0.85rem 0;
   }
 

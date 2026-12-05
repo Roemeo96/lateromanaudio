@@ -143,12 +143,28 @@ export async function initializeSectionParticles() {
   await loadSlim(tsParticles);
   await loadWobbleUpdater(tsParticles);
 
-  const containers = (await Promise.all(elements.map(element =>
-    tsParticles.load({ id: element.id, options: createParticleOptions() })
-  ))).filter(Boolean);
+  const containers = [];
   const wobbleFactors = new WeakMap();
+  let currentOutput = 0;
 
-  return output => updateParticleWobble(containers, wobbleFactors, output);
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const { id } = entry.target;
+      observer.unobserve(entry.target);
+      tsParticles.load({ id, options: createParticleOptions() }).then(container => {
+        if (!container) return;
+        containers.push(container);
+        updateParticleWobble([container], wobbleFactors, currentOutput);
+      }).catch(error => console.error("Section particles could not be loaded:", error));
+    }
+  }, { rootMargin: "120px" });
+  elements.forEach(element => observer.observe(element));
+
+  return output => {
+    currentOutput = output;
+    updateParticleWobble(containers, wobbleFactors, output);
+  };
 }
 
 function updateParticleWobble(containers, wobbleFactors, currentOutput) {

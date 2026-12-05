@@ -54,6 +54,7 @@ for (const page of pages) {
   const isManual = page === "weltgeist-manual";
   const siteHeader = render(header, {
     ...english,
+    headerClass: isLanding ? " has-mobile-menu" : "",
     headerNavigation: isLanding ? "\n\n" + render(navigation, english).trimEnd() : "",
   }).trimEnd();
 

@@ -81,8 +81,10 @@ export function createLiveAudioInput({
   }
 
   function measureLiveAudioLevel(frameTime) {
+    liveAudioAnimationFrame = null;
     if (
-      !liveAudioAnalyser
+      document.hidden
+      || !liveAudioAnalyser
       || !liveAudioSamples
     ) {
       return;
@@ -127,6 +129,40 @@ export function createLiveAudioInput({
       );
   }
 
+  function cancelMeasurement() {
+    if (liveAudioAnimationFrame !== null) {
+      cancelAnimationFrame(liveAudioAnimationFrame);
+      liveAudioAnimationFrame = null;
+    }
+  }
+
+  let visibilityOperation = Promise.resolve();
+
+  function updateVisibility() {
+    visibilityOperation = visibilityOperation.then(applyVisibility);
+    return visibilityOperation;
+  }
+
+  async function applyVisibility() {
+    const context = liveAudioContext;
+    if (!context) return;
+
+    try {
+      if (document.hidden) {
+        cancelMeasurement();
+        previousAudioFrameTime = null;
+        if (context.state === 'running') await context.suspend();
+      } else {
+        if (context.state === 'suspended') await context.resume();
+        if (context === liveAudioContext && !document.hidden && liveAudioAnimationFrame === null) {
+          liveAudioAnimationFrame = requestAnimationFrame(measureLiveAudioLevel);
+        }
+      }
+    } catch (error) {
+      if (context === liveAudioContext) console.error('Audio visibility update failed:', error);
+    }
+  }
+
   async function start() {
     if (
       !navigator.mediaDevices
@@ -146,54 +182,32 @@ export function createLiveAudioInput({
         },
       });
 
-    liveAudioContext =
-      new AudioContext();
+    try {
+      liveAudioContext = new AudioContext();
+      if (!document.hidden && liveAudioContext.state === 'suspended') {
+        await liveAudioContext.resume();
+      }
 
-    if (
-      liveAudioContext.state
-      === 'suspended'
-    ) {
-      await liveAudioContext.resume();
+      liveAudioSource = liveAudioContext.createMediaStreamSource(liveAudioStream);
+      liveAudioAnalyser = liveAudioContext.createAnalyser();
+      liveAudioAnalyser.fftSize = 2048;
+      liveAudioSamples = new Float32Array(liveAudioAnalyser.fftSize);
+      liveAudioSource.connect(liveAudioAnalyser);
+
+      document.addEventListener('visibilitychange', updateVisibility);
+      await updateVisibility();
+    } catch (error) {
+      await stop().catch(cleanupError => console.error('Audio cleanup failed:', cleanupError));
+      throw error;
     }
-
-    liveAudioSource =
-      liveAudioContext.createMediaStreamSource(
-        liveAudioStream,
-      );
-
-    liveAudioAnalyser =
-      liveAudioContext.createAnalyser();
-
-    liveAudioAnalyser.fftSize =
-      2048;
-
-    liveAudioSamples =
-      new Float32Array(
-        liveAudioAnalyser.fftSize,
-      );
-
-    liveAudioSource.connect(
-      liveAudioAnalyser,
-    );
-
-    liveAudioAnimationFrame =
-      requestAnimationFrame(
-        measureLiveAudioLevel,
-      );
   }
 
   async function stop() {
     smoothedLiveInput = 0;
     previousAudioFrameTime = null;
 
-    if (liveAudioAnimationFrame) {
-      cancelAnimationFrame(
-        liveAudioAnimationFrame,
-      );
-
-      liveAudioAnimationFrame =
-        null;
-    }
+    document.removeEventListener('visibilitychange', updateVisibility);
+    cancelMeasurement();
 
     if (liveAudioSource) {
       liveAudioSource.disconnect();
@@ -208,23 +222,12 @@ export function createLiveAudioInput({
     liveAudioSamples =
       null;
 
-    if (liveAudioContext) {
-      await liveAudioContext.close();
-
-      liveAudioContext =
-        null;
-    }
-
-    if (liveAudioStream) {
-      liveAudioStream
-        .getTracks()
-        .forEach(track => {
-          track.stop();
-        });
-
-      liveAudioStream =
-        null;
-    }
+    const stream = liveAudioStream;
+    const context = liveAudioContext;
+    liveAudioStream = null;
+    liveAudioContext = null;
+    stream?.getTracks().forEach(track => track.stop());
+    if (context && context.state !== 'closed') await context.close();
   }
 
   return {

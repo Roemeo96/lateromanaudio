@@ -89,7 +89,10 @@ export function initializeMobileMenu() {
         return;
       }
 
-      setMenuOpen(false);
+      if (header.classList.contains('is-menu-open')) {
+        setMenuOpen(false);
+        toggle.focus();
+      }
     },
   );
 

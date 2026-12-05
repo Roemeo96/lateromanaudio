@@ -109,7 +109,7 @@ export function initializeDemoCarousel() {
         getCardScrollPosition(
           cards[newIndex],
         ),
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
 
     updateControls();

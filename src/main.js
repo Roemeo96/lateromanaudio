@@ -1,13 +1,11 @@
 import "./styles/main.css";
 
-import "@google/model-viewer";
 import { initializeDemoCarousel } from "./demo-carousel.js";
 import { initializeMobileMenu } from "./mobile-menu.js";
 import { createPedalSimulation } from "./pedal-simulation.js";
 import { initializePurchaseControls } from "./purchase.js";
 import { initializeRangeFills } from "./range-fill.js";
 import { initializeRevealSections } from "./reveal-sections.js";
-import { initializeSectionParticles } from "./section-particles.js";
 import { initializeCheckout } from "./snipcart.js";
 
 initializeCheckout();
@@ -15,6 +13,23 @@ initializeDemoCarousel();
 initializeMobileMenu();
 initializePurchaseControls();
 initializeRevealSections();
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const model = document.querySelector("model-viewer");
+if (model) {
+  const updateRotation = () => model.toggleAttribute("auto-rotate", !reducedMotion.matches);
+  updateRotation();
+  reducedMotion.addEventListener("change", updateRotation);
+
+  const modelObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    modelObserver.disconnect();
+    import("@google/model-viewer").catch(error => {
+      console.error("The product model viewer could not be loaded:", error);
+    });
+  }, { rootMargin: "250px" });
+  modelObserver.observe(model);
+}
 
 let updateParticles;
 function renderParticles(output) {
@@ -28,14 +43,22 @@ function renderParticles(output) {
 const simulation = createPedalSimulation({ onOutput: renderParticles });
 simulation.render();
 
-initializeSectionParticles()
-  .then(update => {
-    updateParticles = update;
-    renderParticles(simulation.getCurrentOutput());
-  })
-  .catch(error => {
-    console.error("Section particles could not be initialized:", error);
-  });
+if (!reducedMotion.matches) {
+  const loadParticles = async () => {
+    try {
+      const { initializeSectionParticles } = await import("./section-particles.js");
+      updateParticles = await initializeSectionParticles();
+      renderParticles(simulation.getCurrentOutput());
+    } catch (error) {
+      console.error("Section particles could not be initialized:", error);
+    }
+  };
 
-simulation.start();
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(loadParticles, { timeout: 1000 });
+  } else {
+    window.setTimeout(loadParticles, 0);
+  }
+}
+
 initializeRangeFills();

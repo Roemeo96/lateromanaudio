@@ -30,6 +30,9 @@
 }
 
 .site-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--muted);
 
   text-decoration: none;

@@ -126,12 +126,16 @@ export function createPedalSimulation({ onOutput } = {}) {
     );
   }
 
+  let frameId = null;
+  let previousFrameTime = null;
+
   function toOutput(position) {
     return state.invert ? 5 - position : position;
   }
 
   function updateTargetPosition() {
     state.targetPosition = calculatePosition(state.input, state);
+    scheduleOutput();
 
     if (positionMeterMaximum) {
       const endpoint = toOutput(calculatePosition(1, state));
@@ -139,10 +143,7 @@ export function createPedalSimulation({ onOutput } = {}) {
     }
   }
 
-  updateTargetPosition();
-
-  state.currentPosition =
-    state.targetPosition;
+  state.currentPosition = calculatePosition(state.input, state);
 
   function renderControls() {
     baseValue.textContent =
@@ -240,12 +241,24 @@ export function createPedalSimulation({ onOutput } = {}) {
     return operationPromise;
   }
 
-  let previousFrameTime = null;
+  function scheduleOutput() {
+    if (frameId !== null || document.hidden) return;
+    if (Math.abs(state.targetPosition - state.currentPosition) <= 0.0001) return;
+    frameId = requestAnimationFrame(animateOutput);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (frameId !== null) cancelAnimationFrame(frameId);
+      frameId = null;
+      previousFrameTime = null;
+    } else {
+      scheduleOutput();
+    }
+  });
 
   function animateOutput(frameTime) {
-    requestAnimationFrame(
-      animateOutput,
-    );
+    frameId = null;
 
     if (previousFrameTime === null) {
       previousFrameTime = frameTime;
@@ -265,6 +278,7 @@ export function createPedalSimulation({ onOutput } = {}) {
       - state.currentPosition;
 
     if (Math.abs(difference) <= 0.0001) {
+      previousFrameTime = null;
       return;
     }
 
@@ -296,6 +310,11 @@ export function createPedalSimulation({ onOutput } = {}) {
     }
 
     renderOutput();
+    if (Math.abs(state.targetPosition - state.currentPosition) <= 0.0001) {
+      previousFrameTime = null;
+    } else {
+      scheduleOutput();
+    }
   }
 
   function showLiveAudioInfo(message = '') {
@@ -434,6 +453,13 @@ export function createPedalSimulation({ onOutput } = {}) {
     );
   });
 
+  window.addEventListener('pagehide', () => {
+    const manual = [...inputSourceInputs].find(input => input.value === 'manual');
+    if (!manual || manual.checked) return;
+    manual.checked = true;
+    manual.dispatchEvent(new Event('change'));
+  });
+
   function bindNumberInput(input, onValue) {
     input.addEventListener('input', () => {
       const value = Number(input.value);
@@ -502,11 +528,7 @@ export function createPedalSimulation({ onOutput } = {}) {
   return {
     render,
 
-    start() {
-      requestAnimationFrame(
-        animateOutput,
-      );
-    },
+    start: scheduleOutput,
 
     getCurrentOutput() {
       return toOutput(state.currentPosition);

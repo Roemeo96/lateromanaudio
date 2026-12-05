@@ -3,6 +3,7 @@
   width: min(100% - 2rem, var(--reading-width));
   margin: 0 auto;
   padding: clamp(4rem, 8vw, 7rem) 0;
+  overflow-wrap: anywhere;
 }
 
 .legal-page h1 {

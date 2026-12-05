@@ -41,13 +41,19 @@
   {{seo.title}}
 </title>
 
+  <noscript>
+    <style>
+      body .site-header.has-mobile-menu .site-header-navigation { display: flex; }
+      .site-header.has-mobile-menu .site-header-menu-toggle[hidden] { display: none; }
+    </style>
+  </noscript>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 
 <body class="landing-page">
 {{siteHeader}}
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
     <section class="landing-hero particle-section">
       <div id="hero-particles" class="section-particles" aria-hidden="true"></div>
@@ -95,6 +101,9 @@
               class="pedal-showcase-image"
               src="{{product.image}}"
               alt="{{purchase.imageAlt}}"
+              width="1122"
+              height="1402"
+              decoding="async"
               loading="lazy"
             >
           </div>
@@ -238,7 +247,6 @@
         alt="{{model.alt}}"
         aria-describedby="model-instructions"
         camera-controls
-        auto-rotate
         exposure="1.8"
         shadow-intensity="1"
       ></model-viewer>
@@ -630,7 +638,7 @@
 <div
   class="expression-position-meter"
   id="expression-position-meter"
-  role="progressbar"
+  role="meter"
   aria-label="{{simulation.values.output}}"
   aria-valuemin="0"
   aria-valuemax="100"

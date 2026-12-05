@@ -1,5 +1,6 @@
 .manual-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 24px;
   padding: 24px 12px;
@@ -12,6 +13,7 @@
   display: flex;
   flex-direction: column;
   background: var(--background);
+  overflow-wrap: anywhere;
   font-size: 10pt;
   line-height: 1.25;
 }
@@ -159,6 +161,11 @@
 .example p { font-size: 9.5pt; line-height: 1.16; }
 
 @media screen {
+  .page, .flow span, .example h3 { font-size: 0.8333rem; }
+  .example p { font-size: 0.7917rem; }
+  .tip { font-size: 0.75rem; }
+  .manual-content h1 { font-size: min(2.9167rem, 11vw); }
+  .manual-content h2 { font-size: 1.8333rem; }
   .page {
     outline: 1px solid var(--border);
     box-shadow: var(--sheet-shadow);
@@ -169,6 +176,7 @@
 
 @media print {
   :root {
+    font-size: 16px;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }

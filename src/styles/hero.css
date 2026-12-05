@@ -15,8 +15,7 @@
 .landing-eyebrow {
   margin: 0;
 
-  color:
-    rgb(var(--text-rgb) / 50%);
+  color: var(--muted);
 
   font-size: 0.68rem;
   font-weight: 600;
@@ -120,10 +119,11 @@
   }
 
   .landing-logo {
-    gap: 1rem;
+    gap: min(1rem, 4vw);
   }
 
   .text-logo {
+    font-size: min(clamp(1.8rem, 7vw, 2.375rem), 8vw);
     letter-spacing: 0.15em;
   }
 
