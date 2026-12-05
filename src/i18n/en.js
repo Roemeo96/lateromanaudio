@@ -99,7 +99,7 @@ export default {
     },
     rise: {
       description:
-        `Sets how quickly the pedal responds as input rises. Adjustable up to ${product.timing.riseMaxMs / 1000} seconds.`,
+        `Turn Rise up for a faster response as input rises. At the lowest setting, the rise time is up to ${product.timing.riseMaxMs / 1000} seconds.`,
     },
     fall: {
       description:

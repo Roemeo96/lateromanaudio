@@ -163,8 +163,8 @@ export function createPedalSimulation({ onOutput } = {}) {
     sensitivityInput.value =
       String(state.sensitivity);
 
-    attackInput.value =
-      String(state.attackMs);
+    attackInput.value = String(Number(attackInput.max) - state.attackMs);
+    attackInput.setAttribute('aria-valuetext', attackValue.textContent);
 
     releaseInput.value =
       String(state.releaseMs);
@@ -478,7 +478,7 @@ export function createPedalSimulation({ onOutput } = {}) {
   );
 
   bindNumberInput(attackInput, value => {
-    state.attackMs = value;
+    state.attackMs = Number(attackInput.max) - value;
     renderControls();
   });
 
