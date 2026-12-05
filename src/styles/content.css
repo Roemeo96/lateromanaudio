@@ -2,7 +2,7 @@
   position: relative;
   z-index: 1;
 
-  width: min(100% - 3rem, 76rem);
+  width: min(100% - var(--section-gutter), var(--section-width));
   margin-inline: auto;
   margin-top: 6rem;
   margin-bottom: 6rem;

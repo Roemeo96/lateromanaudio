@@ -1,6 +1,8 @@
 :root {
   --font-serif: "Times New Roman", Times, serif;
   --reading-width: 800px;
+  --section-width: 76rem;
+  --section-gutter: 3rem;
   --footer-width: 1080px;
 
   font-family: var(--font-serif);

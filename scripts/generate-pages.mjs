@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import english from "../src/i18n/en.js";
+import { product } from "../src/product.js";
 import { pages } from "./pages.mjs";
 
 const projectRoot = new URL("../", import.meta.url);
@@ -35,6 +36,17 @@ const demoCards = [english.demo.video1, english.demo.video2]
   .map((video, index) => render(demoCard, { video, number: String(index + 1).padStart(2, "0") }).trimEnd())
   .join("\n\n");
 
+const productView = {
+  ...product,
+  uppercaseName: product.name.toUpperCase(),
+  displayPrice: new Intl.NumberFormat(english.lang, {
+    style: "currency",
+    currency: product.currency,
+  }).format(Number(product.price)),
+  imageUrl: new URL(product.image, english.seo.canonical).href,
+  offerUrl: new URL("#pedal", english.seo.canonical).href,
+};
+
 for (const page of pages) {
   const isLanding = page === "index";
   const isManual = page === "weltgeist-manual";
@@ -63,7 +75,7 @@ for (const page of pages) {
   }).trimEnd();
 
   const html = render(await readTemplate(page), {
-    ...english, siteHeader, siteFooter, stackedLogo, demoCards,
+    ...english, product: productView, siteHeader, siteFooter, stackedLogo, demoCards,
   });
   const file = page + ".html";
   await writeFile(new URL(file, projectRoot), html, "utf8");

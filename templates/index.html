@@ -15,8 +15,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": "Weltgeist",
-    "image": "https://lateromanaudio.de/images/weltgeist.webp",
+    "name": "{{product.name}}",
+    "image": "{{product.imageUrl}}",
     "description": "{{seo.productDescription}}",
     "brand": {
       "@type": "Brand",
@@ -24,10 +24,10 @@
     },
     "offers": {
       "@type": "Offer",
-      "url": "{{seo.productUrl}}",
-      "priceCurrency": "EUR",
-      "price": "229.00",
-      "availability": "https://schema.org/PreOrder"
+      "url": "{{product.offerUrl}}",
+      "priceCurrency": "{{product.currency}}",
+      "price": "{{product.price}}",
+      "availability": "{{product.availability.structuredData}}"
     }
   }
   </script>
@@ -64,7 +64,7 @@
 </p>
 
 <p class="landing-product-name">
-  Weltgeist
+  {{product.name}}
 </p>
 
 <p class="landing-tagline">
@@ -89,7 +89,7 @@
 
     <section id="pedal" class="pedal-showcase reveal-section" aria-labelledby="pedal-heading">
       <h2 id="pedal-heading" class="section-heading">
-        {{purchase.heading}}
+        {{product.name}} Pedal
       </h2>
 
       <div class="pedal-showcase-content">
@@ -97,7 +97,7 @@
           <div class="pedal-showcase-image-frame">
             <img
               class="pedal-showcase-image"
-              src="/images/weltgeist.webp"
+              src="{{product.image}}"
               alt="{{purchase.imageAlt}}"
               loading="lazy"
             >
@@ -114,15 +114,15 @@
           </p>
 
           <h3>
-            Weltgeist
+            {{product.name}}
           </h3>
 
           <p class="pedal-purchase-price">
-            {{purchase.price}}
+            {{product.displayPrice}}
           </p>
 
           <p class="pedal-purchase-status">
-            {{purchase.status}}
+            {{product.availability.label}}
           </p>
 
           <div class="pedal-purchase-controls">
@@ -131,15 +131,15 @@
                 {{purchase.quantity}}
               </label>
 
-              <input id="weltgeist-quantity" class="quantity-input" type="number" min="1" max="5" step="1" value="1"
+              <input id="weltgeist-quantity" class="quantity-input" type="number" min="{{product.quantity.min}}" max="{{product.quantity.max}}" step="1" value="{{product.quantity.min}}"
                 inputmode="numeric">
             </div>
 
             <button id="weltgeist-add-to-cart" class="snipcart-add-item pedal-add-to-cart" type="button"
-              data-item-id="weltgeist" data-item-name="Weltgeist" data-item-price="229.00" data-item-url="{{purchase.itemUrl}}"
-              data-item-taxable="false" data-item-image="/images/weltgeist.webp"
+              data-item-id="weltgeist" data-item-name="{{product.name}}" data-item-price="{{product.price}}" data-item-url="{{links.home}}"
+              data-item-taxable="false" data-item-image="{{product.image}}"
               data-item-description="{{purchase.description}}"
-              data-item-min-quantity="1" data-item-max-quantity="5" data-item-quantity="1">
+              data-item-min-quantity="{{product.quantity.min}}" data-item-max-quantity="{{product.quantity.max}}" data-item-quantity="{{product.quantity.min}}">
               {{purchase.addToCart}}
             </button>
           </div>
@@ -214,7 +214,7 @@
         <span class="manual-preview__columns">
           <span></span><span></span><span></span>
         </span>
-        <span class="manual-preview__cover-title">Weltgeist</span>
+        <span class="manual-preview__cover-title">{{product.name}}</span>
         <span class="manual-preview__edition">Manual</span>
       </span>
 
@@ -232,13 +232,13 @@
 </section>
 
 
-<section class="weltgeist-model-section">
+<section class="weltgeist-model-section" aria-labelledby="model-heading">
   <div class="weltgeist-model-inner">
 
     <div class="weltgeist-model-heading">
       <p class="weltgeist-model-kicker">{{model.kicker}}</p>
 
-      <h2>{{model.heading}}</h2>
+      <h2 id="model-heading">{{model.heading}}</h2>
 
       <p class="weltgeist-model-description">
         {{model.description}}
@@ -291,7 +291,7 @@
         <dl class="feature-list">
           <div class="feature-row">
             <dt>
-              {{features.base.label}}
+              {{product.controls.base}}
             </dt>
 
             <dd>
@@ -301,7 +301,7 @@
 
           <div class="feature-row">
             <dt>
-              {{features.sensitivity.label}}
+              {{product.controls.sensitivity}}
             </dt>
 
             <dd>
@@ -311,7 +311,7 @@
 
           <div class="feature-row">
             <dt>
-              {{features.rise.label}}
+              {{product.controls.rise}}
             </dt>
 
             <dd>
@@ -321,7 +321,7 @@
 
           <div class="feature-row">
             <dt>
-              {{features.fall.label}}
+              {{product.controls.fall}}
             </dt>
 
             <dd>
@@ -331,7 +331,7 @@
 
           <div class="feature-row">
             <dt>
-              {{features.invert.label}}
+              {{product.controls.invert}}
             </dt>
 
             <dd>
@@ -418,7 +418,7 @@
           </p>
 
           <p class="pedal-product-name">
-            Weltgeist
+            {{product.name}}
           </p>
         </header>
 
@@ -509,7 +509,7 @@
         <div class="control control--horizontal">
           <div class="control-heading">
             <label for="sensitivity">
-              {{simulation.controls.sensitivity}}
+              {{product.controls.sensitivity}}
             </label>
 
             <output id="sensitivity-value" for="sensitivity">
@@ -523,7 +523,7 @@
         <div class="control control--horizontal">
           <div class="control-heading">
             <label for="base">
-              {{simulation.controls.base}}
+              {{product.controls.base}}
             </label>
 
             <output id="base-value" for="base">
@@ -537,7 +537,7 @@
         <div class="control control--horizontal">
           <div class="control-heading">
             <label for="attack">
-              {{simulation.controls.rise}}
+              {{product.controls.rise}}
             </label>
 
             <output id="attack-value" for="attack">
@@ -551,7 +551,7 @@
         <div class="control control--horizontal">
           <div class="control-heading">
             <label for="release">
-              {{simulation.controls.fall}}
+              {{product.controls.fall}}
             </label>
 
             <output id="release-value" for="release">
@@ -565,7 +565,7 @@
         <div class="control control--horizontal">
           <div class="control-heading">
             <label for="invert">
-              {{simulation.controls.invert}}
+              {{product.controls.invert}}
             </label>
           </div>
 
@@ -648,7 +648,7 @@
              M655 294 v5 h28 v-5"/>
 
     <text class="expression-pedal-illustration__brand"
-          x="260" y="278">WELTGEIST</text>
+          x="260" y="278">{{product.uppercaseName}}</text>
 
     <path class="expression-pedal-illustration__ground"
           d="M106 311 H754"/>
@@ -690,110 +690,110 @@
 
       <div class="section-content">
         <h2 id="specifications-heading" class="section-heading">
-          {{specifications.heading}}
+          {{product.specifications.heading}}
         </h2>
 
         <dl class="feature-list">
 
           <div class="feature-row">
             <dt>
-              {{specifications.input.label}}
+              {{product.specifications.input.label}}
             </dt>
 
             <dd>
-              {{specifications.input.value}}
+              {{product.specifications.input.value}}
             </dd>
           </div>
 
           <div class="feature-row">
             <dt>
-              {{specifications.expression.label}}
+              {{product.specifications.expression.label}}
             </dt>
 
             <dd>
-              {{specifications.expression.value}}
+              {{product.specifications.expression.value}}
             </dd>
           </div>
 
           <div class="feature-row">
             <dt>
-              {{specifications.output.label}}
+              {{product.specifications.output.label}}
             </dt>
 
             <dd>
-              {{specifications.output.value}}
+              {{product.specifications.output.value}}
             </dd>
           </div>
 
           <div class="feature-row">
             <dt>
-              {{specifications.outputImpedance.label}}
+              {{product.specifications.outputImpedance.label}}
             </dt>
 
             <dd>
-              {{specifications.outputImpedance.value}}
+              {{product.specifications.outputImpedance.value}}
             </dd>
           </div>
 
           <div class="feature-row">
             <dt>
-              {{specifications.powerSupply.label}}
+              {{product.specifications.powerSupply.label}}
             </dt>
 
             <dd>
-              {{specifications.powerSupply.value}}
+              {{product.specifications.powerSupply.value}}
             </dd>
           </div>
 
           <div class="feature-row">
             <dt>
-              {{specifications.currentDraw.label}}
+              {{product.specifications.currentDraw.label}}
             </dt>
 
             <dd>
-              {{specifications.currentDraw.value}}
+              {{product.specifications.currentDraw.value}}
             </dd>
           </div>
 
           <div class="feature-row">
             <dt>
-              {{specifications.bypass.label}}
+              {{product.specifications.bypass.label}}
             </dt>
 
             <dd>
-              {{specifications.bypass.value}}
+              {{product.specifications.bypass.value}}
             </dd>
           </div>
 
           <div class="feature-row">
             <dt>
-              {{specifications.dimensions.label}}
+              {{product.specifications.dimensions.label}}
             </dt>
 
             <dd>
-              {{specifications.dimensions.value}}
+              {{product.specifications.dimensions.value}}
             </dd>
           </div>
 
           <div class="feature-row">
             <dt>
-              {{specifications.weight.label}}
+              {{product.specifications.weight.label}}
             </dt>
 
             <dd>
-              {{specifications.weight.value}}
+              {{product.specifications.weight.value}}
             </dd>
           </div>
 
         </dl>
 
 
-        <h2 class="section-heading section-heading--subsequent">
-          {{specifications.compatibility.heading}}
-        </h2>
+        <h3 class="section-heading section-heading--subsequent">
+          {{product.specifications.compatibility.heading}}
+        </h3>
 
         <p class="landing-description">
-          {{specifications.compatibility.description}}
+          {{product.specifications.compatibility.description}}
         </p>
       </div>
     </section>

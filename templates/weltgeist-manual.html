@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Weltgeist | Manual</title>
+  <title>{{product.name}} | Manual</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/src/styles/site.css">
   <link rel="stylesheet" href="/src/styles/manual.css">
@@ -17,7 +17,7 @@
       <div class="cover-title">
 {{stackedLogo}}
 
-        <h1 id="title">Weltgeist</h1>
+        <h1 id="title">{{product.name}}</h1>
         <p class="subtitle">Dynamics-Controlled Expression Pedal</p>
         <p class="manual-eyebrow">Manual</p>
       </div>
@@ -28,13 +28,13 @@
     <section class="page" aria-labelledby="routing">
       <header class="manual-eyebrow">01 / Setup</header>
       <h2 id="routing">In the Pedal Chain</h2>
-      <p>Place Weltgeist before your compressor so it captures the full difference between soft and hard picking before the compressor evens out the levels.</p>
+      <p>Place {{product.name}} before your compressor so it captures the full difference between soft and hard picking before the compressor evens out the levels.</p>
 
       <div class="routing">
         <h3 class="manual-eyebrow">Audio Signal</h3>
         <div class="flow">
           <span>Guitar</span><b aria-label="to">→</b>
-          <span class="weltgeist">Weltgeist</span><b aria-label="to">→</b>
+          <span class="weltgeist">{{product.name}}</span><b aria-label="to">→</b>
           <span>Compressor</span>
         </div>
         <p>From the compressor, run the audio into your effect pedal and then to your amp.</p>
@@ -43,16 +43,16 @@
       <div class="routing">
         <h3 class="manual-eyebrow">Expression Control</h3>
         <div class="flow">
-          <span class="weltgeist">Weltgeist EXP</span><b aria-label="to">→</b>
+          <span class="weltgeist">{{product.name}} EXP</span><b aria-label="to">→</b>
           <span>Effect EXP IN</span>
         </div>
       </div>
 
-      <p class="connection">Use a TRS cable to connect a Weltgeist EXP output to the expression input of a compatible effect pedal.</p>
-      <p>Some Pedals allow you to configure the expression settings of the target pedal. Some do not.</p>
-      <p>If so, configure the target pedal first, then adjust the Weltgeist settings.</p>
-      <p>Otherwise, experiment with Base, Sensitivity and Invert to fine-tune the expression response.</p>
-      <footer><span>Weltgeist</span><span>2 / 4</span></footer>
+      <p class="connection">Use a TRS cable to connect a {{product.name}} EXP output to the expression input of a compatible effect pedal.</p>
+      <p>Some pedals allow you to configure the expression settings of the target pedal. Some do not.</p>
+      <p>If so, configure the target pedal first, then adjust the {{product.name}} settings.</p>
+      <p>Otherwise, experiment with {{product.controls.base}}, {{product.controls.sensitivity}} and {{product.controls.invert}} to fine-tune the expression response.</p>
+      <footer><span>{{product.name}}</span><span>2 / 4</span></footer>
     </section>
 
     <section class="page" aria-labelledby="controls">
@@ -61,38 +61,38 @@
 
       <dl class="controls">
         <div>
-          <dt>Sensitivity</dt>
-          <dd>Higher Sensitivity gives you more expression movement from the same picking strength.</dd>
+          <dt>{{product.controls.sensitivity}}</dt>
+          <dd>Higher {{product.controls.sensitivity}} gives you more expression movement from the same picking strength.</dd>
         </div>
         <div>
-          <dt>Rise</dt>
-          <dd>A short Rise follows the attack quickly. A long Rise makes the expression position change more gradually as you play louder.</dd>
+          <dt>{{product.controls.rise}}</dt>
+          <dd>A short {{product.controls.rise}} follows the attack quickly. A long {{product.controls.rise}} makes the expression position change more gradually as you play louder.</dd>
         </div>
         <div>
-          <dt>Fall</dt>
+          <dt>{{product.controls.fall}}</dt>
           <dd>Sets how quickly the expression position returns to its resting point as the signal fades.</dd>
         </div>
         <div>
-          <dt>Base</dt>
+          <dt>{{product.controls.base}}</dt>
           <dd>Sets the resting expression position when the input is quiet.</dd>
         </div>
         <div>
-          <dt>Invert</dt>
+          <dt>{{product.controls.invert}}</dt>
           <dd>Reverses the direction of expression movement.</dd>
         </div>
       </dl>
 
       <p class="tip">
-        Set Base while playing softly. Adjust Sensitivity with hard attacks,
-        then fine-tune Rise and Fall.
+        Set {{product.controls.base}} while playing softly. Adjust {{product.controls.sensitivity}} with hard attacks,
+        then fine-tune {{product.controls.rise}} and {{product.controls.fall}}.
       </p>
 
       <p class="tip">
-        <strong>Rise and Fall affect expression travel.</strong>
-        A slow Rise can keep short notes from reaching full travel, even at
-        maximum Sensitivity. A fast Fall can reset the position between notes.
+        <strong>{{product.controls.rise}} and {{product.controls.fall}} affect expression travel.</strong>
+        A slow {{product.controls.rise}} can keep short notes from reaching full travel, even at
+        maximum {{product.controls.sensitivity}}. A fast {{product.controls.fall}} can reset the position between notes.
       </p>
-      <footer><span>Weltgeist</span><span>3 / 4</span></footer>
+      <footer><span>{{product.name}}</span><span>3 / 4</span></footer>
     </section>
 
     <section class="page" aria-labelledby="examples">
@@ -105,7 +105,7 @@
 
 <div class="example">
   <h3>Auto-Swell</h3>
-  <p>Use a slow Rise and a low Base to fade notes in through an expression-controllable <strong>Volume</strong> Knob.</p>
+  <p>Use a slow {{product.controls.rise}} and a low {{product.controls.base}} to fade notes in through an expression-controllable <strong>Volume</strong> knob.</p>
 </div>
 
 <div class="example">
@@ -125,10 +125,10 @@
 
 <div class="example">
   <h3>Sidechain Ducking</h3>
-  <p>Feed the bass or bassdrum into Weltgeist. Use EXP to turn down the guitar’s <strong>Volume</strong> or cut just its low end with an <strong>EQ</strong> while the bass plays.</p>
+  <p>Feed the bass or bass drum into {{product.name}}. Use EXP to turn down the guitar’s <strong>Volume</strong> or cut just its low end with an <strong>EQ</strong> while the bass plays.</p>
 </div>
 
-      <footer><span>Weltgeist</span><span>4 / 4</span></footer>
+      <footer><span>{{product.name}}</span><span>4 / 4</span></footer>
     </section>
   </main>
 {{siteFooter}}

@@ -1,9 +1,11 @@
+import { productCurrency } from "./product.js";
+
 export function initializeCheckout() {
   window.SnipcartSettings = {
     publicApiKey: 'MTNhNWRhYzUtMDA0Ny00YWYzLThmYTQtMzc3NTI3Mjk0ZTFlNjM5MjA5OTYwOTkzNTE5MjA4',
     loadStrategy: "manual",
     modalStyle: "side",
-    currency: "eur"
+    currency: productCurrency.toLowerCase()
   };
 
   // Snipcart's embedded loader keeps the SDK deferred until the first shop action.

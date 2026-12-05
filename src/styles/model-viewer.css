@@ -35,15 +35,6 @@
     font-weight: 400;
 }
 
-.weltgeist-model-description {
-    margin: 1rem auto 0;
-
-    color: var(--muted);
-
-    font-size: 1rem;
-    line-height: 1.65;
-}
-
 .weltgeist-model-stage {
     position: relative;
 
@@ -77,10 +68,6 @@
 
     .weltgeist-model-stage {
         height: 400px;
-    }
-
-    .weltgeist-model-description {
-        font-size: 0.95rem;
     }
 }
 

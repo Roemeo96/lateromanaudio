@@ -7,6 +7,7 @@ Run `npm ci`, then `npm run dev` for local development. Use `npm run build` for 
 | `templates/*.html` | Page content and metadata for the landing page, manual, imprint and privacy policy. |
 | `templates/partials/` | Shared header, footer and stacked logo, plus the landing navigation, social link and repeated demo card. |
 | `src/i18n/en.js` | English copy and labels used during HTML generation. |
+| `src/product.js` | Product facts shared by the landing page, manual, structured data and checkout. |
 | `scripts/generate-pages.mjs`, `scripts/pages.mjs` | Assemble static HTML and list the public pages. Vite uses the same page list. |
 | `src/main.js` | Initializes the interactive landing page and connects the simulation output to the particles. Informational pages use HTML and CSS only. |
 | `src/mobile-menu.js`, `src/demo-carousel.js`, `src/reveal-sections.js` | Own their respective UI behavior. |
