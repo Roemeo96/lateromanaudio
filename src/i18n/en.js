@@ -2,25 +2,23 @@ export default {
   lang: "en",
 
   seo: {
-    canonical: "https://lateromanaudio.de/en/",
+    canonical: "https://lateromanaudio.de/",
     title: "Late Roman Audio | Weltgeist – Dynamics-Controlled Expression Pedal",
     description:
       "Weltgeist transforms your instrument's playing dynamics into expression-pedal control, letting you control compatible effects directly through your performance.",
     productDescription:
       "Dynamics-controlled expression pedal by Late Roman Audio.",
-    productUrl: "https://lateromanaudio.de/en/#pedal",
+    productUrl: "https://lateromanaudio.de/#pedal",
   },
 
   links: {
-    home: "/en/",
+    home: "/",
   },
 
   header: {
     homeAriaLabel: "Late Roman Audio – Home",
     openNavigationAriaLabel: "Open navigation",
     closeNavigationAriaLabel: "Close navigation",
-    themeToggleAriaLabel: "Switch to light mode",
-    themeToggleDarkAriaLabel: "Switch to dark mode",
     cartAriaLabel: "Open shopping cart",
     cart: "Cart",
     },
@@ -32,10 +30,6 @@ export default {
     demo: "Demo",
     simulation: "Simulation",
     specifications: "Specifications",
-  },
-
-  language: {
-    ariaLabel: "Select language",
   },
 
   hero: {
@@ -60,7 +54,7 @@ export default {
     status: "Coming soon",
     quantity: "Quantity",
     addToCart: "Add to cart",
-        itemUrl: "/en/",
+        itemUrl: "/",
     
 description: "Dynamics-controlled expression pedal by Late Roman Audio. Includes 2 × 60 cm TRS cables.",
 cablesIncluded: "2 × TRS cables (60 cm each) included",

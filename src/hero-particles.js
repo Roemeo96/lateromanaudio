@@ -15,7 +15,6 @@ const particleWobbleFactors =
   new WeakMap();
 
 let particlesEngineReady = false;
-let themeObserver = null;
 let lastKnownOutput = 0;
 
 function getParticleColor() {
@@ -35,12 +34,10 @@ function getParticleColor() {
     return particleColor;
   }
 
-  return "#eee8d5";
+  return "#11110f";
 }
 
 function createParticleOptions() {
-  const isLightMode = document.documentElement.dataset.theme !== "dark";
-
   return {
     fullScreen: {
       enable: false,
@@ -141,8 +138,8 @@ function createParticleOptions() {
 
       opacity: {
         value: {
-          min: isLightMode ? 0.35 : 0.1,
-          max: isLightMode ? 0.85 : 0.45,
+          min: 0.35,
+          max: 0.85,
         },
         animation: {
           enable: true,
@@ -213,34 +210,6 @@ async function initializeAllParticleContainers() {
   updateParticleWobble(lastKnownOutput);
 }
 
-function initializeThemeObserver() {
-  if (themeObserver) {
-    return;
-  }
-
-  themeObserver =
-    new MutationObserver(() => {
-      refreshSectionParticles()
-        .catch(error => {
-          console.error(
-            "Section particles could not be refreshed:",
-            error,
-          );
-        });
-    });
-
-  themeObserver.observe(
-    document.documentElement,
-    {
-      attributes: true,
-      attributeFilter: [
-        "data-theme",
-      ],
-    },
-  );
-}
-
-
 export async function initializeSectionParticles() {
   const prefersReducedMotion =
     window.matchMedia(
@@ -256,25 +225,6 @@ export async function initializeSectionParticles() {
     await loadWobbleUpdater(tsParticles);
 
     particlesEngineReady = true;
-  }
-
-  initializeThemeObserver();
-
-  await initializeAllParticleContainers();
-}
-
-export async function refreshSectionParticles() {
-  const prefersReducedMotion =
-    window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-  if (prefersReducedMotion) {
-    return;
-  }
-
-  if (!particlesEngineReady) {
-    return;
   }
 
   await initializeAllParticleContainers();

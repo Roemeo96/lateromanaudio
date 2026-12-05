@@ -20,31 +20,11 @@ const templatePath = resolve(
   "templates/index.html",
 );
 
+const defaultLocale = "en";
+
+// Add translation modules here and their generated pages to the Vite inputs.
 const locales = {
-  en: resolve(
-    projectRoot,
-    "src/i18n/en.js",
-  ),
-
-  de: resolve(
-    projectRoot,
-    "src/i18n/de.js",
-  ),
-
-  fr: resolve(
-    projectRoot,
-    "src/i18n/fr.js",
-  ),
-
-  it: resolve(
-    projectRoot,
-    "src/i18n/it.js",
-  ),
-
-  es: resolve(
-    projectRoot,
-    "src/i18n/es.js",
-  ),
+  en: "src/i18n/en.js",
 };
 
 function getNestedValue(
@@ -83,21 +63,17 @@ function renderTemplate(
   );
 }
 
+const template = await readFile(templatePath, "utf8");
+
 for (
   const [locale, translationPath]
   of Object.entries(locales)
 ) {
-  const template =
-    await readFile(
-      templatePath,
-      "utf8",
-    );
-
   const {
     default: translations,
   } = await import(
     pathToFileURL(
-      translationPath,
+      resolve(projectRoot, translationPath),
     ).href,
   );
 
@@ -107,43 +83,12 @@ for (
       translations,
     );
 
-  const outputPath = resolve(
-    projectRoot,
-    locale,
-    "index.html",
-  );
+  const outputFile =
+    locale === defaultLocale ? "index.html" : `${locale}/index.html`;
+  const outputPath = resolve(projectRoot, outputFile);
 
-  await mkdir(
-    dirname(outputPath),
-    {
-      recursive: true,
-    },
-  );
+  await mkdir(dirname(outputPath), { recursive: true });
+  await writeFile(outputPath, html, "utf8");
 
-  await writeFile(
-    outputPath,
-    html,
-    "utf8",
-  );
-
-  console.log(
-    `Generated ${locale}/index.html`,
-  );
-
-  if (locale === "en") {
-    const rootOutputPath = resolve(
-      projectRoot,
-      "index.html",
-    );
-
-    await writeFile(
-      rootOutputPath,
-      html,
-      "utf8",
-    );
-
-    console.log(
-      "Generated index.html (English default)",
-    );
-  }
+  console.log(`Generated ${outputFile} (${locale})`);
 }

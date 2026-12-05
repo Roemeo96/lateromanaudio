@@ -7,88 +7,9 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
-  color-scheme: dark;
-  --background: #000000;
-  --background-rgb: 0 0 0;
-
-  --surface: #0e0e0d;
-  --surface-rgb: 14 14 13;
-  --surface-deep: #020202;
-  --control-surface: #222222;
-
-  --text: #eee8d5;
-  --text-rgb: 238 232 213;
-
-  --muted: #a8aa9f;
-
-  --accent: #eee8d5;
-  --accent-rgb: 238 232 213;
-  --on-accent: #11110f;
-
---tertiary: #f5787b;
---tertiary-rgb: 245 120 123;
---tertiary-strong: #ff9294;
-
-  --border: rgb(255 255 255 / 12%);
-
-  --shadow-rgb: 0 0 0;
-  --highlight-rgb: 255 255 255;
-  --chart-guide-rgb: 245 242 234;
-
-  --background-glow: rgb(200 255 77 / 8%);
-
-
   color: var(--text);
   background: var(--background);
-
-  --panel-shadow:
-  0 1.5rem 4rem rgb(var(--shadow-rgb) / 25%),
-  inset 0 1px rgb(var(--highlight-rgb) / 6%);
-
-  --particle-color: #eee8d5;
 }
-
-
-:root:not([data-theme="dark"]) {
-  color-scheme: light;
-
---background: #f4f1e6;
---background-rgb: 244 241 230;
-
---surface: #f7f6f0;
---surface-rgb: 247 246 240;
---surface-deep: #fdfcfa;
---control-surface: #e5e4df;
-
-  --text: #11110f;
-  --text-rgb: 17 17 15;
-
-  --muted: #65655f;
-
-  --accent: #11110f;
-  --accent-rgb: 17 17 15;
---on-accent: #faf9f6;
-
---tertiary: #B433AB;
---tertiary-rgb: 180 51 171;
---tertiary-strong: #96191e;
-
-  --border: rgb(0 0 0 / 14%);
-
-  --shadow-rgb: 0 0 0;
-  --highlight-rgb: 255 255 255;
-  --chart-guide-rgb: 17 17 15;
-
-  --background-glow: rgb(255 118 95 / 8%);
-
-  --panel-shadow:
-    0 1.5rem 4rem rgb(var(--shadow-rgb) / 12%),
-    inset 0 1px rgb(var(--highlight-rgb) / 40%);
-
-  --particle-color: #11110f;
-}
-
-
 
 * {
   box-sizing: border-box;
@@ -146,8 +67,8 @@ main,
 main section {
   background-image:
     linear-gradient(
-      rgba(254, 253, 249, 0.85),
-      rgba(254, 253, 249, 0.85)
+      var(--texture-overlay),
+      var(--texture-overlay)
     ),
     url("/buried.png") !important;
   background-repeat: repeat !important;

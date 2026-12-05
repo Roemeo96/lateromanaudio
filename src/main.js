@@ -29,17 +29,11 @@ import {
   initializeDemoCarousel,
 } from './demo-carousel.js';
 
-import {
-  initializeThemeToggle,
-} from "./theme.js";
-
 import "@google/model-viewer";
 
 initializeDemoCarousel();
 
 initializeMobileMenu();
-
-initializeThemeToggle();
 
 initializePurchaseControls();
 

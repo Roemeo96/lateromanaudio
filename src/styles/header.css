@@ -176,63 +176,6 @@
   color: var(--text);
 }
 
-
-.site-header-theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-
-  border: 0;
-
-  background: transparent;
-  color:
-    rgb(var(--text-rgb) / 72%);
-
-  cursor: pointer;
-
-  transition: color 180ms ease;
-}
-
-.site-header-theme-toggle:hover,
-.site-header-theme-toggle:focus-visible {
-  color: var(--text);
-}
-
-.site-header-theme-toggle:focus-visible {
-  outline: 1px solid var(--text);
-  outline-offset: 0.25rem;
-}
-
-.site-header-theme-icon {
-  width: 1rem;
-  height: 1rem;
-
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.site-header-theme-icon--moon {
-  display: none;
-}
-
-:root:not([data-theme="dark"])
-.site-header-theme-icon--sun {
-  display: none;
-}
-
-:root:not([data-theme="dark"])
-.site-header-theme-icon--moon {
-  display: block;
-}
-
-
 /* Burger button */
 
 .site-header-menu-toggle {
@@ -295,24 +238,6 @@
 /* Mobile */
 
 @media (max-width: 900px) {
-
-    
-.site-header--legal
-.site-header-theme-toggle {
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-
-  justify-content: center;
-}
-
-.site-header-theme-toggle {
-  width: 100%;
-  height: auto;
-  padding: 0.85rem 0;
-
-  justify-content: flex-start;
-}
 
   .site-header {
     display: grid;
@@ -385,43 +310,4 @@
       translateY(-5px)
       rotate(-45deg);
   }
-}
-
-
-
-.site-header-language {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.site-header-language-link {
-  color: var(--text-muted);
-  text-decoration: none;
-
-  transition:
-    color 160ms ease,
-    opacity 160ms ease;
-}
-
-.site-header-language-link:hover {
-  color: var(--text);
-}
-
-.site-header-language-separator {
-  color: var(--text-muted);
-  opacity: 0.45;
-}
-
-html[lang="en"] .site-header-language-link--en,
-html[lang="de"] .site-header-language-link--de,
-html[lang="fr"] .site-header-language-link--fr,
-html[lang="it"] .site-header-language-link--it,
-html[lang="es"] .site-header-language-link--es {
-  color: var(--accent);
-  pointer-events: none;
 }

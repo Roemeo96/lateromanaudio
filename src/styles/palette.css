@@ -1,0 +1,39 @@
+:root {
+  color-scheme: only light;
+
+  --background: #f4f1e6;
+  --background-rgb: 244 241 230;
+
+  --surface: #f7f6f0;
+  --surface-rgb: 247 246 240;
+  --surface-deep: #fdfcfa;
+  --control-surface: #e5e4df;
+
+  --text: #11110f;
+  --text-rgb: 17 17 15;
+
+  --muted: #65655f;
+
+  --accent: #11110f;
+  --accent-rgb: 17 17 15;
+  --on-accent: #faf9f6;
+
+  --tertiary: #B433AB;
+  --tertiary-rgb: 180 51 171;
+  --tertiary-strong: #96191e;
+
+  --border: rgb(0 0 0 / 14%);
+
+  --shadow-rgb: 0 0 0;
+  --highlight-rgb: 255 255 255;
+  --chart-guide-rgb: 17 17 15;
+
+  --background-glow: rgb(255 118 95 / 8%);
+
+  --panel-shadow:
+    0 1.5rem 4rem rgb(var(--shadow-rgb) / 12%),
+    inset 0 1px rgb(var(--highlight-rgb) / 40%);
+
+  --texture-overlay: rgb(254 253 249 / 85%);
+  --particle-color: #11110f;
+}
