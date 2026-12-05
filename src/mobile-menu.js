@@ -22,13 +22,8 @@ export function initializeMobileMenu() {
     return;
   }
 
-  const openLabel =
-    toggle.dataset.labelOpen
-    || 'Open navigation';
-
-  const closeLabel =
-    toggle.dataset.labelClose
-    || 'Close navigation';
+  const openLabel = toggle.getAttribute('aria-label');
+  const closeLabel = toggle.dataset.labelClose;
 
   header.classList.add(
     'has-mobile-menu',

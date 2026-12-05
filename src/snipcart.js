@@ -18,12 +18,8 @@ export function initializeCheckout() {
   document.addEventListener(
     'snipcart.ready',
     () => {
-      const language =
-        document.documentElement.lang
-        || 'en';
-
       window.Snipcart.api.session.setLanguage(
-        language,
+        document.documentElement.lang,
       );
 
       snipcartReady = true;

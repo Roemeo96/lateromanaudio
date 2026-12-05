@@ -1,10 +1,8 @@
 .app {
   display: grid;
-  grid-template-columns:
-    minmax(260px, 320px)
-    minmax(0, 1fr);
-
-  gap: 2rem;
+  grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
 
   width: min(1000px, calc(100% - 3rem));
 
@@ -39,7 +37,7 @@
 
 .pedal-product-name {
   margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.3rem;
 
   font-size: clamp(1.25rem, 3vw, 1.8rem);
   font-weight: 400;
@@ -61,13 +59,14 @@
 .visualization-header h3 {
   margin: 0;
 
-  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  max-width: none;
   font-weight: 400;
   letter-spacing: 0.02em;
 }
 
 .pedal-header {
-  padding-top: 1.5rem;
+  padding-top: 0;
 }
 
 .control {
@@ -281,7 +280,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
   outline-offset: 3px;
 }
 
-
 .live-values {
   display: none;
 }
@@ -389,7 +387,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
   text-transform: uppercase;
 }
 
-
 .simulation-input-control {
   display: flex;
   flex-direction: column;
@@ -431,7 +428,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 
   color:
     rgb(var(--text-rgb) / 65%);
-
 
   font-size: 0.82rem;
   font-weight: 400;
@@ -592,10 +588,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
     margin-top: 0;
   }
 
-  .app {
-    grid-template-columns: 1fr;
-  }
-
   .pedal-panel {
     min-height: auto;
     padding: 1.25rem;
@@ -636,23 +628,11 @@ input[type="range"]:focus-visible::-moz-range-thumb {
   .input-source-selector {
     flex-wrap: wrap;
   }
-  
 }
-/* Simulation layout: input and controls together, illustration on the right. */
-.app {
-  grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
-  gap: clamp(1.25rem, 2.5vw, 2.5rem);
-  align-items: start;
-}
+
 .pedal-panel,
 .visualization-panel {
   padding: clamp(0.75rem, 1.5vw, 1.5rem);
-}
-.pedal-header {
-  padding-top: 0;
-}
-.pedal-product-name {
-  margin-bottom: 1.3rem;
 }
 .pedal-panel .simulation-input-control {
   min-width: 0;
@@ -688,10 +668,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 .visualization-header {
   margin-bottom: clamp(2rem, 5vw, 4rem);
 }
-.visualization-header h3 {
-  max-width: none;
-  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
-}
 .expression-pedal-stage {
   width: 100%;
   padding-block: 0.5rem 1rem;
@@ -705,8 +681,9 @@ input[type="range"]:focus-visible::-moz-range-thumb {
   height: 2px;
   margin-top: 0.9rem;
   background: var(--border);
-  overflow: visible;
+  overflow: hidden;
 }
+
 .expression-position-meter__fill {
   display: block;
   width: 0%;
@@ -732,14 +709,8 @@ input[type="range"]:focus-visible::-moz-range-thumb {
   }
 }
 
-
 #input-level {
   --range-accent: var(--tertiary);
-}
-
-.expression-position-meter {
-  position: relative;
-  overflow: hidden;
 }
 
 .expression-position-meter__maximum-fill {

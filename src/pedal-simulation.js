@@ -190,28 +190,17 @@ export function createPedalSimulation({ onOutput } = {}) {
       String(state.input);
   }
 
-function renderPedalPosition() {
-  if (!pedalTreadle) return;
+  function renderPedalPosition() {
+    const position = Math.max(0, Math.min(1, state.currentOutput / 5));
+    const angle = 3 - position * 13;
+    pedalTreadle.setAttribute('transform', `rotate(${angle.toFixed(2)} 440 207)`);
 
-
-  const position = Math.max(
-    0,
-    Math.min(1, state.currentOutput / 5),
-  );
-
-
-  const angle = 3 - position * 13;
-  pedalTreadle.setAttribute(
-    'transform',
-    `rotate(${angle.toFixed(2)} 440 207)`,
-  );
-
-  if (positionMeter && positionMeterFill) {
-    const percentage = position * 100;
-    positionMeterFill.style.width = `${percentage}%`;
-    positionMeter.setAttribute('aria-valuenow', String(Math.round(percentage)));
+    if (positionMeter && positionMeterFill) {
+      const percentage = position * 100;
+      positionMeterFill.style.width = `${percentage}%`;
+      positionMeter.setAttribute('aria-valuenow', String(Math.round(percentage)));
+    }
   }
-}
 
   function renderOutput() {
     currentOutputValue.textContent =
@@ -248,19 +237,12 @@ function renderPedalPosition() {
 
   let inputSourceRequestId = 0;
 
-  let liveAudioOperation =
-    Promise.resolve();
+  // Serialize microphone changes while permission prompts are pending.
+  let liveAudioOperation = Promise.resolve();
 
   function runLiveAudioOperation(operation) {
-    const operationPromise =
-      liveAudioOperation.then(
-        operation,
-        operation,
-      );
-
-    liveAudioOperation =
-      operationPromise.catch(() => {});
-
+    const operationPromise = liveAudioOperation.then(operation);
+    liveAudioOperation = operationPromise.catch(() => {});
     return operationPromise;
   }
 

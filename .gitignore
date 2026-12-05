@@ -1,10 +1,12 @@
-node_modules/
-dist/
-.vite/
-logos/
-particles-video.html
-3d-video.html
-simulation-fixed.html
+/node_modules/
+/dist/
+/.vite/
+
+# Local artwork and video capture pages
+/logos/
+/particles-video.html
+/3d-video.html
+/simulation-fixed.html
 
 # Pages generated from templates/
 /index.html

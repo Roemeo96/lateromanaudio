@@ -178,9 +178,6 @@
 
   color: var(--text);
 }
-
-/* Burger button */
-
 .site-header-menu-toggle {
   display: none;
 
@@ -236,9 +233,6 @@
     transform 180ms ease,
     opacity 180ms ease;
 }
-
-
-/* Mobile */
 
 @media (max-width: 900px) {
 

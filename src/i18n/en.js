@@ -21,7 +21,7 @@ export default {
     closeNavigationAriaLabel: "Close navigation",
     cartAriaLabel: "Open shopping cart",
     cart: "Cart",
-    },
+  },
 
   nav: {
     ariaLabel: "Main navigation",
@@ -54,34 +54,33 @@ export default {
     status: "Coming soon",
     quantity: "Quantity",
     addToCart: "Add to cart",
-        itemUrl: "/",
-    
-description: "Dynamics-controlled expression pedal by Late Roman Audio. Includes 2 × 60 cm TRS cables.",
-cablesIncluded: "2 × TRS cables (60 cm each) included",
-cablesDescription: "Two basic TRS cables are included so you can connect Weltgeist right out of the box. Since cable length, color, and connector type depend on your pedalboard, they're intended as a practical starting point rather than a one-size-fits-all solution.",
+    itemUrl: "/",
 
+    description: "Dynamics-controlled expression pedal by Late Roman Audio. Includes 2 × 60 cm TRS cables.",
+    cablesIncluded: "2 × TRS cables (60 cm each) included",
+    cablesDescription: "Two basic TRS cables are included so you can connect Weltgeist right out of the box. Since cable length, color, and connector type depend on your pedalboard, they're intended as a practical starting point rather than a one-size-fits-all solution.",
   },
 
-why: {
-  heading: "Why Weltgeist?",
-  principle:
-    "Weltgeist emulates the potentiometer inside a traditional expression pedal. As you play, it changes the resistance seen by a compatible expression input, moving the assigned parameter in real time.",
-  benefit:
-    "That lets the pedals you already own respond to your playing dynamics, even if they have no built-in dynamic control. Here are a few things you can do with it.",
-  effects: {
-    modulation: "Dynamic Modulation",
-    swell: "Auto-Swell",
-    filters: "Envelope Filters",
-    dirt: "Dynamic Dirt",
-    delayReverb: "Dynamic Delay &amp; Reverb",
-    ducking: "Sidechain Ducking",
+  why: {
+    heading: "Why Weltgeist?",
+    principle:
+      "Weltgeist emulates the potentiometer inside a traditional expression pedal. As you play, it changes the resistance seen by a compatible expression input, moving the assigned parameter in real time.",
+    benefit:
+      "That lets the pedals you already own respond to your playing dynamics, even if they have no built-in dynamic control. Here are a few things you can do with it.",
+    effects: {
+      modulation: "Dynamic Modulation",
+      swell: "Auto-Swell",
+      filters: "Envelope Filters",
+      dirt: "Dynamic Dirt",
+      delayReverb: "Dynamic Delay &amp; Reverb",
+      ducking: "Sidechain Ducking",
+    },
+    manual: {
+      title: "Weltgeist Manual",
+      description: "Signal routing, controls and example setups.",
+      action: "Open manual",
+    },
   },
-  manual: {
-    title: "Weltgeist Manual",
-    description: "Signal routing, controls and example setups.",
-    action: "Open manual",
-  },
-},
 
   model: {
     kicker: "WELTGEIST / INTERACTIVE 3D",
@@ -174,24 +173,23 @@ why: {
       heading: "From Dynamics to Expression",
     },
     input: {
-        source: "Input Source",
-        manual: "Manual",
-        liveAudio: "Live Audio",
-        listening: "Listening…",
-        privacy: "Processed locally in your browser. Not uploaded.",
-        level: "Input Level",
+      source: "Input Source",
+      manual: "Manual",
+      liveAudio: "Live Audio",
+      listening: "Listening…",
+      privacy: "Processed locally in your browser. Not uploaded.",
+      level: "Input Level",
 
-        requesting: "Requesting audio access…",
-        accessDenied: "Audio input access denied.",
-        noDevice: "No audio input device found.",
-        startFailed: "Audio input could not be started.",
-        },
+      requesting: "Requesting audio access…",
+      accessDenied: "Audio input access denied.",
+      noDevice: "No audio input device found.",
+      startFailed: "Audio input could not be started.",
+    },
     values: {
       input: "Input",
       output: "Output",
     },
   },
-
 
   specifications: {
     heading: "Specifications",
@@ -232,10 +230,10 @@ why: {
       value: "300 g",
     },
     compatibility: {
-  heading: "Compatibility Notice",
-  description:
-    "The pedal emulates the behavior of an expression-pedal potentiometer, but neither a perfectly linear transfer characteristic nor a constant total resistance across the emulated travel is guaranteed. Use it only with devices that do not require a specific potentiometer resistance. The output is not a true CV signal and may not be compatible with all devices.",
-},
+      heading: "Compatibility Notice",
+      description:
+        "The pedal emulates the behavior of an expression-pedal potentiometer, but neither a perfectly linear transfer characteristic nor a constant total resistance across the emulated travel is guaranteed. Use it only with devices that do not require a specific potentiometer resistance. The output is not a true CV signal and may not be compatible with all devices.",
+    },
   },
 
   footer: {

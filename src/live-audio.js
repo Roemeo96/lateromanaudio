@@ -42,18 +42,7 @@ export function createLiveAudioInput({
         - minimumDb
       );
 
-    return {
-      rms,
-      db,
-      normalized:
-        Math.min(
-          1,
-          Math.max(
-            0,
-            normalized,
-          ),
-        ),
-    };
+    return Math.min(1, Math.max(0, normalized));
   }
 
   function smoothLiveAudioLevel(
@@ -123,19 +112,14 @@ export function createLiveAudioInput({
         / liveAudioSamples.length,
       );
 
-    const audioLevel =
-      normalizeLiveAudioLevel(
-        rms,
-      );
-
+    const normalized = normalizeLiveAudioLevel(rms);
     const smoothedInput =
       smoothLiveAudioLevel(
-        audioLevel.normalized,
+        normalized,
         frameTime,
       );
 
     onInput(smoothedInput);
-
 
     liveAudioAnimationFrame =
       requestAnimationFrame(
@@ -192,11 +176,6 @@ export function createLiveAudioInput({
       liveAudioAnalyser,
     );
 
-    console.log(
-      'Live audio stream opened:',
-      liveAudioStream,
-    );
-
     liveAudioAnimationFrame =
       requestAnimationFrame(
         measureLiveAudioLevel,
@@ -246,10 +225,6 @@ export function createLiveAudioInput({
       liveAudioStream =
         null;
     }
-
-    console.log(
-      'Live audio stream stopped.',
-    );
   }
 
   return {
