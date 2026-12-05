@@ -367,7 +367,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 
 .expression-pedal-illustration__brand {
   fill: var(--muted);
-  font-family: "Times New Roman", Times, serif;
   font-size: 15px;
   letter-spacing: 3px;
 }
@@ -433,10 +432,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
   color:
     rgb(var(--text-rgb) / 65%);
 
-  font-family:
-    "Times New Roman",
-    Times,
-    serif;
 
   font-size: 0.82rem;
   font-weight: 400;
@@ -492,10 +487,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 .live-audio-privacy {
   margin: 0;
 
-  font-family:
-    "Times New Roman",
-    Times,
-    serif;
 }
 
 .live-audio-status {

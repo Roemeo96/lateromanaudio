@@ -38,7 +38,7 @@
 
 /* Keyboard interaction */
 :focus-visible {
-  outline-color: var(--tertiary);
+  outline-color: var(--focus-ring);
 }
 
 

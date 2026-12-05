@@ -50,10 +50,6 @@
 .text-logo {
   color: var(--text);
 
-  font-family:
-    "Times New Roman",
-    Times,
-    serif;
 
   font-size: clamp(1.8rem, 7vw, 2.375rem);
   font-weight: 900;
@@ -109,10 +105,6 @@
 
   color: var(--text);
 
-  font-family:
-    "Times New Roman",
-    Times,
-    serif;
 
   font-size: clamp(0.75rem, 2.5vw, 1rem);
   line-height: 1.7;

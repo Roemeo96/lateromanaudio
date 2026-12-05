@@ -17,26 +17,6 @@ const particleWobbleFactors =
 let particlesEngineReady = false;
 let lastKnownOutput = 0;
 
-function getParticleColor() {
-  const rootStyles =
-    getComputedStyle(
-      document.documentElement,
-    );
-
-  const particleColor =
-    rootStyles
-      .getPropertyValue(
-        "--particle-color",
-      )
-      .trim();
-
-  if (particleColor) {
-    return particleColor;
-  }
-
-  return "#11110f";
-}
-
 function createParticleOptions() {
   return {
     fullScreen: {
@@ -86,7 +66,7 @@ function createParticleOptions() {
           enable: true,
 
           color: {
-            value: getParticleColor(),
+            value: getComputedStyle(document.documentElement).color,
           },
         },
       },

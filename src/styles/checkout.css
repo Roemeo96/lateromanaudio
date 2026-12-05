@@ -1,0 +1,22 @@
+/* Snipcart inserts its cart on demand and reads these public theme variables. */
+#snipcart {
+  --color-default: var(--text);
+  --color-alt: var(--muted);
+  --color-icon: var(--accent);
+  --borderColor-default: var(--border);
+  --bgColor-default: var(--surface);
+  --bgColor-alt: var(--background);
+  --bgColor-modal: var(--surface-deep);
+
+  --color-link: var(--accent);
+  --color-link-hover: var(--tertiary);
+
+  --color-buttonPrimary: var(--on-accent);
+  --color-buttonPrimary-hover: var(--on-accent);
+  --color-buttonPrimary-active: var(--on-accent);
+  --color-buttonPrimary-focus: var(--on-accent);
+  --bgColor-buttonPrimary: var(--accent);
+  --bgColor-buttonPrimary-hover: var(--tertiary);
+  --bgColor-buttonPrimary-active: var(--accent);
+  --bgColor-buttonPrimary-focus: var(--accent);
+}

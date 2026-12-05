@@ -1,6 +1,6 @@
 
 .legal-page {
-  width: min(100% - 2rem, 800px);
+  width: min(100% - 2rem, var(--reading-width));
   margin: 0 auto;
   padding: clamp(4rem, 8vw, 7rem) 0;
 }
@@ -34,8 +34,6 @@
 .legal-page p,
 .legal-page li,
 .legal-page address {
-  color: var(--text);
-
   font-size: 1rem;
   line-height: 1.7;
   letter-spacing: 0.02em;
@@ -49,17 +47,19 @@
   color: var(--accent);
 }
 
+.legal-page a:hover {
+  color: var(--tertiary);
+}
+
 .legal-page ul {
   padding-left: 1.5rem;
 }
 
-.legal-page-updated {
+.legal-page .legal-page-updated {
   margin-top: 4rem;
-
-  color: var(--muted) !important;
-
-  font-size: 0.8rem !important;
-  letter-spacing: 0.1em !important;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 

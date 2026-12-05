@@ -1,8 +1,9 @@
 :root {
-  font-family:
-    "Times New Roman",
-    Times,
-    serif;
+  --font-serif: "Times New Roman", Times, serif;
+  --reading-width: 800px;
+  --footer-width: 1080px;
+
+  font-family: var(--font-serif);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -19,14 +20,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-
-  background:
-    radial-gradient(
-      circle at top left,
-      var(--background-glow),
-      transparent 35rem
-    ),
-    var(--background);
+  background-color: var(--background);
 }
 
 html {
@@ -61,17 +55,14 @@ input {
 }
 
 
-/* Buried-Textur mit abgestimmter Creme-Schicht */
+/* Keep the landing-page texture on each section and beneath the site shell. */
 body,
-main,
-main section {
+.landing-page main,
+.landing-page main section {
   background-image:
     linear-gradient(
       var(--texture-overlay),
       var(--texture-overlay)
     ),
-    url("/buried.png") !important;
-  background-repeat: repeat !important;
-  background-size: auto !important;
-  background-attachment: scroll !important;
+    url("/buried.png");
 }
