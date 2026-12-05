@@ -1,62 +1,41 @@
-import './styles/main.css';
-
-import {
-  initializeRevealSections,
-} from './reveal-sections.js';
-
-import {
-  initializeRangeFills,
-} from './range-fill.js';
-
-import {
-  initializePurchaseControls,
-} from './purchase.js';
-
-import {
-  initializeSectionParticles,
-  updateParticleWobble,
-} from './hero-particles.js';
-
-import {
-  createPedalSimulation,
-} from './pedal-simulation.js';
-
-import {
-  initializeMobileMenu,
-} from './mobile-menu.js';
-
-import {
-  initializeDemoCarousel,
-} from './demo-carousel.js';
+import "./styles/main.css";
 
 import "@google/model-viewer";
+import { initializeDemoCarousel } from "./demo-carousel.js";
+import { initializeMobileMenu } from "./mobile-menu.js";
+import { createPedalSimulation } from "./pedal-simulation.js";
+import { initializePurchaseControls } from "./purchase.js";
+import { initializeRangeFills } from "./range-fill.js";
+import { initializeRevealSections } from "./reveal-sections.js";
+import { initializeSectionParticles } from "./section-particles.js";
+import { initializeCheckout } from "./snipcart.js";
 
+initializeCheckout();
 initializeDemoCarousel();
-
 initializeMobileMenu();
-
 initializePurchaseControls();
-
-const pedalSimulation =
-  createPedalSimulation();
-
 initializeRevealSections();
 
-pedalSimulation.render();
+let updateParticles;
+function renderParticles(output) {
+  try {
+    updateParticles?.(output);
+  } catch (error) {
+    console.error("Particle wobble could not be updated:", error);
+  }
+}
+
+const simulation = createPedalSimulation({ onOutput: renderParticles });
+simulation.render();
 
 initializeSectionParticles()
-  .then(() => {
-    updateParticleWobble(
-      pedalSimulation.getCurrentOutput(),
-    );
+  .then(update => {
+    updateParticles = update;
+    renderParticles(simulation.getCurrentOutput());
   })
-  .catch((error) => {
-    console.error(
-      "Section particles could not be initialized:",
-      error,
-    );
+  .catch(error => {
+    console.error("Section particles could not be initialized:", error);
   });
 
-pedalSimulation.start();
-
+simulation.start();
 initializeRangeFills();

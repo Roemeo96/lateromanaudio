@@ -10,11 +10,7 @@ import {
   calculateOutput,
 } from './pedal-model.js';
 
-import {
-  updateParticleWobble,
-} from './hero-particles.js';
-
-export function createPedalSimulation() {
+export function createPedalSimulation({ onOutput } = {}) {
   const state = {
     base: 0,
     sensitivity: 4,
@@ -142,16 +138,11 @@ export function createPedalSimulation() {
         state.input,
         getSettings(),
       );
-      if (positionMeterMaximum) {
-  const maximumOutput = calculateOutput(
-    1,
-    getSettings(),
-  );
 
-  const percentage = maximumOutput / 5 * 100;
-
-  positionMeterMaximum.style.width = `${percentage}%`;
-}
+    if (positionMeterMaximum) {
+      const maximumOutput = calculateOutput(1, getSettings());
+      positionMeterMaximum.style.width = `${maximumOutput / 5 * 100}%`;
+    }
   }
 
   updateTargetOutput();
@@ -329,16 +320,7 @@ function renderPedalPosition() {
 
     renderOutput();
 
-    try {
-      updateParticleWobble(
-        state.currentOutput,
-      );
-    } catch (error) {
-      console.error(
-        'Particle wobble could not be updated:',
-        error,
-      );
-    }
+    onOutput?.(state.currentOutput);
   }
 
   function showLiveAudioInfo(message = '') {
@@ -477,39 +459,26 @@ function renderPedalPosition() {
     );
   });
 
-  baseInput.addEventListener(
-    'input',
-    event => {
-      const newValue =
-        Number(event.target.value);
-
-      if (!Number.isFinite(newValue)) {
-        return;
+  function bindNumberInput(input, onValue) {
+    input.addEventListener('input', () => {
+      const value = Number(input.value);
+      if (Number.isFinite(value)) {
+        onValue(value);
       }
+    });
+  }
 
-      state.base = newValue;
+  bindNumberInput(baseInput, value => {
+    state.base = value;
+    updateTargetOutput();
+    renderControls();
+  });
 
-      updateTargetOutput();
-      renderControls();
-    },
-  );
-
-  sensitivityInput.addEventListener(
-    'input',
-    event => {
-      const newValue =
-        Number(event.target.value);
-
-      if (!Number.isFinite(newValue)) {
-        return;
-      }
-
-      state.sensitivity = newValue;
-
-      updateTargetOutput();
-      renderControls();
-    },
-  );
+  bindNumberInput(sensitivityInput, value => {
+    state.sensitivity = value;
+    updateTargetOutput();
+    renderControls();
+  });
 
   inputLevelInput.addEventListener(
     'input',
@@ -533,35 +502,15 @@ function renderPedalPosition() {
     },
   );
 
-  attackInput.addEventListener(
-    'input',
-    event => {
-      const newValue =
-        Number(event.target.value);
+  bindNumberInput(attackInput, value => {
+    state.attackMs = value;
+    renderControls();
+  });
 
-      if (!Number.isFinite(newValue)) {
-        return;
-      }
-
-      state.attackMs = newValue;
-      renderControls();
-    },
-  );
-
-  releaseInput.addEventListener(
-    'input',
-    event => {
-      const newValue =
-        Number(event.target.value);
-
-      if (!Number.isFinite(newValue)) {
-        return;
-      }
-
-      state.releaseMs = newValue;
-      renderControls();
-    },
-  );
+  bindNumberInput(releaseInput, value => {
+    state.releaseMs = value;
+    renderControls();
+  });
 
   invertInput.addEventListener(
     'change',

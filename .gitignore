@@ -5,3 +5,9 @@ logos/
 particles-video.html
 3d-video.html
 simulation-fixed.html
+
+# Pages generated from templates/
+/index.html
+/imprint.html
+/privacy.html
+/weltgeist-manual.html

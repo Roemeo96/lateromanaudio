@@ -2,21 +2,6 @@ import { tsParticles } from "@tsparticles/engine";
 import { loadSlim } from "@tsparticles/slim";
 import { loadWobbleUpdater } from "@tsparticles/updater-wobble";
 
-const PARTICLE_CONTAINER_IDS = [
-  "hero-particles",
-  "features-particles",
-  "why-weltgeist-particles",
-  "specifications-particles",
-  "simulation-particles",
-];
-
-const particleContainers = [];
-const particleWobbleFactors =
-  new WeakMap();
-
-let particlesEngineReady = false;
-let lastKnownOutput = 0;
-
 function createParticleOptions() {
   return {
     fullScreen: {
@@ -145,75 +130,28 @@ function createParticleOptions() {
   };
 }
 
-function clearParticleContainers() {
-  particleContainers.forEach(
-    container => {
-      container.destroy();
-    },
-  );
-
-  particleContainers.length = 0;
-}
-
-/**
- *
- * @param {string} containerId
- */
-async function initializeParticles(containerId) {
-  const particleContainer =
-    document.getElementById(containerId);
-
-  if (!particleContainer) {
-    return;
-  }
-
-  const container =
-    await tsParticles.load({
-      id: containerId,
-      options: createParticleOptions(),
-    });
-
-  if (container) {
-    particleContainers.push(container);
-  }
-}
-async function initializeAllParticleContainers() {
-  clearParticleContainers();
-
-  await Promise.all(
-    PARTICLE_CONTAINER_IDS.map(
-      containerId =>
-        initializeParticles(containerId),
-    ),
-  );
-
-  updateParticleWobble(lastKnownOutput);
-}
-
 export async function initializeSectionParticles() {
-  const prefersReducedMotion =
-    window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-  if (prefersReducedMotion) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
 
-  if (!particlesEngineReady) {
-    await loadSlim(tsParticles);
-    await loadWobbleUpdater(tsParticles);
-
-    particlesEngineReady = true;
+  const elements = [...document.querySelectorAll(".section-particles[id]")];
+  if (elements.length === 0) {
+    return;
   }
 
-  await initializeAllParticleContainers();
+  await loadSlim(tsParticles);
+  await loadWobbleUpdater(tsParticles);
+
+  const containers = (await Promise.all(elements.map(element =>
+    tsParticles.load({ id: element.id, options: createParticleOptions() })
+  ))).filter(Boolean);
+  const wobbleFactors = new WeakMap();
+
+  return output => updateParticleWobble(containers, wobbleFactors, output);
 }
 
-export function updateParticleWobble(currentOutput) {
-  lastKnownOutput =
-    currentOutput;
-
+function updateParticleWobble(containers, wobbleFactors, currentOutput) {
   const normalizedPosition = Math.min(
     1,
     Math.max(0, currentOutput / 5),
@@ -234,7 +172,7 @@ export function updateParticleWobble(currentOutput) {
   const maximumOpacity =
     0.7 + normalizedPosition * 0.25;
 
-  particleContainers.forEach(
+  containers.forEach(
     container => {
       const particles =
         container.particles;
@@ -252,14 +190,14 @@ export function updateParticleWobble(currentOutput) {
         }
 
         let factor =
-          particleWobbleFactors.get(
+          wobbleFactors.get(
             particle,
           );
 
         if (factor === undefined) {
           factor = Math.random();
 
-          particleWobbleFactors.set(
+          wobbleFactors.set(
             particle,
             factor,
           );

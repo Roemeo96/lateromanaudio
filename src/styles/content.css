@@ -209,3 +209,14 @@
 .effect-keywords-line {
   text-align: center;
 }
+
+.effect-keywords > span {
+  display: inline-block;
+  transition: color 380ms ease;
+}
+
+@media (hover: hover) {
+  .effect-keywords > span:hover {
+    color: var(--tertiary);
+  }
+}

@@ -73,8 +73,6 @@
     ),
     var(--surface);
 
-  color: var(--muted);
-
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -98,6 +96,10 @@
 
   font-size: 0.7rem;
   letter-spacing: 0.16em;
+}
+
+.demo-card-content .demo-card-number {
+  color: var(--tertiary);
 }
 
 .demo-card-content h3 {
@@ -142,7 +144,7 @@
 }
 
 .demo-carousel-status span.is-active {
-  background: var(--accent);
+  background: var(--tertiary);
 }
 
 .demo-carousel-buttons {

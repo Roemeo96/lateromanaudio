@@ -37,7 +37,7 @@
   font-weight: normal;
 }
 
-.eyebrow, :where(.manual-content) footer {
+:where(.manual-content) footer {
   font-size: 8pt;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -63,7 +63,14 @@
 .cover footer { justify-content: center; }
 .cover-title { margin: auto 0; padding-bottom: 8mm; }
 .subtitle { margin-top: 3mm; font-size: 11pt; }
-.edition { margin-top: 8mm; }
+.manual-eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
 
 .manual-logo {
   display: flex;

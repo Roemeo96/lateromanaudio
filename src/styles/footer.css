@@ -38,7 +38,7 @@
 }
 
 .site-footer-links a:hover {
-  color: var(--accent);
+  color: var(--tertiary);
 }
 
 .site-footer-links a:focus-visible {
@@ -64,7 +64,6 @@
   height: 1.25rem;
 }
 
-.site-footer-social-link:hover,
 .site-footer-social-link:focus-visible {
   color: var(--accent);
 }

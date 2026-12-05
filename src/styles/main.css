@@ -1,14 +1,9 @@
-@import "./palette.css";
-@import "./base.css";
+@import "./site.css";
 @import "./particles.css";
-@import "./header.css";
 @import "./hero.css";
 @import "./content.css";
 @import "./demo.css";
 @import "./simulation.css";
 @import "./pedal-showcase.css";
-@import "./legal.css";
-@import "./footer.css";
-@import "./accent.css";
 @import "./model-viewer.css";
 @import "./checkout.css";

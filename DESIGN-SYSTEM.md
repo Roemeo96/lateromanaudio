@@ -1,6 +1,6 @@
 # Late Roman Audio design system
 
-The English landing page is the visual reference. The landing page, manual, imprint and privacy policy all load the same website styles through `src/styles/main.css`. The website has a single light color scheme.
+The English landing page is the visual reference. The landing page, manual, imprint and privacy policy all load the shared website styles from `src/styles/site.css`. The landing page includes them via `src/styles/main.css`. The website has a single light color scheme.
 
 | Location | Shared values |
 | --- | --- |

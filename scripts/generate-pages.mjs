@@ -1,0 +1,71 @@
+import { readFile, writeFile } from "node:fs/promises";
+import english from "../src/i18n/en.js";
+import { pages } from "./pages.mjs";
+
+const projectRoot = new URL("../", import.meta.url);
+const templates = new URL("templates/", projectRoot);
+
+async function readTemplate(name) {
+  return readFile(new URL(name + ".html", templates), "utf8");
+}
+
+function render(template, values) {
+  return template.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (_, key) => {
+    const value = key.split(".").reduce((object, part) => object?.[part], values);
+
+    if (value === undefined) {
+      throw new Error(`Missing template value: ${key}`);
+    }
+
+    return String(value);
+  });
+}
+
+const [header, navigation, footer, social, logo, demoCard] = await Promise.all([
+  "header", "landing-navigation", "footer", "footer-social", "stacked-logo", "demo-card",
+].map(name => readTemplate("partials/" + name)));
+
+const footerLinks = [
+  ["index", english.links.home, english.footer.home],
+  ["imprint", "/imprint.html", english.footer.imprint],
+  ["privacy", "/privacy.html", english.footer.privacy],
+];
+
+const demoCards = [english.demo.video1, english.demo.video2]
+  .map((video, index) => render(demoCard, { video, number: String(index + 1).padStart(2, "0") }).trimEnd())
+  .join("\n\n");
+
+for (const page of pages) {
+  const isLanding = page === "index";
+  const isManual = page === "weltgeist-manual";
+  const siteHeader = render(header, {
+    ...english,
+    headerNavigation: isLanding ? "\n\n" + render(navigation, english).trimEnd() : "",
+  }).trimEnd();
+
+  const siteFooter = render(footer, {
+    ...english,
+    footerLabel: isLanding || isManual ? english.footer.ariaLabel : english.footer.legalAriaLabel,
+    footerLinks: footerLinks
+      .filter(([name]) => name !== page)
+      .map(([, href, text]) => `      <a href="${href}">${text}</a>`)
+      .join("\n\n"),
+    footerSocial: isLanding ? "\n\n" + render(social, english).trimEnd() : "",
+  }).trimEnd();
+
+  const stackedLogo = render(logo, {
+    logo: {
+      container: isManual ? "manual-logo" : "landing-logo",
+      text: isManual ? "manual-logo-text" : "text-logo",
+      symbol: isManual ? "manual-logo-symbol" : "logo-symbol",
+      barGroup: isManual ? "manual-logo-bar-group" : "logo-bar-group",
+    },
+  }).trimEnd();
+
+  const html = render(await readTemplate(page), {
+    ...english, siteHeader, siteFooter, stackedLogo, demoCards,
+  });
+  const file = page + ".html";
+  await writeFile(new URL(file, projectRoot), html, "utf8");
+  console.log(`Generated ${file}`);
+}

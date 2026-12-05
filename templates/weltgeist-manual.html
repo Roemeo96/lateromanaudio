@@ -1,69 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Weltgeist | Manual</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="stylesheet" href="/src/styles/site.css">
   <link rel="stylesheet" href="/src/styles/manual.css">
 </head>
 <body class="manual-page">
-  <header class="site-header">
-
-    <a
-      class="site-header-brand"
-      href="/"
-      aria-label="Late Roman Audio – Home"
-    >
-      <span class="site-header-wordmark">
-        Late Roman Avdio
-      </span>
-
-      <span
-        class="site-header-symbol"
-        aria-hidden="true"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    </a>
-
-  </header>
+{{siteHeader}}
   <main class="manual-content">
     <section class="page cover" aria-labelledby="title">
-      <header class="eyebrow">Late Roman Audio</header>
+      <header class="manual-eyebrow">Late Roman Audio</header>
 
       <div class="cover-title">
-        <div class="manual-logo" role="img" aria-label="Late Roman Audio">
-          <div class="manual-logo-text" aria-hidden="true">
-            <div>Late</div>
-            <div>Roman</div>
-            <div>Avdio</div>
-          </div>
-          <div class="manual-logo-symbol" aria-hidden="true">
-            <div class="manual-logo-bar-group"><span></span><span></span></div>
-            <div class="manual-logo-bar-group"><span></span><span></span></div>
-            <div class="manual-logo-bar-group"><span></span><span></span></div>
-          </div>
-        </div>
+{{stackedLogo}}
 
         <h1 id="title">Weltgeist</h1>
         <p class="subtitle">Dynamics-Controlled Expression Pedal</p>
-        <p class="eyebrow edition">Manual</p>
+        <p class="manual-eyebrow">Manual</p>
       </div>
 
       <footer><a href="https://lateromanaudio.de/">lateromanaudio.de</a></footer>
     </section>
 
     <section class="page" aria-labelledby="routing">
-      <header class="eyebrow">01 / Setup</header>
+      <header class="manual-eyebrow">01 / Setup</header>
       <h2 id="routing">In the Pedal Chain</h2>
       <p>Place Weltgeist before your compressor so it captures the full difference between soft and hard picking before the compressor evens out the levels.</p>
 
       <div class="routing">
-        <h3 class="eyebrow">Audio Signal</h3>
+        <h3 class="manual-eyebrow">Audio Signal</h3>
         <div class="flow">
           <span>Guitar</span><b aria-label="to">→</b>
           <span class="weltgeist">Weltgeist</span><b aria-label="to">→</b>
@@ -73,7 +41,7 @@
       </div>
 
       <div class="routing">
-        <h3 class="eyebrow">Expression Control</h3>
+        <h3 class="manual-eyebrow">Expression Control</h3>
         <div class="flow">
           <span class="weltgeist">Weltgeist EXP</span><b aria-label="to">→</b>
           <span>Effect EXP IN</span>
@@ -88,7 +56,7 @@
     </section>
 
     <section class="page" aria-labelledby="controls">
-      <header class="eyebrow">02 / Controls</header>
+      <header class="manual-eyebrow">02 / Controls</header>
       <h2 id="controls">The Controls</h2>
 
       <dl class="controls">
@@ -128,7 +96,7 @@
     </section>
 
     <section class="page" aria-labelledby="examples">
-      <header class="eyebrow">03 / Examples</header>
+      <header class="manual-eyebrow">03 / Examples</header>
       <h2 id="examples">Applications</h2>
 <div class="example">
   <h3>Dynamic Modulation</h3>
@@ -163,31 +131,6 @@
       <footer><span>Weltgeist</span><span>4 / 4</span></footer>
     </section>
   </main>
-  <footer class="site-footer">
-
-    <p class="site-footer-brand">
-      © Late Roman Audio
-    </p>
-
-    <nav
-      class="site-footer-links"
-      aria-label="Footer navigation"
-    >
-      <a href="/">
-        Home
-      </a>
-
-      <a href="/imprint.html">Imprint</a>
-
-      <a href="/privacy.html">
-        Privacy Policy
-      </a>
-
-      <a href="mailto:info@lateromanaudio.de">
-        Contact
-      </a>
-    </nav>
-
-  </footer>
+{{siteFooter}}
 </body>
 </html>

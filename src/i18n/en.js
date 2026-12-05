@@ -240,6 +240,8 @@ why: {
 
   footer: {
     ariaLabel: "Footer navigation",
+    legalAriaLabel: "Legal information",
+    home: "Home",
     imprint: "Imprint",
     privacy: "Privacy Policy",
     contact: "Contact",

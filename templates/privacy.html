@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}">
 
 <head>
   <meta charset="UTF-8">
@@ -20,8 +20,9 @@
 
   <link
     rel="stylesheet"
-    href="/src/styles/main.css"
+    href="/src/styles/site.css"
   >
+  <link rel="stylesheet" href="/src/styles/legal.css">
 
   <link
     rel="icon"
@@ -33,28 +34,7 @@
 
 <body>
 
-  <header class="site-header">
-
-    <a
-      class="site-header-brand"
-      href="/"
-      aria-label="Late Roman Audio – Home"
-    >
-      <span class="site-header-wordmark">
-        Late Roman Avdio
-      </span>
-
-      <span
-        class="site-header-symbol"
-        aria-hidden="true"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    </a>
-
-  </header>
+{{siteHeader}}
 
 
   <main class="legal-page">
@@ -616,30 +596,7 @@
   </main>
 
 
-  <footer class="site-footer">
-
-    <p class="site-footer-brand">
-      © Late Roman Audio
-    </p>
-
-    <nav
-      class="site-footer-links"
-      aria-label="Legal information"
-    >
-      <a href="/">
-        Home
-      </a>
-
-      <a href="/imprint.html">
-        Imprint
-      </a>
-
-      <a href="mailto:info@lateromanaudio.de">
-        Contact
-      </a>
-    </nav>
-
-  </footer>
+{{siteFooter}}
 
 </body>
 

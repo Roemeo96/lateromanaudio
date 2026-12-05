@@ -103,9 +103,12 @@
   transition: transform 180ms ease;
 }
 
-.site-header-navigation a:hover,
 .site-header-navigation a:focus-visible {
   color: var(--text);
+}
+
+.site-header-navigation a:hover {
+  color: var(--tertiary);
 }
 
 .site-header-navigation a:hover::after,

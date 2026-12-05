@@ -1,15 +1,11 @@
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
+import { pages } from "./scripts/pages.mjs";
 
 export default defineConfig({
   build: {
     rollupOptions: {
-      input: {
-        main: resolve("index.html"),
-        imprint: resolve("imprint.html"),
-        privacy: resolve("privacy.html"),
-        manual: resolve("weltgeist-manual.html"),
-      },
+      input: pages.map(page => fileURLToPath(new URL(page + ".html", import.meta.url))),
     },
   },
 });

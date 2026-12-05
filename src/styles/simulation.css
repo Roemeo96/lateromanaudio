@@ -764,3 +764,12 @@ input[type="range"]:focus-visible::-moz-range-thumb {
   left: 0;
   z-index: 1;
 }
+
+.simulation-description-accent {
+  color: var(--tertiary);
+}
+
+.simulation-output-value,
+#pedal-simulation .accent-value {
+  color: var(--tertiary-strong);
+}

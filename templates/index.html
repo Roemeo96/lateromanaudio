@@ -45,76 +45,7 @@
 </head>
 
 <body class="landing-page">
-  <script type="module" src="/src/snipcart.js"></script>
-
-  <header class="site-header">
-    <a class="site-header-brand" href="{{links.home}}" aria-label="{{header.homeAriaLabel}}">
-      <span class="site-header-wordmark">
-        Late Roman Avdio
-      </span>
-
-      <span class="site-header-symbol" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    </a>
-
-    <button
-        class="site-header-menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="site-header-navigation"
-        aria-label="{{header.openNavigationAriaLabel}}"
-        data-label-open="{{header.openNavigationAriaLabel}}"
-        data-label-close="{{header.closeNavigationAriaLabel}}"
-        hidden
-        >
-      <span class="site-header-menu-icon" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    </button>
-
-    <nav id="site-header-navigation" class="site-header-navigation" aria-label="{{nav.ariaLabel}}">
-      <a href="#pedal">
-        {{nav.pedal}}
-        </a>
-
-        <a href="#features">
-        {{nav.features}}
-        </a>
-
-        <a href="#demos">
-        {{nav.demo}}
-        </a>
-
-        <a href="#simulation">
-        {{nav.simulation}}
-        </a>
-
-        <a href="#specifications">
-        {{nav.specifications}}
-        </a>
-      <button class="snipcart-checkout site-header-cart" type="button" aria-label="{{header.cartAriaLabel}}">
-        <svg class="site-header-cart-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H7" fill="none" stroke="currentColor"
-            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-
-          <circle cx="10" cy="19" r="1.3" fill="currentColor" />
-
-          <circle cx="18" cy="19" r="1.3" fill="currentColor" />
-        </svg>
-
-        <span>
-          {{header.cart}}
-        </span>
-
-        <span class="site-header-cart-count snipcart-items-count"></span>
-      </button>
-    </nav>
-  </header>
+{{siteHeader}}
 
   <main>
 
@@ -125,30 +56,7 @@
         {{hero.heading}}
       </h1>
 
-      <div role="img" class="landing-logo" aria-label="Late Roman Audio">
-        <div class="text-logo" aria-hidden="true">
-          <div>Late</div>
-          <div>Roman</div>
-          <div>Avdio</div>
-        </div>
-
-        <div class="logo-symbol" aria-hidden="true">
-          <div class="logo-bar-group">
-            <span></span>
-            <span></span>
-          </div>
-
-          <div class="logo-bar-group">
-            <span></span>
-            <span></span>
-          </div>
-
-          <div class="logo-bar-group">
-            <span></span>
-            <span></span>
-          </div>
-        </div>
-      </div>
+{{stackedLogo}}
 
       <div class="landing-copy">
         <p class="landing-eyebrow">
@@ -213,7 +121,7 @@
             {{purchase.price}}
           </p>
 
-          <p class="pedal-purchase-status accent-status">
+          <p class="pedal-purchase-status">
             {{purchase.status}}
           </p>
 
@@ -449,49 +357,7 @@
           <div class="demo-carousel-viewport">
             <div class="demo-carousel-track">
 
-              <article class="demo-card">
-                <div class="demo-media-placeholder">
-                  <span>
-                    {{demo.video1.label}}
-                  </span>
-                </div>
-
-                <div class="demo-card-content">
-                  <p class="demo-card-number accent-marker">
-                    01
-                  </p>
-
-                  <h3>
-                    {{demo.video1.heading}}
-                  </h3>
-
-                  <p>
-                    {{demo.video1.description}}
-                  </p>
-                </div>
-              </article>
-
-              <article class="demo-card">
-                <div class="demo-media-placeholder">
-                  <span>
-                    {{demo.video2.label}}
-                  </span>
-                </div>
-
-                <div class="demo-card-content">
-                  <p class="demo-card-number accent-marker">
-                    02
-                  </p>
-
-                  <h3>
-                    {{demo.video2.heading}}
-                  </h3>
-
-                  <p>
-                    {{demo.video2.description}}
-                  </p>
-                </div>
-              </article>
+{{demoCards}}
 
             </div>
           </div>
@@ -534,7 +400,7 @@
 
   <p class="landing-description">
     {{simulation.description.before}}
-    <span class="accent-inline">{{simulation.description.accent}}</span>{{simulation.description.after}}
+    <span class="simulation-description-accent">{{simulation.description.accent}}</span>{{simulation.description.after}}
   </p>
 </section>
 
@@ -740,7 +606,7 @@
                 {{simulation.values.output}}
               </dt>
 
-              <dd id="current-output" class="accent-value">
+              <dd id="current-output" class="simulation-output-value">
                 0.00
               </dd>
             </div>
@@ -935,37 +801,7 @@
   </main>
 
 
-  <footer class="site-footer">
-    <p class="site-footer-brand">
-      © Late Roman Audio
-    </p>
-
-    <nav class="site-footer-links" aria-label="{{footer.ariaLabel}}">
-      
-      <a href="/imprint.html">
-        {{footer.imprint}}
-      </a>
-
-      <a href="/privacy.html">
-        {{footer.privacy}}
-      </a>
-
-      <a href="mailto:info@lateromanaudio.de">
-        {{footer.contact}}
-      </a>
-
-      <a class="site-footer-social-link" href="https://www.instagram.com/lateromanaudio/" target="_blank"
-        rel="noopener noreferrer" aria-label="{{footer.instagramAriaLabel}}">
-        <svg class="site-footer-social-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
-
-          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
-
-          <circle cx="17.4" cy="6.7" r="1" fill="currentColor"></circle>
-        </svg>
-      </a>
-    </nav>
-  </footer>
+{{siteFooter}}
 
   <script type="module" src="/src/main.js"></script>
 </body>

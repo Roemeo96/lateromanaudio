@@ -127,8 +127,7 @@
 .pedal-purchase .eyebrow {
   margin: 0 0 0.8rem;
 
-  color:
-    rgb(var(--text-rgb) / 50%);
+  color: rgb(var(--text-rgb) / 50%);
 
   font-size: 0.72rem;
   font-weight: 600;
@@ -159,8 +158,7 @@
 .pedal-purchase-status {
   margin: 0.5rem 0 2rem;
 
-  color:
-    rgb(var(--text-rgb) / 50%);
+  color: var(--tertiary);
 
   font-size: 0.72rem;
   letter-spacing: 0.16em;
