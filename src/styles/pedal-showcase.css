@@ -1,14 +1,7 @@
 .pedal-showcase {
   width: 100%;
-  padding:
-    clamp(2.5rem, 5vw, 4.5rem)
-    clamp(1.25rem, 5vw, 5rem);
-
-  border-top:
-    1px solid rgb(var(--text-rgb) / 12%);
-
-  border-bottom:
-    1px solid rgb(var(--text-rgb) / 12%);
+  padding: var(--interactive-section-space) clamp(1.25rem, 5vw, 5rem);
+  border-top: 1px solid var(--border);
 }
 
 .pedal-showcase-content {
@@ -25,7 +18,7 @@
 
 .pedal-showcase-figure {
   width: min(100%, 48rem);
-  margin: 3rem auto;
+  margin: 0 auto;
 }
 
 .pedal-showcase-image-frame {
@@ -104,17 +97,6 @@
     );
 }
 
-.pedal-showcase-figure figcaption {
-  margin-top: 0.85rem;
-
-  color:
-    rgb(var(--text-rgb) / 42%);
-
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-align: right;
-  text-transform: uppercase;
-}
 
 .pedal-purchase {
   display: flex;
@@ -135,7 +117,7 @@
   text-transform: uppercase;
 }
 
-.pedal-purchase h3 {
+.pedal-purchase h2 {
   margin: 0;
 
   color: var(--text);
@@ -295,9 +277,6 @@
     max-height: 20rem;
   }
 
-  .pedal-showcase-figure figcaption {
-    text-align: left;
-  }
 }
 
 .pedal-purchase-includes {

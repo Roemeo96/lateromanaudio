@@ -13,6 +13,12 @@ Das Manual ist als vierseitiges A6-Dokument gestaltet. Imprint und Privacy nutze
 - Der Kompatibilitätshinweis ist in der Überschriftenstruktur den Spezifikationen zugeordnet. Die 3D-Section hat ihren sichtbaren Titel als zugängliche Bezeichnung. Für identische Abschnittsbreiten gibt es gemeinsame CSS-Variablen. Die wirksamen 3D-Textabstände und Schriftgrößen blieben beim Entfernen doppelter Regeln erhalten.
 - Einzelne Schreibweisen im Manual wurden korrigiert, darunter „Some pedals“, „knob“ und „bass drum“. Die Hero-Tagline, die Produktfakten und die Rechtstexte wurden beibehalten.
 
+## Umsetzung nach Freigabe
+
+Die 3D-Ansicht zeigt je nach Eingabemethode Hinweise für Maus oder Touch. Der Produktbereich hat eine sichtbare Produktüberschrift. Gemeinsame Abstände und einzelne Trennlinien strukturieren die Abschnitte. Das Karussell zeigt seine Medien als Vorschau, und das Manual verlinkt den Kompatibilitätshinweis.
+
+Rise ist bis 2 s und Fall bis 4 s einstellbar. Invert kehrt die Potentiometerausgabe nach der zeitlichen Verarbeitung um. Die Demo-Beschreibungen werden anhand der fertigen Clips finalisiert. Offen sind der Verkaufsstatus und die freigegebenen Adressangaben.
+
 ## Vorschläge zur Freigabe
 
 | Bereich | Aktueller Zustand und Problem | Vorgeschlagene Änderung | Erwarteter Nutzen |

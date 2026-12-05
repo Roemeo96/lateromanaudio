@@ -88,10 +88,6 @@
 
 
     <section id="pedal" class="pedal-showcase reveal-section" aria-labelledby="pedal-heading">
-      <h2 id="pedal-heading" class="section-heading">
-        {{product.name}} Pedal
-      </h2>
-
       <div class="pedal-showcase-content">
         <figure class="pedal-showcase-figure">
           <div class="pedal-showcase-image-frame">
@@ -103,9 +99,6 @@
             >
           </div>
 
-          <figcaption>
-            {{purchase.figcaption}}
-          </figcaption>
         </figure>
 
         <div class="pedal-purchase">
@@ -113,9 +106,7 @@
             Late Roman Audio
           </p>
 
-          <h3>
-            {{product.name}}
-          </h3>
+          <h2 id="pedal-heading">{{product.name}}</h2>
 
           <p class="pedal-purchase-price">
             {{product.displayPrice}}
@@ -236,46 +227,28 @@
   <div class="weltgeist-model-inner">
 
     <div class="weltgeist-model-heading">
-      <p class="weltgeist-model-kicker">{{model.kicker}}</p>
-
-      <h2 id="model-heading">{{model.heading}}</h2>
-
-      <p class="weltgeist-model-description">
-        {{model.description}}
-      </p>
+      <h2 id="model-heading" class="section-heading">{{model.heading}}</h2>
     </div>
 
     <div class="weltgeist-model-stage">
-
-      <div class="weltgeist-model-label weltgeist-model-label-top">
-        {{model.interactiveLabel}}
-      </div>
 
       <model-viewer
         class="weltgeist-model"
         src="/models/weltgeist.glb"
         alt="{{model.alt}}"
+        aria-describedby="model-instructions"
         camera-controls
         auto-rotate
         exposure="1.8"
         shadow-intensity="1"
       ></model-viewer>
 
-      <div class="weltgeist-model-label weltgeist-model-label-bottom">
-        {{model.instructions}}
-      </div>
-
     </div>
 
-    <div class="weltgeist-model-meta">
-      <span>{{model.meta.controls}}</span>
-      <span aria-hidden="true">/</span>
-      <span>{{model.meta.switches}}</span>
-      <span aria-hidden="true">/</span>
-      <span>{{model.meta.levelDisplay}}</span>
-      <span aria-hidden="true">/</span>
-      <span>{{model.meta.expressionControl}}</span>
-    </div>
+    <p id="model-instructions" class="weltgeist-model-instructions">
+      <span class="model-instructions-pointer">{{model.pointerInstructions}}</span>
+      <span class="model-instructions-touch">{{model.touchInstructions}}</span>
+    </p>
 
   </div>
 </section>
@@ -345,10 +318,6 @@
 
     <section class="demo-showcase reveal-section" aria-labelledby="demo-heading">
       <div id="demos" class="demo-content">
-        <p class="section-eyebrow">
-          {{demo.eyebrow}}
-        </p>
-
         <h2 id="demo-heading" class="section-heading">
           {{demo.heading}}
         </h2>
@@ -385,7 +354,7 @@
 
 <section
   id="simulation"
-  class="content-section reveal-section particle-section simulation-showcase-start"
+  class="content-section reveal-section particle-section"
   aria-labelledby="simulation-heading"
 >
   <div
@@ -405,7 +374,7 @@
 </section>
 
 
-    <section id="pedal-simulation" class="app reveal-section simulation-showcase-end"
+    <section id="pedal-simulation" class="app reveal-section"
       aria-labelledby="simulation-panel-heading">
       <h2 id="simulation-panel-heading" class="visually-hidden">
         {{simulation.panelHeading}}
@@ -545,7 +514,7 @@
             </output>
           </div>
 
-          <input id="attack" type="range" min="0" max="4000" step="10" value="0">
+          <input id="attack" type="range" min="0" max="{{product.timing.riseMaxMs}}" step="10" value="0">
         </div>
 
         <div class="control control--horizontal">
@@ -559,7 +528,7 @@
             </output>
           </div>
 
-          <input id="release" type="range" min="10" max="4000" step="10" value="4000">
+          <input id="release" type="range" min="10" max="{{product.timing.fallMaxMs}}" step="10" value="{{product.timing.fallMaxMs}}">
         </div>
 
         <div class="control control--horizontal">
@@ -788,7 +757,7 @@
         </dl>
 
 
-        <h3 class="section-heading section-heading--subsequent">
+        <h3 id="compatibility" class="section-heading section-heading--subsequent">
           {{product.specifications.compatibility.heading}}
         </h3>
 

@@ -46,12 +46,11 @@ export default {
       after:
         ". Instead of moving a conventional expression pedal with your foot, you can control compatible effects directly through how softly or aggressively you play.",
     },
-    description2: `Control a modulation pedal’s depth or rate with your picking dynamics. Sweep an EQ band’s frequency as you play to create an envelope filter, or control the level for auto-swell. Feed ${name} a separate sidechain signal to create ducking. Make reverb recede while you play and come back in the gaps, or use your picking dynamics to make delay repeats linger or fade faster.`,
+    description2: "Dig in to increase tremolo depth, or use a light touch to keep it subtle. Sweep an EQ band with your picking dynamics to create an envelope filter.",
   },
 
   purchase: {
     imageAlt: `${name} pedal by Late Roman Audio`,
-    figcaption: `${name} by Late Roman Audio`,
     quantity: "Quantity",
     addToCart: "Add to cart",
 
@@ -69,7 +68,7 @@ export default {
     effects: {
       modulation: "Dynamic Modulation",
       swell: "Auto-Swell",
-      filters: "Envelope Filters",
+      filters: "Envelope Filter",
       dirt: "Dynamic Dirt",
       delayReverb: "Dynamic Delay &amp; Reverb",
       ducking: "Sidechain Ducking",
@@ -82,19 +81,10 @@ export default {
   },
 
   model: {
-    kicker: `${name.toUpperCase()} / INTERACTIVE 3D`,
-    heading: "Explore the pedal.",
-    description:
-      `Get a closer look at the controls, switches and physical layout of ${name}.`,
-    interactiveLabel: "INTERACTIVE MODEL",
+    heading: "Explore the pedal",
     alt: `${name} expression control pedal`,
-    instructions: "DRAG TO ROTATE · SCROLL TO ZOOM",
-    meta: {
-      controls: "CONTROLS",
-      switches: "SWITCHES",
-      levelDisplay: "LEVEL DISPLAY",
-      expressionControl: "EXPRESSION CONTROL",
-    },
+    pointerInstructions: "Drag to rotate. Scroll to zoom.",
+    touchInstructions: "Drag to rotate. Pinch to zoom.",
   },
 
   features: {
@@ -109,31 +99,29 @@ export default {
     },
     rise: {
       description:
-        "Controls how quickly the pedal responds as the input level increases.",
+        `Sets how quickly the pedal responds as input rises. Adjustable up to ${product.timing.riseMaxMs / 1000} seconds.`,
     },
     fall: {
       description:
-        "Controls how quickly the pedal responds as the input level decreases.",
+        `Sets how quickly the pedal responds as input falls. Adjustable up to ${product.timing.fallMaxMs / 1000} seconds.`,
     },
     invert: {
       description:
-        "Reverses the response so louder playing moves the expression position in the opposite direction.",
+        "Reverses the emulated potentiometer wiring. Rise and Fall still respond to the same input changes.",
     },
   },
 
   demo: {
-    eyebrow: "See it in action",
-    heading: `${name} in Motion`,
+    heading: "Demo previews",
+    placeholder: "Video coming soon",
     previousAriaLabel: "Previous demo",
     nextAriaLabel: "Next demo",
     video1: {
-      label: "Video 01",
       heading: "Dual Expression",
       description:
         "EXP1 drives tremolo. EXP2 controls an inverted delay mix. Then both come alive together.",
     },
     video2: {
-      label: "Video 02",
       heading: "Sidechain",
       description:
         "An external signal drives the expression response, turning dynamics into control across another signal path.",

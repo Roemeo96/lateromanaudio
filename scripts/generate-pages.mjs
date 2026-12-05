@@ -33,12 +33,14 @@ const footerLinks = [
 ];
 
 const demoCards = [english.demo.video1, english.demo.video2]
-  .map((video, index) => render(demoCard, { video, number: String(index + 1).padStart(2, "0") }).trimEnd())
+  .map((video, index) => render(demoCard, { video, placeholder: english.demo.placeholder, number: String(index + 1).padStart(2, "0") }).trimEnd())
   .join("\n\n");
 
 const productView = {
   ...product,
   uppercaseName: product.name.toUpperCase(),
+  riseMaxSeconds: product.timing.riseMaxMs / 1000,
+  fallMaxSeconds: product.timing.fallMaxMs / 1000,
   displayPrice: new Intl.NumberFormat(english.lang, {
     style: "currency",
     currency: product.currency,

@@ -4,8 +4,7 @@
 
   width: min(100% - var(--section-gutter), var(--section-width));
   margin-inline: auto;
-  margin-top: 6rem;
-  margin-bottom: 6rem;
+  margin-block: var(--editorial-section-space);
 }
 
 .section-heading {
@@ -80,6 +79,10 @@
 .reveal-section.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+#specifications {
+  border-top: 1px solid var(--border);
 }
 
 .section-heading--subsequent {

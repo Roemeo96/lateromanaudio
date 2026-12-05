@@ -1,4 +1,5 @@
 export const productCurrency = "EUR";
+export const productTiming = { riseMaxMs: 2000, fallMaxMs: 4000 };
 
 export const product = {
   name: "Weltgeist",
@@ -11,6 +12,7 @@ export const product = {
   image: "/images/weltgeist.webp",
   quantity: { min: 1, max: 5 },
   cables: { count: 2, lengthCm: 60 },
+  timing: productTiming,
   controls: {
     base: "Base",
     sensitivity: "Sensitivity",

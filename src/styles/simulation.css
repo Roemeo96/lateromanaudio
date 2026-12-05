@@ -553,30 +553,8 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 }
 
 #simulation {
-  padding-block:
-    clamp(2.5rem, 5vw, 4.5rem);
-}
-
-.simulation-showcase-start {
-  border-top:
-    1px solid rgb(var(--text-rgb) / 12.16%);
-}
-
-.simulation-showcase-end::after {
-  content: "";
-
-  position: absolute;
-
-  left: 50%;
-  bottom: 0;
-
-  width: 100vw;
-  height: 1px;
-
-  transform: translateX(-50%);
-
-  background:
-    rgb(var(--text-rgb) / 12.16%);
+  padding-block: 0;
+  margin-block: var(--interactive-section-space);
 }
 
 @media (max-width: 1180px) {

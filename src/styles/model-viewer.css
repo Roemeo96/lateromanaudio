@@ -1,8 +1,7 @@
 .weltgeist-model-section {
-    padding: 5rem 1.5rem;
+    padding: var(--interactive-section-space) 1.5rem;
 
     border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
 }
 
 .weltgeist-model-inner {
@@ -15,24 +14,6 @@
     margin: 0 auto 2.25rem;
 
     text-align: center;
-}
-
-.weltgeist-model-kicker {
-    margin: 0 0 0.75rem;
-
-    color: var(--muted);
-
-    font-size: 0.8rem;
-    letter-spacing: 0.18em;
-}
-
-.weltgeist-model-heading h2 {
-    margin: 0;
-
-    color: var(--text);
-
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 400;
 }
 
 .weltgeist-model-stage {
@@ -63,7 +44,7 @@
 
 @media (max-width: 700px) {
     .weltgeist-model-section {
-        padding: 4rem 1rem;
+        padding-inline: 1rem;
     }
 
     .weltgeist-model-stage {
@@ -71,48 +52,24 @@
     }
 }
 
-.weltgeist-model-description {
-    max-width: 620px;
-    margin: 1.25rem auto 0;
-
+.weltgeist-model-instructions {
+    margin: 0.75rem auto 0;
     color: var(--muted);
-
-    font-size: 1rem;
-    line-height: 1.65;
-}
-
-.weltgeist-model-label {
-    position: absolute;
-    z-index: 2;
-
-    color: var(--muted);
-
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-
-    pointer-events: none;
-}
-
-.weltgeist-model-label-top {
-    top: 1rem;
-    left: 1.25rem;
-}
-
-.weltgeist-model-label-bottom {
-    right: 1.25rem;
-    bottom: 1rem;
-}
-
-.weltgeist-model-meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.65rem;
-
-    margin-top: 1.25rem;
-
-    color: var(--muted);
-
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     letter-spacing: 0.12em;
+    text-align: center;
+}
+
+.model-instructions-touch {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .model-instructions-pointer {
+        display: none;
+    }
+
+    .model-instructions-touch {
+        display: inline;
+    }
 }

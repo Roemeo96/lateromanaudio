@@ -122,6 +122,8 @@
 .flow .weltgeist { background: var(--accent); color: var(--on-accent); }
 .connection { margin-top: 4mm; }
 
+.manual-content .manual-compatibility-link { text-decoration: underline; }
+
 .controls > div {
   display: grid;
   grid-template-columns: 23mm 1fr;

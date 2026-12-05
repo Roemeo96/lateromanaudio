@@ -52,6 +52,7 @@
       <p>Some pedals allow you to configure the expression settings of the target pedal. Some do not.</p>
       <p>If so, configure the target pedal first, then adjust the {{product.name}} settings.</p>
       <p>Otherwise, experiment with {{product.controls.base}}, {{product.controls.sensitivity}} and {{product.controls.invert}} to fine-tune the expression response.</p>
+      <p>Check the <a class="manual-compatibility-link" href="{{seo.canonical}}#compatibility">compatibility notice</a> for your effect pedal before connecting.</p>
       <footer><span>{{product.name}}</span><span>2 / 4</span></footer>
     </section>
 
@@ -66,11 +67,11 @@
         </div>
         <div>
           <dt>{{product.controls.rise}}</dt>
-          <dd>A short {{product.controls.rise}} follows the attack quickly. A long {{product.controls.rise}} makes the expression position change more gradually as you play louder.</dd>
+          <dd>Sets how quickly expression responds to a rising input, up to {{product.riseMaxSeconds}} seconds.</dd>
         </div>
         <div>
           <dt>{{product.controls.fall}}</dt>
-          <dd>Sets how quickly the expression position returns to its resting point as the signal fades.</dd>
+          <dd>Sets how quickly expression returns to rest as the signal fades, up to {{product.fallMaxSeconds}} seconds.</dd>
         </div>
         <div>
           <dt>{{product.controls.base}}</dt>
@@ -78,7 +79,7 @@
         </div>
         <div>
           <dt>{{product.controls.invert}}</dt>
-          <dd>Reverses the direction of expression movement.</dd>
+          <dd>Reverses the emulated potentiometer wiring. {{product.controls.rise}} and {{product.controls.fall}} keep the same response.</dd>
         </div>
       </dl>
 

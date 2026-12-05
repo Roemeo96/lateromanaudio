@@ -7,8 +7,10 @@ import {
 } from './live-audio.js';
 
 import {
-  calculateOutput,
+  calculatePosition,
 } from './pedal-model.js';
+
+import { productTiming } from './product.js';
 
 export function createPedalSimulation({ onOutput } = {}) {
   const state = {
@@ -20,11 +22,11 @@ export function createPedalSimulation({ onOutput } = {}) {
     inputSource: 'manual',
 
     attackMs: 0,
-    releaseMs: 4000,
+    releaseMs: productTiming.fallMaxMs,
     invert: false,
 
-    currentOutput: 0,
-    targetOutput: 0,
+    currentPosition: 0,
+    targetPosition: 0,
   };
 
   const baseInput =
@@ -124,31 +126,23 @@ export function createPedalSimulation({ onOutput } = {}) {
     );
   }
 
-  function getSettings() {
-    return {
-      base: state.base,
-      sensitivity: state.sensitivity,
-      invert: state.invert,
-    };
+  function toOutput(position) {
+    return state.invert ? 5 - position : position;
   }
 
-  function updateTargetOutput() {
-    state.targetOutput =
-      calculateOutput(
-        state.input,
-        getSettings(),
-      );
+  function updateTargetPosition() {
+    state.targetPosition = calculatePosition(state.input, state);
 
     if (positionMeterMaximum) {
-      const maximumOutput = calculateOutput(1, getSettings());
-      positionMeterMaximum.style.width = `${maximumOutput / 5 * 100}%`;
+      const endpoint = toOutput(calculatePosition(1, state));
+      positionMeterMaximum.style.width = `${endpoint / 5 * 100}%`;
     }
   }
 
-  updateTargetOutput();
+  updateTargetPosition();
 
-  state.currentOutput =
-    state.targetOutput;
+  state.currentPosition =
+    state.targetPosition;
 
   function renderControls() {
     baseValue.textContent =
@@ -190,8 +184,8 @@ export function createPedalSimulation({ onOutput } = {}) {
       String(state.input);
   }
 
-  function renderPedalPosition() {
-    const position = Math.max(0, Math.min(1, state.currentOutput / 5));
+  function renderPedalPosition(output) {
+    const position = output / 5;
     const angle = 3 - position * 13;
     pedalTreadle.setAttribute('transform', `rotate(${angle.toFixed(2)} 440 207)`);
 
@@ -203,14 +197,14 @@ export function createPedalSimulation({ onOutput } = {}) {
   }
 
   function renderOutput() {
-    currentOutputValue.textContent =
-      state.currentOutput.toFixed(2);
-
-    renderPedalPosition();
+    const output = toOutput(state.currentPosition);
+    currentOutputValue.textContent = output.toFixed(2);
+    renderPedalPosition(output);
+    onOutput?.(output);
   }
 
   function render() {
-    updateTargetOutput();
+    updateTargetPosition();
     renderControls();
     renderInput();
     renderOutput();
@@ -226,7 +220,7 @@ export function createPedalSimulation({ onOutput } = {}) {
         state.input =
           smoothedInput;
 
-        updateTargetOutput();
+        updateTargetPosition();
         renderInput();
 
         updateRangeFill(
@@ -267,21 +261,22 @@ export function createPedalSimulation({ onOutput } = {}) {
       frameTime;
 
     const difference =
-      state.targetOutput
-      - state.currentOutput;
+      state.targetPosition
+      - state.currentPosition;
 
     if (Math.abs(difference) <= 0.0001) {
       return;
     }
 
+    // The timing follows the internal position before the wiring is inverted.
     const durationMs =
       difference > 0
         ? state.attackMs
         : state.releaseMs;
 
     if (durationMs <= 0) {
-      state.currentOutput =
-        state.targetOutput;
+      state.currentPosition =
+        state.targetPosition;
     } else {
       const maximumChange =
         (5 / durationMs)
@@ -291,18 +286,16 @@ export function createPedalSimulation({ onOutput } = {}) {
         Math.abs(difference)
         <= maximumChange
       ) {
-        state.currentOutput =
-          state.targetOutput;
+        state.currentPosition =
+          state.targetPosition;
       } else {
-        state.currentOutput +=
+        state.currentPosition +=
           Math.sign(difference)
           * maximumChange;
       }
     }
 
     renderOutput();
-
-    onOutput?.(state.currentOutput);
   }
 
   function showLiveAudioInfo(message = '') {
@@ -356,7 +349,7 @@ export function createPedalSimulation({ onOutput } = {}) {
           state.input =
             state.manualInput;
 
-          updateTargetOutput();
+          updateTargetPosition();
           renderInput();
 
           updateRangeFill(
@@ -430,7 +423,7 @@ export function createPedalSimulation({ onOutput } = {}) {
             );
           }
 
-          updateTargetOutput();
+          updateTargetPosition();
           renderInput();
 
           updateRangeFill(
@@ -452,13 +445,13 @@ export function createPedalSimulation({ onOutput } = {}) {
 
   bindNumberInput(baseInput, value => {
     state.base = value;
-    updateTargetOutput();
+    updateTargetPosition();
     renderControls();
   });
 
   bindNumberInput(sensitivityInput, value => {
     state.sensitivity = value;
-    updateTargetOutput();
+    updateTargetPosition();
     renderControls();
   });
 
@@ -479,7 +472,7 @@ export function createPedalSimulation({ onOutput } = {}) {
       state.manualInput = newValue;
       state.input = newValue;
 
-      updateTargetOutput();
+      updateTargetPosition();
       renderInput();
     },
   );
@@ -500,8 +493,9 @@ export function createPedalSimulation({ onOutput } = {}) {
       state.invert =
         event.target.checked;
 
-      updateTargetOutput();
+      updateTargetPosition();
       renderControls();
+      renderOutput();
     },
   );
 
@@ -515,7 +509,7 @@ export function createPedalSimulation({ onOutput } = {}) {
     },
 
     getCurrentOutput() {
-      return state.currentOutput;
+      return toOutput(state.currentPosition);
     },
   };
 }
