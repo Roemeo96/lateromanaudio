@@ -24,11 +24,6 @@
 
     margin: 0 auto;
     overflow: hidden;
-
-    background: var(--surface);
-    border: 1px solid var(--border);
-
-    box-shadow: var(--panel-shadow);
 }
 
 .weltgeist-model {
