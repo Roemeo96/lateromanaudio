@@ -16,7 +16,11 @@ initializeRevealSections();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const model = document.querySelector("model-viewer");
-if (model) {
+const modelStatus = document.querySelector("#model-load-status");
+if (model && modelStatus) {
+  const showModelError = () => { modelStatus.hidden = false; };
+  model.addEventListener("error", showModelError);
+  model.addEventListener("load", () => { modelStatus.hidden = true; });
   const updateRotation = () => model.toggleAttribute("auto-rotate", !reducedMotion.matches);
   updateRotation();
   reducedMotion.addEventListener("change", updateRotation);
@@ -25,6 +29,7 @@ if (model) {
     if (!entry.isIntersecting) return;
     modelObserver.disconnect();
     import("@google/model-viewer").catch(error => {
+      showModelError();
       console.error("The product model viewer could not be loaded:", error);
     });
   }, { rootMargin: "250px" });

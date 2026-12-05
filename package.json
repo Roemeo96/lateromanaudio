@@ -13,6 +13,7 @@
     "generate:pages": "node scripts/generate-pages.mjs",
     "dev": "npm run generate:pages && vite",
     "build": "npm run generate:pages && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test scripts/check-build.test.mjs"
   }
 }

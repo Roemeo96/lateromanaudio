@@ -1,0 +1,119 @@
+import { readFile, readdir, stat } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { pages } from "./pages.mjs";
+import { product } from "../src/product.js";
+import english from "../src/i18n/en.js";
+
+const dist = new URL("../dist/", import.meta.url);
+const origin = new URL(english.seo.canonical).origin;
+const locations = pages.map(page => page === "index" ? "/" : `/${page}.html`);
+const htmlByPath = new Map(await Promise.all(locations.map(async path => [
+  path,
+  await readFile(new URL(path === "/" ? "index.html" : path.slice(1), dist), "utf8"),
+])));
+
+function attributes(tag) {
+  return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)]
+    .map(([, name, double, single]) => [name, double ?? single]));
+}
+
+const idsByPath = new Map([...htmlByPath].map(([path, html]) => [
+  path,
+  [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id),
+]));
+
+async function checkLocalReference(ref, path) {
+  const url = new URL(ref.replaceAll("&amp;", "&"), origin + path);
+  if (url.origin !== origin) return;
+
+  if (htmlByPath.has(url.pathname)) {
+    if (url.hash) assert(idsByPath.get(url.pathname).includes(decodeURIComponent(url.hash.slice(1))), `${path}: ${ref}`);
+    return;
+  }
+
+  assert(url.pathname !== "/index.html", `${path}: link to noncanonical index.html`);
+  const asset = new URL(url.pathname.slice(1), dist);
+  const info = await stat(asset).catch(() => null);
+  assert(info?.isFile() && info.size > 0, `${path}: missing ${ref}`);
+}
+
+test("all published pages have consistent metadata and valid local references", async () => {
+  const titleSet = new Set();
+  const descriptionSet = new Set();
+  const sitemap = await readFile(new URL("sitemap.xml", dist), "utf8");
+  const robots = await readFile(new URL("robots.txt", dist), "utf8");
+  assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
+  assert.equal((await readFile(new URL("CNAME", dist), "utf8")).trim(), new URL(origin).hostname);
+
+  for (const [path, html] of htmlByPath) {
+    assert.match(html, /<html lang="en">/);
+    assert.doesNotMatch(html, /\bhreflang=|\{\{[\w.-]+\}\}/i);
+    assert.equal([...html.matchAll(/<h1(?:\s|>)/gi)].length, 1, path);
+    assert.equal(new Set(idsByPath.get(path)).size, idsByPath.get(path).length, `${path}: duplicate IDs`);
+
+    const meta = [...html.matchAll(/<meta\b[^>]+>/gi)].map(([tag]) => attributes(tag));
+    const links = [...html.matchAll(/<link\b[^>]+>/gi)].map(([tag]) => attributes(tag));
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1].trim();
+    const description = meta.find(tag => tag.name === "description")?.content;
+    const canonical = links.find(tag => tag.rel === "canonical")?.href;
+    assert(title && !titleSet.has(title), path);
+    assert(description && !descriptionSet.has(description), path);
+    assert.equal(canonical, origin + path);
+    assert(links.some(tag => tag.rel === "icon" && tag.href), path);
+    titleSet.add(title);
+    descriptionSet.add(description);
+
+    const noindex = meta.some(tag => tag.name === "robots" && tag.content.includes("noindex"));
+    assert.equal(noindex, path === "/imprint.html" || path === "/privacy.html", path);
+    assert.equal(sitemap.includes(`<loc>${canonical}</loc>`), !noindex, path);
+
+    if (!noindex) {
+      assert.equal(meta.find(tag => tag.property === "og:url")?.content, canonical);
+      const image = meta.find(tag => tag.property === "og:image")?.content;
+      assert(image?.startsWith(origin + "/"), path);
+      await checkLocalReference(image, path);
+    }
+
+    for (const [, ref] of html.matchAll(/\s(?:href|src|data-item-url|data-item-image)="([^"]+)"/g)) {
+      await checkLocalReference(ref, path);
+    }
+    if (path !== "/") assert.doesNotMatch(html, /<script\b[^>]*\bsrc=/i);
+  }
+});
+
+test("checkout attributes and structured data agree with the product source", () => {
+  const html = htmlByPath.get("/");
+  const offer = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const button = attributes(html.match(/<button[^>]*id="weltgeist-add-to-cart"[^>]*>/)[0]);
+  const quantity = attributes(html.match(/<input[^>]*id="weltgeist-quantity"[^>]*>/)[0]);
+  assert.equal(offer.name, product.name);
+  assert.equal(offer.name, button["data-item-name"]);
+  assert.equal(offer.offers.price, product.price);
+  assert.equal(offer.offers.price, button["data-item-price"]);
+  assert.equal(offer.offers.priceCurrency, product.currency);
+  assert.equal(offer.offers.availability, product.availability.structuredData);
+  assert.equal(new URL(offer.image).pathname, button["data-item-image"]);
+  assert.equal(Number(quantity.min), product.quantity.min);
+  assert.equal(Number(quantity.max), product.quantity.max);
+  assert.equal(quantity.min, button["data-item-min-quantity"]);
+  assert.equal(quantity.max, button["data-item-max-quantity"]);
+});
+
+test("only production files are shipped and compiled CSS assets exist", async () => {
+  const directories = new Set(["assets", "images", "models"]);
+  const rootFiles = new Set([...pages.map(page => page + ".html"), "CNAME", "robots.txt", "sitemap.xml", "favicon.svg", "buried.png"]);
+  for (const entry of await readdir(dist, { withFileTypes: true })) {
+    assert((entry.isDirectory() ? directories : rootFiles).has(entry.name), entry.name);
+  }
+
+  const assets = new URL("assets/", dist);
+  for (const file of await readdir(assets)) {
+    assert.match(file, /\.(?:js|css)$/, file);
+    if (!file.endsWith(".css")) continue;
+    const css = await readFile(new URL(file, assets), "utf8");
+    for (const [, path] of css.matchAll(/url\(["']?(\/[^)"']+)["']?\)/g)) {
+      await checkLocalReference(path, "/");
+    }
+  }
+});

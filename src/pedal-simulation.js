@@ -410,10 +410,9 @@ export function createPedalSimulation({ onOutput } = {}) {
             return;
           }
 
-          console.error(
-            'Live audio could not be started:',
-            error,
-          );
+          if (error.name !== 'NotAllowedError' && error.name !== 'NotFoundError') {
+            console.error('Live audio could not be started:', error);
+          }
 
           state.inputSource = 'manual';
           inputLevelInput.disabled = false;

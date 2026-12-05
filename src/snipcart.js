@@ -16,10 +16,32 @@ export function initializeCheckout() {
   let snipcartReady = false;
   let snipcartLoading = false;
   let pendingShopInteraction = null;
+  let loadTimeout;
+  let assetsFailed = false;
+  const status = document.querySelector("#checkout-load-status");
+
+  function showLoadFailure() {
+    window.clearTimeout(loadTimeout);
+    pendingShopInteraction = null;
+    status.textContent = "The shopping cart could not load. Reload the page to try again.";
+  }
+
+  document.addEventListener("error", event => {
+    const url = event.target?.src || event.target?.href;
+    if (typeof url !== "string" ||
+        !url.startsWith("https://cdn.snipcart.com/") ||
+        !/\/snipcart\.(js|css)$/.test(url)) return;
+    assetsFailed = true;
+    showLoadFailure();
+  }, true);
 
   document.addEventListener(
     'snipcart.ready',
     () => {
+      if (assetsFailed) return;
+
+      window.clearTimeout(loadTimeout);
+      status.textContent = "";
       window.Snipcart.api.session.setLanguage(
         document.documentElement.lang,
       );
@@ -58,14 +80,11 @@ export function initializeCheckout() {
       event.preventDefault();
       event.stopImmediatePropagation();
 
-      if (!pendingShopInteraction) {
-        pendingShopInteraction =
-          shopTrigger;
-      }
+      if (snipcartLoading || assetsFailed) return;
 
-      if (snipcartLoading) {
-        return;
-      }
+      pendingShopInteraction = shopTrigger;
+      status.textContent = "Loading shopping cart...";
+      loadTimeout = window.setTimeout(showLoadFailure, 12000);
 
       snipcartLoading = true;
 

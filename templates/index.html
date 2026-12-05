@@ -6,40 +6,11 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link
-  rel="canonical"
-  href="{{seo.canonical}}"
->
+{{pageMetadata}}
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "{{product.name}}",
-    "image": "{{product.imageUrl}}",
-    "description": "{{seo.productDescription}}",
-    "brand": {
-      "@type": "Brand",
-      "name": "Late Roman Audio"
-    },
-    "offers": {
-      "@type": "Offer",
-      "url": "{{product.offerUrl}}",
-      "priceCurrency": "{{product.currency}}",
-      "price": "{{product.price}}",
-      "availability": "{{product.availability.structuredData}}"
-    }
-  }
+{{productStructuredData}}
   </script>
-
-  <meta
-  name="description"
-  content="{{seo.description}}"
->
-
-  <title>
-  {{seo.title}}
-</title>
 
   <noscript>
     <style>
@@ -52,6 +23,7 @@
 
 <body class="landing-page">
 {{siteHeader}}
+  <p id="checkout-load-status" role="status" class="checkout-load-status"></p>
 
   <main id="main-content" tabindex="-1">
 
@@ -252,6 +224,8 @@
       ></model-viewer>
 
     </div>
+
+    <p id="model-load-status" role="status" hidden>The 3D model is unavailable. <a href="#pedal">View the product photo</a>.</p>
 
     <p id="model-instructions" class="weltgeist-model-instructions">
       <span class="model-instructions-pointer">{{model.pointerInstructions}}</span>

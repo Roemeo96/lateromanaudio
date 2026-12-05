@@ -49,6 +49,44 @@ const productView = {
   offerUrl: new URL("#pedal", english.seo.canonical).href,
 };
 
+const pageDescriptions = {
+  index: english.seo.description,
+  "weltgeist-manual": `Setup, controls and example signal chains for the ${product.name} expression pedal by Late Roman Audio.`,
+  imprint: "Publisher and contact information for Late Roman Audio.",
+  privacy: "How Late Roman Audio handles personal data when you visit the website or use the shop.",
+};
+
+const pageTitles = {
+  index: english.seo.title,
+  "weltgeist-manual": `${product.name} | Manual`,
+  imprint: "Imprint | Late Roman Audio",
+  privacy: "Privacy Policy | Late Roman Audio",
+};
+
+const metadataTemplate = await readTemplate("partials/page-meta");
+const socialTemplate = await readTemplate("partials/social-meta");
+
+function escapeAttribute(value) {
+  const entities = { "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" };
+  return value.replace(/[&"<>]/g, character => entities[character]);
+}
+
+const productStructuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: product.name,
+  image: productView.imageUrl,
+  description: english.seo.productDescription,
+  brand: { "@type": "Brand", name: "Late Roman Audio" },
+  offers: {
+    "@type": "Offer",
+    url: productView.offerUrl,
+    priceCurrency: product.currency,
+    price: product.price,
+    availability: product.availability.structuredData,
+  },
+}, null, 2).replaceAll("<", "\\u003c");
+
 for (const page of pages) {
   const isLanding = page === "index";
   const isManual = page === "weltgeist-manual";
@@ -77,8 +115,20 @@ for (const page of pages) {
     },
   }).trimEnd();
 
+  const metadata = {
+    title: escapeAttribute(pageTitles[page]),
+    description: escapeAttribute(pageDescriptions[page]),
+    canonical: new URL(isLanding ? "/" : page + ".html", english.seo.canonical).href,
+    imageUrl: productView.imageUrl,
+    imageAlt: escapeAttribute(english.purchase.imageAlt),
+  };
+  const pageMetadata = render(metadataTemplate, {
+    ...metadata,
+    socialMetadata: isLanding || isManual ? "\n" + render(socialTemplate, metadata).trimEnd() : "",
+  }).trimEnd();
+
   const html = render(await readTemplate(page), {
-    ...english, product: productView, siteHeader, siteFooter, stackedLogo, demoCards,
+    ...english, product: productView, productStructuredData, pageMetadata, siteHeader, siteFooter, stackedLogo, demoCards,
   });
   const file = page + ".html";
   await writeFile(new URL(file, projectRoot), html, "utf8");
