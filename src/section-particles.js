@@ -92,7 +92,7 @@ function createParticleOptions() {
       },
 
       number: {
-        value: 25,
+        value: 22,
 
         density: {
           enable: true,
@@ -103,7 +103,7 @@ function createParticleOptions() {
 
       opacity: {
         value: {
-          min: 0.35,
+          min: 0.4,
           max: 0.85,
         },
         animation: {
@@ -119,7 +119,7 @@ function createParticleOptions() {
 
       size: {
         value: {
-          min: 1.5,
+          min: 2.1,
           max: 4,
         },
       },
