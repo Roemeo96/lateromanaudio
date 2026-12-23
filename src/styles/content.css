@@ -2,8 +2,6 @@
   position: relative;
   z-index: 1;
 
-  width: min(100% - var(--section-gutter), var(--section-width));
-  margin-inline: auto;
   margin-block: var(--editorial-section-space);
 }
 
@@ -23,11 +21,11 @@
 
   font-size: clamp(0.8rem, 1.8vw, 1rem);
   line-height: 1.6;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
 }
 
 .feature-list {
-  width: min(100% - 2rem, var(--reading-width));
+  width: min(100%, var(--reading-width));
   margin: 2.5rem auto 6rem;
 
   color: var(--text);
@@ -43,15 +41,6 @@
   gap: 1.5rem;
 
   margin-bottom: 0.9rem;
-  padding-left: 1.2rem;
-}
-
-.feature-row::before {
-  content: "•";
-
-  position: absolute;
-  top: 0;
-  left: 0;
 }
 
 .feature-row dt {
@@ -63,6 +52,7 @@
 
 .feature-row dd {
   margin: 0;
+  letter-spacing: 0.09em;
 
   line-height: 1.5;
 }
@@ -84,19 +74,13 @@
 #features > .section-content {
   display: grid;
   grid-template-columns: minmax(0, 12fr) minmax(0, 13fr);
-  width: min(100% - var(--section-gutter), 1300px);
+  --content-max: 1300px;
   align-items: center;
   gap: 2.5rem clamp(2rem, 5vw, 4rem);
 }
 
 #features-heading {
   grid-column: 1 / -1;
-}
-
-.features-photo {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 #features .feature-list {
@@ -110,11 +94,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   margin-bottom: 0;
-  padding-left: 0;
-}
-
-#features .feature-row::before {
-  content: none;
 }
 
 @media (max-width: 850px) {
@@ -122,6 +101,11 @@
     grid-template-columns: minmax(0, 1fr);
     max-width: var(--reading-width);
   }
+}
+
+#compatibility + .landing-description {
+  max-width: 70ch;
+  margin-inline: auto;
 }
 
 #specifications {
@@ -148,7 +132,7 @@
 }
 
 .content-section > .landing-description {
-  width: min(var(--reading-width), calc(100% - 6rem));
+  --content-max: var(--reading-width);
   margin: 1.25rem auto 0;
 }
 
@@ -284,19 +268,13 @@
   margin: 1.75rem 0 0;
 }
 
-.why-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 @media (max-width: 850px) {
   #why-weltgeist > .section-content {
     grid-template-columns: minmax(0, 1fr);
     max-width: var(--reading-width);
   }
 
-  .why-photo {
+  #why-weltgeist .photo-frame {
     max-width: 25rem;
     justify-self: center;
   }
@@ -315,4 +293,9 @@
   .effect-keywords > span:hover {
     color: var(--tertiary);
   }
+}
+
+.content-container {
+  width: min(100% - 2 * var(--section-gutter), var(--content-max, var(--section-width)));
+  margin-inline: auto;
 }

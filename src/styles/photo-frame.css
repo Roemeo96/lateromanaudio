@@ -1,0 +1,71 @@
+.photo-frame {
+  --frame-padding: 12px;
+  --corner-inset: 8px;
+
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  padding: var(--frame-padding);
+  overflow: hidden;
+  border: 1px solid rgb(var(--text-rgb) / 14%);
+  background: radial-gradient(
+    circle at center,
+    rgb(var(--text-rgb) / 10%),
+    rgb(var(--text-rgb) / 2.5%) 48%,
+    transparent 72%
+  );
+}
+
+.photo-frame--hero {
+  --frame-padding: 20px;
+}
+
+.photo-frame--gallery {
+  --frame-padding: 16px;
+}
+
+.photo-frame::before,
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  border: solid rgb(var(--text-rgb) / 35%);
+  pointer-events: none;
+}
+
+.photo-frame::before {
+  top: var(--corner-inset);
+  left: var(--corner-inset);
+  border-width: 1px 0 0 1px;
+}
+
+.photo-frame::after {
+  right: var(--corner-inset);
+  bottom: var(--corner-inset);
+  border-width: 0 1px 1px 0;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .photo-frame {
+    --frame-padding: 9px;
+    --corner-inset: 5px;
+  }
+
+  .photo-frame--hero {
+    --frame-padding: 14px;
+    --corner-inset: 8px;
+  }
+
+  .photo-frame--gallery {
+    --frame-padding: 12px;
+    --corner-inset: 8px;
+  }
+}

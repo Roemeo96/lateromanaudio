@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: flex-start;
 
-  padding: 4rem 1rem;
+  padding-block: 4rem;
 
   color: var(--text);
   background: var(--background);
@@ -17,7 +17,7 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: center;
   gap: clamp(2rem, 4vw, 4rem);
-  width: min(100%, 1300px);
+  --content-max: 1300px;
 }
 
 .landing-intro {
@@ -36,21 +36,16 @@
 }
 
 .landing-photo-frame {
-  z-index: 1;
   overflow: hidden;
 }
 
 .landing-photo {
-  display: block;
-  width: 100%;
-  height: auto;
   transform: scale(1.1);
 }
 
 .landing-hero .landing-description {
   margin: 0;
   text-align: left;
-  letter-spacing: 0.12em;
 }
 
 .landing-eyebrow {
@@ -136,7 +131,7 @@
   align-items: center;
   gap: 1.25rem;
 
-  width: min(100%, 700px);
+  --content-max: 700px;
   margin-top: 2.5rem;
 }
 
@@ -173,10 +168,6 @@
 }
 
 @media (max-width: 650px) {
-  .landing-hero {
-    padding-inline: 1.25rem;
-  }
-
   .landing-logo {
     gap: min(1rem, 4vw);
   }

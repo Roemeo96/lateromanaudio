@@ -34,7 +34,7 @@
         {{hero.heading}}
       </h1>
 
-      <div class="landing-composition">
+      <div class="landing-composition content-container">
         <div class="landing-intro">
 {{stackedLogo}}
           <p class="landing-eyebrow">{{hero.presents}}</p>
@@ -43,19 +43,21 @@
           <p class="landing-tagline">{{hero.tagline2}}</p>
         </div>
 
-        <div class="landing-photo-frame">
-          <img
-            class="landing-photo"
-            src="/images/weltgeist/SOL_0014.webp"
-            alt="{{hero.photoAlt}}"
-            width="1800"
-            height="1198"
-            fetchpriority="high"
-          >
+        <div class="photo-frame photo-frame--hero">
+          <div class="landing-photo-frame">
+            <img
+              class="landing-photo"
+              src="/images/weltgeist/SOL_0014.webp"
+              alt="{{hero.photoAlt}}"
+              width="1800"
+              height="1198"
+              fetchpriority="high"
+            >
+          </div>
         </div>
       </div>
 
-      <div class="landing-copy">
+      <div class="landing-copy content-container">
         <p class="landing-description">
           {{hero.description1.before}}
           <span>{{hero.description1.accent}}</span>{{hero.description1.after}}
@@ -69,9 +71,9 @@
 
 
     <section id="pedal" class="pedal-showcase reveal-section" aria-labelledby="pedal-heading">
-      <div class="pedal-showcase-content">
+      <div class="pedal-showcase-content content-container">
         <figure class="pedal-showcase-figure">
-          <div class="pedal-showcase-image-frame">
+          <div class="photo-frame photo-frame--gallery">
             <img
               class="pedal-showcase-image"
               src="/images/weltgeist/SOL_0024.webp"
@@ -171,7 +173,7 @@
     aria-hidden="true"
   ></div>
 
-  <div class="section-content">
+  <div class="section-content content-container">
     <div class="why-copy">
       <h2 id="why-weltgeist-heading" class="section-heading">
         {{why.heading}}
@@ -213,21 +215,22 @@
       </a>
     </div>
 
-    <img
-      class="why-photo"
-      src="/images/weltgeist/SOL_0010.webp"
-      alt="{{why.photoAlt}}"
-      width="1440"
-      height="1800"
-      loading="lazy"
-      decoding="async"
-    >
+    <div class="photo-frame">
+      <img
+        src="/images/weltgeist/SOL_0010.webp"
+        alt="{{why.photoAlt}}"
+        width="1440"
+        height="1800"
+        loading="lazy"
+        decoding="async"
+      >
+    </div>
   </div>
 </section>
 
 
 <section class="weltgeist-model-section" aria-labelledby="model-heading">
-  <div class="weltgeist-model-inner">
+  <div class="weltgeist-model-inner content-container">
 
     <div class="weltgeist-model-heading">
       <h2 id="model-heading" class="section-heading">{{model.heading}}</h2>
@@ -263,20 +266,21 @@
     <section id="features" class="content-section reveal-section particle-section" aria-labelledby="features-heading">
       <div id="features-particles" class="section-particles" aria-hidden="true"></div>
 
-      <div class="section-content">
+      <div class="section-content content-container">
         <h2 id="features-heading" class="section-heading">
           {{features.heading}}
         </h2>
 
-        <img
-          class="features-photo"
-          src="/images/weltgeist/SOL_0019.webp"
-          alt="{{features.photoAlt}}"
-          width="1800"
-          height="1198"
-          loading="lazy"
-          decoding="async"
-        >
+        <div class="photo-frame">
+          <img
+            src="/images/weltgeist/SOL_0019.webp"
+            alt="{{features.photoAlt}}"
+            width="1800"
+            height="1198"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
 
         <dl class="feature-list">
           <div class="feature-row">
@@ -334,7 +338,7 @@
 
 
     <section class="demo-showcase reveal-section" aria-labelledby="demo-heading">
-      <div id="demos" class="demo-content">
+      <div id="demos" class="demo-content content-container">
         <h2 id="demo-heading" class="section-heading">
           {{demo.heading}}
         </h2>
@@ -380,18 +384,18 @@
     aria-hidden="true"
   ></div>
 
-  <h2 id="simulation-heading" class="section-heading">
+  <h2 id="simulation-heading" class="section-heading content-container">
     {{simulation.heading}}
   </h2>
 
-  <p class="landing-description">
+  <p class="landing-description content-container">
     {{simulation.description.before}}
     <span class="simulation-description-accent">{{simulation.description.accent}}</span>{{simulation.description.after}}
   </p>
 </section>
 
 
-    <section id="pedal-simulation" class="app reveal-section"
+    <section id="pedal-simulation" class="app reveal-section content-container"
       aria-labelledby="simulation-panel-heading">
       <h2 id="simulation-panel-heading" class="visually-hidden">
         {{simulation.panelHeading}}
@@ -674,7 +678,7 @@
     <section id="specifications" class="content-section particle-section" aria-labelledby="specifications-heading">
       <div id="specifications-particles" class="section-particles" aria-hidden="true"></div>
 
-      <div class="section-content">
+      <div class="section-content content-container">
         <h2 id="specifications-heading" class="section-heading">
           {{product.specifications.heading}}
         </h2>

@@ -1,12 +1,11 @@
 .weltgeist-model-section {
-    padding: var(--interactive-section-space) 1.5rem;
+    padding-block: var(--interactive-section-space);
 
     border-top: 1px solid var(--border);
 }
 
 .weltgeist-model-inner {
-    width: min(100%, 1200px);
-    margin: 0 auto;
+    --content-max: 1200px;
 }
 
 .weltgeist-model-heading {
@@ -38,10 +37,6 @@
 }
 
 @media (max-width: 700px) {
-    .weltgeist-model-section {
-        padding-inline: 1rem;
-    }
-
     .weltgeist-model-stage {
         height: 400px;
     }

@@ -9,9 +9,6 @@
 .demo-content {
   position: relative;
   z-index: 1;
-
-  width: min(100% - var(--section-gutter), var(--section-width));
-  margin-inline: auto;
 }
 
 .demo-carousel {
