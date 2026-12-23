@@ -61,7 +61,9 @@ export const product = {
     compatibility: {
       heading: "Compatibility Notice",
       description:
-        "The pedal emulates the behavior of an expression-pedal potentiometer, but neither a perfectly linear transfer characteristic nor a constant total resistance across the emulated travel is guaranteed. Use it only with devices that do not require a specific potentiometer resistance. The output is not a true CV signal and may not be compatible with all devices.",
+        "The pedal emulates the behavior of an expression-pedal potentiometer, but neither a perfectly linear transfer characteristic nor a constant total resistance across the emulated travel is guaranteed.",
+      resistance: "Use it only with devices that do not require a specific potentiometer resistance.",
+      output: "The output is not a true CV signal and may not be compatible with all devices.",
     },
   },
 };

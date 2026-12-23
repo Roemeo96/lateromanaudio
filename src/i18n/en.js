@@ -39,6 +39,7 @@ export default {
     photoAlt: `Cream-coloured ${name} pedal surrounded by electronic components`,
     heading: `${name} – An Expression Pedal Controlled by Your Playing Dynamics`,
     presents: "presents",
+    subtitle: "DYNAMICS-CONTROLLED EXPRESSION PEDAL",
     tagline1: "The Dynamics You Lost After Compression",
     tagline2: "Reborn as Control",
     description1: {

@@ -103,13 +103,57 @@
   }
 }
 
-#compatibility + .landing-description {
-  max-width: 70ch;
-  margin-inline: auto;
-}
-
 #specifications {
   border-top: 1px solid var(--border);
+}
+
+#specifications > .section-content {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  align-items: start;
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  margin-block: var(--interactive-section-space);
+}
+
+#specifications .section-heading {
+  text-align: left;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+#specifications .feature-list,
+#specifications .landing-description {
+  margin: 0;
+}
+
+#specifications .feature-row:last-child {
+  margin-bottom: 0;
+}
+
+#specifications .landing-description + .landing-description {
+  margin-top: 1rem;
+}
+
+@media (min-width: 360px) {
+  #specifications .feature-row {
+    grid-template-columns: clamp(9rem, 42%, 14rem) minmax(0, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+  }
+}
+
+@media (max-width: 850px) {
+  #specifications > .section-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.closing-panorama {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Offset the existing footer margin on the landing page only. */
+  margin-bottom: -8rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -120,10 +164,6 @@
   }
 
   .effect-keywords > span { transition: none; }
-}
-
-.section-heading--subsequent {
-  margin-top: 7.5rem;
 }
 
 .content-section > .feature-list {

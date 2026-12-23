@@ -27,45 +27,47 @@
 
   <main id="main-content" tabindex="-1">
 
-    <section class="landing-hero particle-section">
-      <div id="hero-particles" class="section-particles" aria-hidden="true"></div>
-
+    <section class="landing-hero">
       <h1 class="visually-hidden">
         {{hero.heading}}
       </h1>
 
-      <div class="landing-composition content-container">
+      <div class="landing-composition">
         <div class="landing-intro">
 {{stackedLogo}}
           <p class="landing-eyebrow">{{hero.presents}}</p>
           <p class="landing-product-name">{{product.name}}</p>
+          <p class="landing-subtitle">{{hero.subtitle}}</p>
+        </div>
+
+        <img
+          class="landing-photo"
+          src="/images/weltgeist/SOL_0014.webp"
+          alt="{{hero.photoAlt}}"
+          width="1800"
+          height="1198"
+          fetchpriority="high"
+        >
+      </div>
+
+      <div class="landing-details particle-section">
+        <div id="hero-particles" class="section-particles" aria-hidden="true"></div>
+
+        <div class="landing-slogan content-container">
           <p class="landing-tagline">{{hero.tagline1}}</p>
           <p class="landing-tagline">{{hero.tagline2}}</p>
         </div>
 
-        <div class="photo-frame photo-frame--hero">
-          <div class="landing-photo-frame">
-            <img
-              class="landing-photo"
-              src="/images/weltgeist/SOL_0014.webp"
-              alt="{{hero.photoAlt}}"
-              width="1800"
-              height="1198"
-              fetchpriority="high"
-            >
-          </div>
+        <div class="landing-copy content-container">
+          <p class="landing-description">
+            {{hero.description1.before}}
+            <span>{{hero.description1.accent}}</span>{{hero.description1.after}}
+          </p>
+
+          <p class="landing-description">
+            {{hero.description2}}
+          </p>
         </div>
-      </div>
-
-      <div class="landing-copy content-container">
-        <p class="landing-description">
-          {{hero.description1.before}}
-          <span>{{hero.description1.accent}}</span>{{hero.description1.after}}
-        </p>
-
-        <p class="landing-description">
-          {{hero.description2}}
-        </p>
       </div>
     </section>
 
@@ -679,117 +681,129 @@
       <div id="specifications-particles" class="section-particles" aria-hidden="true"></div>
 
       <div class="section-content content-container">
-        <h2 id="specifications-heading" class="section-heading">
-          {{product.specifications.heading}}
-        </h2>
+        <div>
+          <h2 id="specifications-heading" class="section-heading">
+            {{product.specifications.heading}}
+          </h2>
 
-        <dl class="feature-list">
+          <dl class="feature-list">
 
-          <div class="feature-row">
-            <dt>
-              {{product.specifications.input.label}}
-            </dt>
+            <div class="feature-row">
+              <dt>
+                {{product.specifications.input.label}}
+              </dt>
 
-            <dd>
-              {{product.specifications.input.value}}
-            </dd>
-          </div>
+              <dd>
+                {{product.specifications.input.value}}
+              </dd>
+            </div>
 
-          <div class="feature-row">
-            <dt>
-              {{product.specifications.expression.label}}
-            </dt>
+            <div class="feature-row">
+              <dt>
+                {{product.specifications.expression.label}}
+              </dt>
 
-            <dd>
-              {{product.specifications.expression.value}}
-            </dd>
-          </div>
+              <dd>
+                {{product.specifications.expression.value}}
+              </dd>
+            </div>
 
-          <div class="feature-row">
-            <dt>
-              {{product.specifications.output.label}}
-            </dt>
+            <div class="feature-row">
+              <dt>
+                {{product.specifications.output.label}}
+              </dt>
 
-            <dd>
-              {{product.specifications.output.value}}
-            </dd>
-          </div>
+              <dd>
+                {{product.specifications.output.value}}
+              </dd>
+            </div>
 
-          <div class="feature-row">
-            <dt>
-              {{product.specifications.outputImpedance.label}}
-            </dt>
+            <div class="feature-row">
+              <dt>
+                {{product.specifications.outputImpedance.label}}
+              </dt>
 
-            <dd>
-              {{product.specifications.outputImpedance.value}}
-            </dd>
-          </div>
+              <dd>
+                {{product.specifications.outputImpedance.value}}
+              </dd>
+            </div>
 
-          <div class="feature-row">
-            <dt>
-              {{product.specifications.powerSupply.label}}
-            </dt>
+            <div class="feature-row">
+              <dt>
+                {{product.specifications.powerSupply.label}}
+              </dt>
 
-            <dd>
-              {{product.specifications.powerSupply.value}}
-            </dd>
-          </div>
+              <dd>
+                {{product.specifications.powerSupply.value}}
+              </dd>
+            </div>
 
-          <div class="feature-row">
-            <dt>
-              {{product.specifications.currentDraw.label}}
-            </dt>
+            <div class="feature-row">
+              <dt>
+                {{product.specifications.currentDraw.label}}
+              </dt>
 
-            <dd>
-              {{product.specifications.currentDraw.value}}
-            </dd>
-          </div>
+              <dd>
+                {{product.specifications.currentDraw.value}}
+              </dd>
+            </div>
 
-          <div class="feature-row">
-            <dt>
-              {{product.specifications.bypass.label}}
-            </dt>
+            <div class="feature-row">
+              <dt>
+                {{product.specifications.bypass.label}}
+              </dt>
 
-            <dd>
-              {{product.specifications.bypass.value}}
-            </dd>
-          </div>
+              <dd>
+                {{product.specifications.bypass.value}}
+              </dd>
+            </div>
 
-          <div class="feature-row">
-            <dt>
-              {{product.specifications.dimensions.label}}
-            </dt>
+            <div class="feature-row">
+              <dt>
+                {{product.specifications.dimensions.label}}
+              </dt>
 
-            <dd>
-              {{product.specifications.dimensions.value}}
-            </dd>
-          </div>
+              <dd>
+                {{product.specifications.dimensions.value}}
+              </dd>
+            </div>
 
-          <div class="feature-row">
-            <dt>
-              {{product.specifications.weight.label}}
-            </dt>
+            <div class="feature-row">
+              <dt>
+                {{product.specifications.weight.label}}
+              </dt>
 
-            <dd>
-              {{product.specifications.weight.value}}
-            </dd>
-          </div>
+              <dd>
+                {{product.specifications.weight.value}}
+              </dd>
+            </div>
 
-        </dl>
+          </dl>
+        </div>
 
+        <div>
+          <h2 id="compatibility" class="section-heading">
+            {{product.specifications.compatibility.heading}}
+          </h2>
 
-        <h3 id="compatibility" class="section-heading section-heading--subsequent">
-          {{product.specifications.compatibility.heading}}
-        </h3>
-
-        <p class="landing-description">
-          {{product.specifications.compatibility.description}}
-        </p>
+          <p class="landing-description">{{product.specifications.compatibility.description}}</p>
+          <p class="landing-description">{{product.specifications.compatibility.resistance}}</p>
+          <p class="landing-description">{{product.specifications.compatibility.output}}</p>
+        </div>
       </div>
     </section>
 
   </main>
 
+  <img
+    class="closing-panorama"
+    src="/images/weltgeist/SOL_0001.webp"
+    alt=""
+    width="2400"
+    height="578"
+    loading="lazy"
+    decoding="async"
+  >
 
 {{siteFooter}}
 

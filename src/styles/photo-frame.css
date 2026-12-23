@@ -17,10 +17,6 @@
   );
 }
 
-.photo-frame--hero {
-  --frame-padding: 20px;
-}
-
 .photo-frame--gallery {
   --frame-padding: 16px;
 }
@@ -57,11 +53,6 @@
   .photo-frame {
     --frame-padding: 9px;
     --corner-inset: 5px;
-  }
-
-  .photo-frame--hero {
-    --frame-padding: 14px;
-    --corner-inset: 8px;
   }
 
   .photo-frame--gallery {
