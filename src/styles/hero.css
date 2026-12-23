@@ -159,13 +159,15 @@
   text-transform: uppercase;
 }
 
-@media (900px < width < 1050px) {
+@media (900px < width < 1280px) {
   .landing-intro {
-    top: clamp(1.5rem, 18vw - 9rem, 5vw);
+    /* Scale the entire brand block from 75% at 960px to 100% at 1280px. */
+    transform-origin: top center;
+    transform: scale(clamp(0.7, tan(atan2(100vw, 1280px)), 1));
   }
 
-  .landing-product-name {
-    font-size: min(5.35vw, 3.36rem);
+  .landing-subtitle {
+    font-size: 0.75rem;
   }
 }
 
@@ -181,7 +183,27 @@
   }
 
   .landing-intro .landing-logo {
+    /* Scale the desktop logo from one shared unit. */
+    --logo-unit: min(0.2vw, 0.0625rem);
+    gap: calc(28 * var(--logo-unit));
     margin-bottom: 1.05rem;
+  }
+
+  .landing-logo .text-logo {
+    font-size: calc(38 * var(--logo-unit));
+  }
+
+  .landing-logo .logo-symbol {
+    gap: calc(16 * var(--logo-unit));
+    height: calc(150 * var(--logo-unit));
+  }
+
+  .landing-logo .logo-bar-group {
+    gap: calc(6 * var(--logo-unit));
+  }
+
+  .landing-logo .logo-bar-group span {
+    width: calc(7 * var(--logo-unit));
   }
 
   .landing-tagline + .landing-tagline {
@@ -190,23 +212,6 @@
 }
 
 @media (max-width: 650px) {
-  .landing-logo {
-    gap: min(1rem, 4vw);
-  }
-
-  .text-logo {
-    font-size: min(clamp(1.8rem, 7vw, 2.375rem), 8vw);
-    letter-spacing: 0.15em;
-  }
-
-  .logo-symbol {
-    gap: 7px;
-  }
-
-  .logo-bar-group {
-    gap: 6px;
-  }
-
   .landing-tagline {
     letter-spacing: 0.18em;
   }

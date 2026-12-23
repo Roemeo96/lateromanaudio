@@ -189,6 +189,12 @@
 }
 
 @media (max-width: 650px) {
+  .closing-panorama {
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: center;
+  }
+
   .feature-row {
     grid-template-columns: 1fr;
     gap: 0.25rem;
