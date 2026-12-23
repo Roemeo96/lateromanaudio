@@ -36,6 +36,7 @@ export default {
   },
 
   hero: {
+    photoAlt: `Cream-coloured ${name} pedal surrounded by electronic components`,
     heading: `${name} – An Expression Pedal Controlled by Your Playing Dynamics`,
     presents: "presents",
     tagline1: "The Dynamics You Lost After Compression",
@@ -50,6 +51,8 @@ export default {
   },
 
   purchase: {
+    overviewAlt: `Cream-coloured ${name} pedal with four knobs and top-mounted jacks`,
+    detailAlt: `Close-up of the ${name} footswitch, LEDs and Invert II toggle`,
     imageAlt: `${name} pedal by Late Roman Audio`,
     quantity: "Quantity",
     addToCart: "Add to cart",
@@ -60,6 +63,7 @@ export default {
   },
 
   why: {
+    photoAlt: `Front view of the ${name} pedal with a circuit board and loose components in the foreground`,
     heading: `Why ${name}?`,
     principle:
       `${name} emulates the potentiometer inside a traditional expression pedal. As you play, it changes the resistance seen by a compatible expression input, moving the assigned parameter in real time.`,
@@ -89,6 +93,7 @@ export default {
 
   features: {
     heading: `${name} Features`,
+    photoAlt: `Close-up of the ${name} control knobs, indicator LEDs and toggle switches`,
     base: {
       description:
         "Sets the expression position used when the input signal is quiet.",

@@ -12,6 +12,47 @@
   text-align: left;
 }
 
+.landing-composition {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  width: min(100%, 1300px);
+}
+
+.landing-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.landing-intro .landing-logo {
+  margin-bottom: 2.5rem;
+  transform: scale(0.85);
+}
+
+.landing-tagline + .landing-tagline {
+  margin-top: 1.25rem;
+}
+
+.landing-photo-frame {
+  z-index: 1;
+  overflow: hidden;
+}
+
+.landing-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1.1);
+}
+
+.landing-hero .landing-description {
+  margin: 0;
+  text-align: left;
+  letter-spacing: 0.12em;
+}
+
 .landing-eyebrow {
   margin: 0;
 
@@ -29,7 +70,7 @@
 
   color: var(--text);
 
-  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-size: clamp(2.1rem, 8.4vw, 2.8rem);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-align: center;
@@ -107,10 +148,28 @@
 
   font-size: clamp(0.75rem, 2.5vw, 1rem);
   line-height: 1.7;
-  letter-spacing: clamp(0.18em, 1vw, 0.35em);
+  letter-spacing: clamp(0.16em, 0.9vw, 0.3em);
 
   text-align: center;
   text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .landing-hero {
+    padding-top: 2rem;
+  }
+
+  .landing-composition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-intro .landing-logo {
+    margin-bottom: 1.5rem;
+  }
+
+  .landing-tagline + .landing-tagline {
+    margin-top: 0.5rem;
+  }
 }
 
 @media (max-width: 650px) {
@@ -136,6 +195,6 @@
   }
 
   .landing-tagline {
-    letter-spacing: 0.2em;
+    letter-spacing: 0.18em;
   }
 }

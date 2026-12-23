@@ -1,4 +1,25 @@
+function initializePedalGallery() {
+  const image = document.querySelector(".pedal-showcase-image");
+  const buttons = document.querySelectorAll(".pedal-thumbnails button");
+
+  if (!image) return;
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const thumbnail = button.querySelector("img");
+      image.src = thumbnail.src;
+      image.alt = thumbnail.alt;
+
+      for (const option of buttons) {
+        option.setAttribute("aria-pressed", String(option === button));
+      }
+    });
+  }
+}
+
 export function initializePurchaseControls() {
+  initializePedalGallery();
+
   const quantityInput = document.querySelector(
     "#weltgeist-quantity",
   );

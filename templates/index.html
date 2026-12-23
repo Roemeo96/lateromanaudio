@@ -34,25 +34,28 @@
         {{hero.heading}}
       </h1>
 
+      <div class="landing-composition">
+        <div class="landing-intro">
 {{stackedLogo}}
+          <p class="landing-eyebrow">{{hero.presents}}</p>
+          <p class="landing-product-name">{{product.name}}</p>
+          <p class="landing-tagline">{{hero.tagline1}}</p>
+          <p class="landing-tagline">{{hero.tagline2}}</p>
+        </div>
+
+        <div class="landing-photo-frame">
+          <img
+            class="landing-photo"
+            src="/images/weltgeist/SOL_0014.webp"
+            alt="{{hero.photoAlt}}"
+            width="1800"
+            height="1198"
+            fetchpriority="high"
+          >
+        </div>
+      </div>
 
       <div class="landing-copy">
-        <p class="landing-eyebrow">
-  {{hero.presents}}
-</p>
-
-<p class="landing-product-name">
-  {{product.name}}
-</p>
-
-<p class="landing-tagline">
-  {{hero.tagline1}}
-</p>
-
-<p class="landing-tagline">
-  {{hero.tagline2}}
-</p>
-
         <p class="landing-description">
           {{hero.description1.before}}
           <span>{{hero.description1.accent}}</span>{{hero.description1.after}}
@@ -71,15 +74,22 @@
           <div class="pedal-showcase-image-frame">
             <img
               class="pedal-showcase-image"
-              src="{{product.image}}"
-              alt="{{purchase.imageAlt}}"
-              width="1122"
-              height="1402"
+              src="/images/weltgeist/SOL_0024.webp"
+              alt="{{purchase.overviewAlt}}"
+              width="1800"
+              height="1198"
               decoding="async"
               loading="lazy"
             >
           </div>
-
+          <div class="pedal-thumbnails">
+            <button type="button" aria-pressed="true">
+              <img src="/images/weltgeist/SOL_0024.webp" alt="{{purchase.overviewAlt}}" loading="lazy">
+            </button>
+            <button type="button" aria-pressed="false">
+              <img src="/images/weltgeist/SOL_0021.webp" alt="{{purchase.detailAlt}}" loading="lazy">
+            </button>
+          </div>
         </figure>
 
         <div class="pedal-purchase">
@@ -162,44 +172,56 @@
   ></div>
 
   <div class="section-content">
-    <h2 id="why-weltgeist-heading" class="section-heading">
-      {{why.heading}}
-    </h2>
+    <div class="why-copy">
+      <h2 id="why-weltgeist-heading" class="section-heading">
+        {{why.heading}}
+      </h2>
 
-    <p class="landing-description">{{why.principle}}</p>
-    <p class="landing-description">{{why.benefit}}</p>
+      <p class="landing-description">{{why.principle}}</p>
+      <p class="landing-description">{{why.benefit}}</p>
 
-    <p class="landing-description effect-keywords-line">
-      <strong class="effect-keywords">
-        <span>{{why.effects.modulation}}</span> ·
-        <span>{{why.effects.swell}}</span> ·
-        <span>{{why.effects.filters}}</span> ·
-        <span>{{why.effects.dirt}}</span> ·
-        <span>{{why.effects.delayReverb}}</span> ·
-        <span>{{why.effects.ducking}}</span>
-      </strong>
-    </p>
+      <p class="landing-description effect-keywords-line">
+        <strong class="effect-keywords">
+          <span>{{why.effects.modulation}}</span> ·
+          <span>{{why.effects.swell}}</span> ·
+          <span>{{why.effects.filters}}</span> ·
+          <span>{{why.effects.dirt}}</span> ·
+          <span>{{why.effects.delayReverb}}</span> ·
+          <span>{{why.effects.ducking}}</span>
+        </strong>
+      </p>
 
-    <a class="manual-preview" href="/weltgeist-manual.html">
-      <span class="manual-preview__cover" aria-hidden="true">
-        <span class="manual-preview__brand">Late Roman Avdio</span>
-        <span class="manual-preview__columns">
-          <span></span><span></span><span></span>
+      <a class="manual-preview" href="/weltgeist-manual.html">
+        <span class="manual-preview__cover" aria-hidden="true">
+          <span class="manual-preview__brand">Late Roman Avdio</span>
+          <span class="manual-preview__columns">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="manual-preview__cover-title">{{product.name}}</span>
+          <span class="manual-preview__edition">Manual</span>
         </span>
-        <span class="manual-preview__cover-title">{{product.name}}</span>
-        <span class="manual-preview__edition">Manual</span>
-      </span>
 
-      <span class="manual-preview__copy">
-        <strong class="manual-preview__title">{{why.manual.title}}</strong>
-        <span class="manual-preview__description">
-          {{why.manual.description}}
+        <span class="manual-preview__copy">
+          <strong class="manual-preview__title">{{why.manual.title}}</strong>
+          <span class="manual-preview__description">
+            {{why.manual.description}}
+          </span>
+          <span class="manual-preview__action">
+            {{why.manual.action}} <span aria-hidden="true">↗</span>
+          </span>
         </span>
-        <span class="manual-preview__action">
-          {{why.manual.action}} <span aria-hidden="true">↗</span>
-        </span>
-      </span>
-    </a>
+      </a>
+    </div>
+
+    <img
+      class="why-photo"
+      src="/images/weltgeist/SOL_0010.webp"
+      alt="{{why.photoAlt}}"
+      width="1440"
+      height="1800"
+      loading="lazy"
+      decoding="async"
+    >
   </div>
 </section>
 
@@ -245,6 +267,16 @@
         <h2 id="features-heading" class="section-heading">
           {{features.heading}}
         </h2>
+
+        <img
+          class="features-photo"
+          src="/images/weltgeist/SOL_0019.webp"
+          alt="{{features.photoAlt}}"
+          width="1800"
+          height="1198"
+          loading="lazy"
+          decoding="async"
+        >
 
         <dl class="feature-list">
           <div class="feature-row">

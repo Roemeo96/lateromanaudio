@@ -27,8 +27,7 @@
   display: grid;
   place-items: center;
 
-  min-height: clamp(18rem, 37vw, 30rem);
-  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  padding: 16px;
 
   overflow: hidden;
 
@@ -57,8 +56,8 @@
 }
 
 .pedal-showcase-image-frame::before {
-  top: 1rem;
-  left: 1rem;
+  top: 8px;
+  left: 8px;
 
   border-top:
     1px solid rgb(var(--text-rgb) / 35%);
@@ -68,8 +67,8 @@
 }
 
 .pedal-showcase-image-frame::after {
-  right: 1rem;
-  bottom: 1rem;
+  right: 8px;
+  bottom: 8px;
 
   border-right:
     1px solid rgb(var(--text-rgb) / 35%);
@@ -82,22 +81,44 @@
   position: relative;
   z-index: 1;
 
-  display: block;
-
   width: 100%;
-  max-width: 28rem;
-  height: auto;
-  max-height: 26rem;
-
-  object-fit: contain;
-
-  filter:
-    drop-shadow(
-      0 2rem 2.5rem
-      rgb(var(--shadow-rgb) / 50%)
-    );
 }
 
+.pedal-showcase-image,
+.pedal-thumbnails img {
+  display: block;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+}
+
+.pedal-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pedal-thumbnails button {
+  padding: 3px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.pedal-thumbnails button[aria-pressed="true"] {
+  border-color: rgb(var(--text-rgb) / 55%);
+}
+
+.pedal-thumbnails button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.pedal-thumbnails img {
+  width: 100px;
+}
 
 .pedal-purchase {
   min-width: 0;
@@ -271,14 +292,8 @@
   }
 
   .pedal-showcase-image-frame {
-    min-height: 16rem;
-    padding: 1.1rem;
+    padding: 12px;
   }
-
-  .pedal-showcase-image {
-    max-height: 20rem;
-  }
-
 }
 
 .pedal-purchase-includes {
