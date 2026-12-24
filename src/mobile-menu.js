@@ -52,6 +52,30 @@ export function initializeMobileMenu() {
 
   setMenuOpen(false);
 
+  const sections = [...navigation.querySelectorAll('a[href^="#"]')]
+    .map(link => ({ link, target: document.getElementById(link.hash.slice(1)) }))
+    .filter(({ target }) => target);
+  let current;
+
+  function updateCurrentSection() {
+    // Match the native anchor offset, including the taller mobile header.
+    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 2;
+    const section = sections.findLast(({ target }) => target.getBoundingClientRect().top <= offset);
+    // The divider, 3D viewer and footer have no corresponding navigation link.
+    const bounded = section?.target.id === 'demos' || section?.target.id === 'pedal';
+    const next = bounded && section.target.getBoundingClientRect().bottom <= offset
+      ? undefined
+      : section?.link;
+    if (next === current) return;
+    current?.removeAttribute('aria-current');
+    next?.setAttribute('aria-current', 'location');
+    current = next;
+  }
+
+  window.addEventListener('scroll', updateCurrentSection, { passive: true });
+  window.addEventListener('resize', updateCurrentSection);
+  updateCurrentSection();
+
   toggle.addEventListener(
     'click',
     () => {
@@ -64,20 +88,14 @@ export function initializeMobileMenu() {
     },
   );
 
-  navigation.addEventListener(
+  // Close before the deferred checkout loader intercepts the first cart click.
+  window.addEventListener(
     'click',
     event => {
-      const navigationItem =
-        event.target.closest(
-          'a, button',
-        );
-
-      if (!navigationItem) {
-        return;
-      }
-
+      if (!navigation.contains(event.target) || !event.target.closest('a, button')) return;
       setMenuOpen(false);
     },
+    { capture: true },
   );
 
   document.addEventListener(

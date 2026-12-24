@@ -100,7 +100,22 @@
   }
 }
 
+.pedal-divider {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: 54% center;
+}
+
+@media (max-width: 700px) {
+  .pedal-divider {
+    height: clamp(180px, 50vw, 220px);
+  }
+}
+
 #specifications {
+  display: flow-root;
   border-top: 1px solid var(--border);
 }
 

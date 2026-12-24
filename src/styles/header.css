@@ -111,10 +111,12 @@
   color: var(--text);
 }
 
+.site-header-navigation .site-header-buy,
 .site-header-navigation a:hover {
   color: var(--tertiary);
 }
 
+.site-header-navigation a[aria-current="location"]::after,
 .site-header-navigation a:hover::after,
 .site-header-navigation a:focus-visible::after {
   transform: scaleX(1);

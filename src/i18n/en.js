@@ -29,10 +29,11 @@ export default {
   nav: {
     ariaLabel: "Main navigation",
     pedal: "Pedal",
-    features: "Features",
-    demo: "Demo",
+    demo: "Demos",
+    features: "Controls",
     simulation: "Simulation",
-    specifications: "Specifications",
+    specifications: "Specs",
+    buy: "Buy",
   },
 
   hero: {
