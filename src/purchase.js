@@ -1,3 +1,5 @@
+import { feedbackEnabled } from "./motion.js";
+
 function initializePedalGallery() {
   const image = document.querySelector(".pedal-showcase-image");
   const buttons = document.querySelectorAll(".pedal-thumbnails button");
@@ -7,6 +9,18 @@ function initializePedalGallery() {
   for (const button of buttons) {
     button.addEventListener("click", () => {
       const thumbnail = button.querySelector("img");
+      image.parentElement.querySelector(".gallery-outgoing")?.remove();
+      if (feedbackEnabled() && image.src !== thumbnail.src && image.complete && image.naturalWidth) {
+        const previous = image.cloneNode();
+        previous.alt = "";
+        previous.classList.add("gallery-outgoing");
+        image.after(previous);
+        const cleanup = window.setTimeout(() => previous.remove(), 400);
+        previous.addEventListener("animationend", () => {
+          window.clearTimeout(cleanup);
+          previous.remove();
+        }, { once: true });
+      }
       image.src = thumbnail.src;
       image.alt = thumbnail.alt;
 

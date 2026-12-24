@@ -1,200 +1,106 @@
+import { feedbackEnabled } from './motion.js';
+
+function bindFilmstripDrag(strip) {
+  let drag = null;
+  let suppressClick = false;
+
+  strip.addEventListener('pointerdown', event => {
+    suppressClick = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, left: strip.scrollLeft };
+    // Capture on the button so an ordinary click still reaches it.
+    const target = event.target.closest('button') ?? strip;
+    target.setPointerCapture(event.pointerId);
+  });
+
+  strip.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const delta = event.clientX - drag.x;
+    if (!suppressClick && Math.abs(delta) < 6) return;
+    suppressClick = true;
+    strip.classList.add('is-dragging');
+    strip.scrollLeft = drag.left - delta;
+  });
+
+  function finish(event) {
+    if (drag?.id !== event.pointerId) return;
+    drag = null;
+    strip.classList.remove('is-dragging');
+  }
+  strip.addEventListener('pointerup', finish);
+  strip.addEventListener('pointercancel', finish);
+  strip.addEventListener('lostpointercapture', finish);
+  strip.addEventListener('click', event => {
+    if (!suppressClick || event.detail === 0) return;
+    event.stopPropagation();
+    suppressClick = false;
+  }, true);
+}
+
 export function initializeDemoCarousel() {
-  const carousel =
-    document.querySelector(
-      '.demo-carousel',
-    );
+  const carousel = document.querySelector('.demo-carousel');
+  if (!carousel) return;
 
-  if (!carousel) {
-    return;
-  }
+  const track = carousel.querySelector('.demo-carousel-track');
+  const strip = carousel.querySelector('.demo-filmstrip');
+  const slides = [...track.children];
+  const captions = carousel.querySelectorAll('.demo-card-content');
+  const thumbnails = [...strip.querySelectorAll('.demo-thumbnail')];
+  const indicators = [...carousel.querySelectorAll('.demo-indicators button')];
+  const previous = carousel.querySelector('.demo-carousel-previous');
+  const next = carousel.querySelector('.demo-carousel-next');
+  let active = 0;
 
-  const viewport =
-    carousel.querySelector(
-      '.demo-carousel-viewport',
-    );
-
-  const cards =
-    Array.from(
-      carousel.querySelectorAll(
-        '.demo-card',
-      ),
-    );
-
-  const indicators =
-    Array.from(
-      carousel.querySelectorAll(
-        '.demo-carousel-status span',
-      ),
-    );
-
-  const previousButton =
-    carousel.querySelector(
-      '.demo-carousel-previous',
-    );
-
-  const nextButton =
-    carousel.querySelector(
-      '.demo-carousel-next',
-    );
-
-  if (
-    !viewport
-    || cards.length === 0
-    || !previousButton
-    || !nextButton
-  ) {
-    return;
-  }
-
-  let activeIndex = 0;
-
-  function getCardScrollPosition(card) {
-    return (
-      card.offsetLeft
-      - cards[0].offsetLeft
-    );
-  }
-
-  function pauseInactiveVideos() {
-    cards.forEach(
-      (card, index) => {
-        if (index === activeIndex) {
-          return;
-        }
-
-        const video =
-          card.querySelector('video');
-
-        if (video) {
-          video.pause();
-        }
-      },
-    );
-  }
-
-  function updateControls() {
-    indicators.forEach(
-      (indicator, index) => {
-        indicator.classList.toggle(
-          'is-active',
-          index === activeIndex,
-        );
-      },
-    );
-
-    previousButton.disabled =
-      activeIndex === 0;
-
-    nextButton.disabled =
-      activeIndex === cards.length - 1;
-
-    pauseInactiveVideos();
-  }
-
-  function goToSlide(index) {
-    const newIndex =
-      Math.max(
-        0,
-        Math.min(
-          cards.length - 1,
-          index,
-        ),
-      );
-
-    activeIndex =
-      newIndex;
-
-    viewport.scrollTo({
-      left:
-        getCardScrollPosition(
-          cards[newIndex],
-        ),
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  function revealThumbnail(animate) {
+    const bounds = strip.getBoundingClientRect();
+    const item = thumbnails[active].getBoundingClientRect();
+    const delta = item.left < bounds.left + 4
+      ? item.left - bounds.left - 4
+      : Math.max(0, item.right - bounds.right + 4);
+    if (delta) strip.scrollBy({
+      left: delta,
+      behavior: animate && feedbackEnabled() ? 'smooth' : 'instant',
     });
-
-    updateControls();
   }
 
-  previousButton.addEventListener(
-    'click',
-    () => {
-      goToSlide(
-        activeIndex - 1,
-      );
-    },
-  );
+  function select(index) {
+    if (index < 0 || index >= slides.length) return;
+    if (index !== active) slides[active].querySelector('video')?.pause();
+    active = index;
 
-  nextButton.addEventListener(
-    'click',
-    () => {
-      goToSlide(
-        activeIndex + 1,
-      );
-    },
-  );
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-before', i < index);
+      slide.inert = i !== index;
+      captions[i].inert = i !== index;
+      thumbnails[i].setAttribute('aria-pressed', String(i === index));
+      indicators[i].setAttribute('aria-pressed', String(i === index));
+    });
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    revealThumbnail(true);
+  }
 
-  let scrollFrame = null;
+  previous.addEventListener('click', () => select(active - 1));
+  next.addEventListener('click', () => select(active + 1));
+  function bindSelection(button, index, group) {
+    button.addEventListener('click', () => select(index));
+    button.addEventListener('keydown', event => {
+      const destinations = {
+        ArrowLeft: index - 1, ArrowRight: index + 1,
+        Home: 0, End: thumbnails.length - 1,
+      };
+      const target = destinations[event.key];
+      if (!Number.isInteger(target)) return;
+      event.preventDefault();
+      if (!group[target]) return;
+      group[target].focus({ preventScroll: true });
+      select(target);
+    });
+  }
 
-  viewport.addEventListener(
-    'scroll',
-    () => {
-      if (scrollFrame !== null) {
-        cancelAnimationFrame(
-          scrollFrame,
-        );
-      }
-
-      scrollFrame =
-        requestAnimationFrame(
-          () => {
-            let closestIndex = 0;
-            let closestDistance =
-              Infinity;
-
-            cards.forEach(
-              (card, index) => {
-                const cardPosition =
-                  getCardScrollPosition(
-                    card,
-                  );
-
-                const distance =
-                  Math.abs(
-                    viewport.scrollLeft
-                    - cardPosition,
-                  );
-
-                if (
-                  distance
-                  < closestDistance
-                ) {
-                  closestDistance =
-                    distance;
-
-                  closestIndex =
-                    index;
-                }
-              },
-            );
-
-            if (
-              closestIndex
-              !== activeIndex
-            ) {
-              activeIndex =
-                closestIndex;
-
-              updateControls();
-            }
-
-            scrollFrame = null;
-          },
-        );
-    },
-    {
-      passive: true,
-    },
-  );
-
-  updateControls();
+  bindFilmstripDrag(strip);
+  thumbnails.forEach(bindSelection);
+  indicators.forEach(bindSelection);
+  select(0);
+  new ResizeObserver(() => revealThumbnail(false)).observe(strip);
 }

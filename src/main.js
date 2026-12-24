@@ -1,18 +1,19 @@
 import "./styles/main.css";
+import "./styles/motion.css";
 
 import { initializeDemoCarousel } from "./demo-carousel.js";
 import { initializeMobileMenu } from "./mobile-menu.js";
 import { createPedalSimulation } from "./pedal-simulation.js";
 import { initializePurchaseControls } from "./purchase.js";
 import { initializeRangeFills } from "./range-fill.js";
-import { initializeRevealSections } from "./reveal-sections.js";
+import { initializeMotion } from "./motion.js";
 import { initializeCheckout } from "./snipcart.js";
 
+initializeMotion();
 initializeCheckout();
 initializeDemoCarousel();
 initializeMobileMenu();
 initializePurchaseControls();
-initializeRevealSections();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const model = document.querySelector("model-viewer");

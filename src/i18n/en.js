@@ -122,16 +122,40 @@ export default {
     placeholder: "Video coming soon",
     previousAriaLabel: "Previous demo",
     nextAriaLabel: "Next demo",
-    video1: {
-      heading: "Dual Expression",
-      description:
-        "EXP1 drives tremolo. EXP2 controls an inverted delay mix. Then both come alive together.",
-    },
-    video2: {
-      heading: "Sidechain",
-      description:
-        "An external signal drives the expression response, turning dynamics into control across another signal path.",
-    },
+    videos: [
+      {
+        heading: "Dynamic Tremolo Rate",
+        description: "Control tremolo speed with the intensity of your playing.",
+      },
+      {
+        heading: "Dynamic Flanger Rate",
+        description: "Vary the flanger's modulation speed through your playing dynamics.",
+      },
+      {
+        heading: "Dynamic Low-Pass Filter",
+        description: "Turn a bass low-pass filter into an envelope filter by controlling its cutoff frequency.",
+      },
+      {
+        heading: "Auto-Swell",
+        description: "Create gradual volume swells by adjusting the Rise and Fall controls.",
+      },
+      {
+        heading: "Dynamic Delay Modulation",
+        description: "Control the depth of delay modulation with your picking dynamics.",
+      },
+      {
+        heading: "Dynamic Reverb Modulation Depth",
+        description: "Control the intensity of reverb modulation through your playing dynamics.",
+      },
+      {
+        heading: "Dynamic Delay Time",
+        description: "Manipulate delay time with your picking dynamics for expressive pitch-bending effects.",
+      },
+      {
+        heading: "Dynamic Phaser Rate",
+        description: "Control the speed of the phaser sweep with the intensity of your playing.",
+      },
+    ],
   },
 
   simulation: {

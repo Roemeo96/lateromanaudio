@@ -1,0 +1,174 @@
+/* Columns and lettering finish at 1200ms. Only the overlay moves. */
+@keyframes build-columns {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes vertical-mask {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes lift-shutter {
+  to { transform: scaleY(0); }
+}
+
+@keyframes reveal-caption {
+  from { opacity: 0; }
+}
+
+@keyframes open-mask {
+  from { clip-path: var(--mask-start); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-intro .logo-bar-group {
+    transform-origin: bottom;
+    animation: build-columns 460ms cubic-bezier(.36,.04,.18,1) backwards;
+  }
+
+  .logo-intro .logo-bar-group:nth-child(2) { animation-delay: 150ms; }
+  .logo-intro .logo-bar-group:nth-child(3) { animation-delay: 300ms; }
+
+  .logo-intro .text-logo > div {
+    animation: vertical-mask 280ms cubic-bezier(.32,0,.2,1) 760ms backwards;
+  }
+
+  .logo-intro .text-logo > div:nth-child(2) { animation-delay: 840ms; }
+  .logo-intro .text-logo > div:nth-child(3) { animation-delay: 920ms; }
+
+  .logo-intro .hero-window {
+    position: relative;
+  }
+
+  .hero-transition {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+  }
+
+  .hero-transition > span {
+    flex: 1;
+    background: var(--background);
+    transform-origin: top;
+    animation: lift-shutter 700ms cubic-bezier(.65,0,.2,1) 1200ms both;
+  }
+
+  .hero-transition > :nth-child(2) { animation-delay: 1280ms; }
+  .hero-transition > :nth-child(3) { animation-delay: 1360ms; }
+
+  .logo-intro .landing-intro > p {
+    animation: reveal-caption 700ms ease-in-out 1200ms backwards;
+  }
+
+  /* Keep the mask on the frame and the scroll transform on the inner plane. */
+  #why-weltgeist .image-reveal { --mask-start: inset(0 0 0 100%); }
+  #features .image-reveal { --mask-start: inset(0 100% 0 0); }
+
+  .image-reveal:not(.motion-pending) {
+    animation: open-mask 700ms cubic-bezier(.45,0,.18,1) backwards;
+  }
+
+  .draw-corners::before { --mask-start: inset(0 100% 100% 0); }
+  .draw-corners::after { --mask-start: inset(100% 0 0 100%); }
+
+  .draw-corners:not(.motion-pending)::before,
+  .draw-corners:not(.motion-pending)::after {
+    animation: open-mask 680ms cubic-bezier(.35,.05,.22,1) backwards;
+  }
+
+  .image-reveal.motion-pending,
+  .draw-corners.motion-pending::before,
+  .draw-corners.motion-pending::after {
+    opacity: 0;
+  }
+}
+
+.hero-window,
+.panorama-window {
+  overflow: clip;
+}
+
+.landing-intro {
+  z-index: 1;
+}
+
+.photo-plane {
+  position: relative;
+}
+
+.photo-frame .photo-plane {
+  position: absolute;
+  inset: 0;
+}
+
+.photo-in-view .photo-plane {
+  will-change: transform;
+}
+
+.photo-frame .photo-plane {
+  inset-block: var(--bleed, 0px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-feedback :is(.site-header, main) button {
+    transition: background-color 180ms ease, color 180ms ease,
+      border-color 180ms ease, opacity 100ms ease;
+  }
+
+  .motion-feedback button:enabled:active { opacity: .76; }
+
+  .motion-feedback .demo-carousel-button span {
+    transition: transform 180ms ease-out;
+  }
+
+  .motion-feedback :is(.knob, #invert) {
+    transition: border-color 160ms ease, background-color 150ms ease;
+  }
+
+  @media (hover: hover) {
+    .motion-feedback .demo-carousel-previous:hover span { transform: translateX(-3px); }
+    .motion-feedback .demo-carousel-next:hover span { transform: translateX(3px); }
+    .motion-feedback .pedal-thumbnails button:hover,
+    .motion-feedback .knob:hover { border-color: var(--muted); }
+    .motion-feedback #invert:hover { border-color: var(--muted); }
+  }
+
+  .motion-feedback .knob:active { border-color: var(--text); }
+}
+
+.landing-page:not(.motion-feedback) :is(button, #invert, .site-header-navigation a),
+.landing-page:not(.motion-feedback) #invert::before,
+.landing-page:not(.motion-feedback) .site-header-navigation a::after,
+.landing-page:not(.motion-feedback) .demo-thumbnail-frame {
+  transition: none;
+}
+
+@keyframes gallery-dissolve {
+  to { opacity: 0; }
+}
+
+.photo-frame--gallery {
+  display: grid;
+}
+
+.photo-frame--gallery img {
+  grid-area: 1 / 1;
+}
+
+.gallery-outgoing {
+  pointer-events: none;
+  animation: gallery-dissolve 260ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page :is(.site-header, main, .site-footer) *,
+  .landing-page :is(.site-header, main, .site-footer) *::before,
+  .landing-page :is(.site-header, main, .site-footer) *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .gallery-outgoing { display: none; }
+}

@@ -40,14 +40,18 @@
           <p class="landing-subtitle">{{hero.subtitle}}</p>
         </div>
 
-        <img
-          class="landing-photo"
-          src="/images/weltgeist/SOL_0014.webp"
-          alt="{{hero.photoAlt}}"
-          width="1800"
-          height="1198"
-          fetchpriority="high"
-        >
+        <div class="hero-window">
+          <div class="photo-plane">
+            <img
+              class="landing-photo"
+              src="/images/weltgeist/SOL_0014.webp"
+              alt="{{hero.photoAlt}}"
+              width="1800"
+              height="1198"
+              fetchpriority="high"
+            >
+          </div>
+        </div>
       </div>
 
       <div class="landing-details particle-section">
@@ -72,7 +76,7 @@
     </section>
 
 
-    <section id="pedal" class="pedal-showcase reveal-section" aria-labelledby="pedal-heading">
+    <section id="pedal" class="pedal-showcase" aria-labelledby="pedal-heading">
       <div class="pedal-showcase-content content-container">
         <figure class="pedal-showcase-figure">
           <div class="photo-frame photo-frame--gallery">
@@ -166,7 +170,7 @@
 
 <section
   id="why-weltgeist"
-  class="content-section reveal-section particle-section"
+  class="content-section particle-section"
   aria-labelledby="why-weltgeist-heading"
 >
   <div
@@ -265,7 +269,7 @@
   </div>
 </section>
 
-    <section id="features" class="content-section reveal-section particle-section" aria-labelledby="features-heading">
+    <section id="features" class="content-section particle-section" aria-labelledby="features-heading">
       <div id="features-particles" class="section-particles" aria-hidden="true"></div>
 
       <div class="section-content content-container">
@@ -341,35 +345,39 @@
     </section>
 
 
-    <section class="demo-showcase reveal-section" aria-labelledby="demo-heading">
+    <section class="demo-showcase" aria-labelledby="demo-heading">
       <div id="demos" class="demo-content content-container">
         <h2 id="demo-heading" class="section-heading">
           {{demo.heading}}
         </h2>
 
         <div class="demo-carousel">
-          <div class="demo-carousel-viewport">
-            <div class="demo-carousel-track">
-
-{{demoCards}}
-
+          <div class="photo-frame demo-media-frame">
+            <div class="demo-carousel-viewport">
+              <div class="demo-carousel-track">
+{{demoSlides}}
+              </div>
             </div>
           </div>
 
-          <div class="demo-carousel-controls">
-            <div class="demo-carousel-status" aria-hidden="true">
-              <span class="is-active"></span>
-              <span></span>
+          <div class="demo-details">
+            <div class="demo-captions" aria-live="polite" aria-atomic="true">
+{{demoCards}}
             </div>
 
-            <div class="demo-carousel-buttons">
+            <div class="demo-carousel-controls">
               <button class="demo-carousel-button demo-carousel-previous" type="button" aria-label="{{demo.previousAriaLabel}}">
-                ←
+                <span aria-hidden="true">←</span>
               </button>
-
+              <div class="demo-filmstrip">
+{{demoThumbnails}}
+              </div>
               <button class="demo-carousel-button demo-carousel-next" type="button" aria-label="{{demo.nextAriaLabel}}">
-                →
+                <span aria-hidden="true">→</span>
               </button>
+            </div>
+            <div class="demo-indicators">
+{{demoIndicators}}
             </div>
           </div>
         </div>
@@ -379,7 +387,7 @@
 
 <section
   id="simulation"
-  class="content-section reveal-section particle-section"
+  class="content-section particle-section"
   aria-labelledby="simulation-heading"
 >
   <div
@@ -399,7 +407,7 @@
 </section>
 
 
-    <section id="pedal-simulation" class="app reveal-section content-container"
+    <section id="pedal-simulation" class="app content-container"
       aria-labelledby="simulation-panel-heading">
       <h2 id="simulation-panel-heading" class="visually-hidden">
         {{simulation.panelHeading}}
@@ -520,9 +528,9 @@
           <div class="knob-control">
             <label for="attack">{{product.controls.rise}}</label>
             <div class="knob">
-              <input id="attack" type="range" min="0" max="{{product.timing.riseMaxMs}}" step="10" value="{{product.timing.riseMaxMs}}">
+              <input id="attack" type="range" min="0" max="{{product.timing.riseMaxMs}}" step="10" value="0">
             </div>
-            <output id="attack-value" for="attack">0 ms</output>
+            <output id="attack-value" for="attack">{{product.timing.riseMaxMs}} ms</output>
           </div>
 
           <div class="knob-control">
@@ -762,15 +770,17 @@
 
   </main>
 
-  <img
-    class="closing-panorama"
-    src="/images/weltgeist/SOL_0001.webp"
-    alt=""
-    width="2400"
-    height="578"
-    loading="lazy"
-    decoding="async"
-  >
+  <div class="panorama-window">
+    <img
+      class="closing-panorama"
+      src="/images/weltgeist/SOL_0001.webp"
+      alt=""
+      width="2400"
+      height="578"
+      loading="lazy"
+      decoding="async"
+    >
+  </div>
 
 {{siteFooter}}
 

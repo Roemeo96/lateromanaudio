@@ -5,7 +5,6 @@
   border-bottom: 1px solid var(--border);
 }
 
-
 .demo-content {
   position: relative;
   z-index: 1;
@@ -16,85 +15,83 @@
 }
 
 .demo-carousel-viewport {
-  overflow-x: auto;
-  overflow-y: hidden;
-
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.demo-carousel-viewport::-webkit-scrollbar {
-  display: none;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
 }
 
 .demo-carousel-track {
-  display: flex;
-  gap: 1.5rem;
-
-  padding-right: 8%;
+  position: relative;
+  height: 100%;
 }
 
-.demo-card {
-  flex: 0 0 92%;
-  min-width: 0;
-
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+.demo-slide {
+  position: absolute;
+  inset: 0;
 }
 
-.demo-carousel-button:disabled {
-  opacity: 0.3;
-  cursor: default;
+/* Skipped slides stay hidden even when switching directly from 01 to 05. */
+.demo-slide[inert] {
+  visibility: hidden;
+  transform: translateX(100%);
 }
 
-.demo-carousel-button:disabled:hover {
-  color: var(--muted);
-  border-color: var(--border);
+.demo-slide[inert].is-before {
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-feedback .demo-slide {
+    transition: transform 450ms cubic-bezier(.45, 0, .2, 1), visibility 450ms;
+  }
+}
+
+.demo-slide video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .demo-media-placeholder {
   display: grid;
-  place-items: center;
-
-  width: 100%;
-  aspect-ratio: 16 / 9;
-
-  border: 1px solid var(--border);
-
-  background:
-    radial-gradient(
-      circle at center,
-      rgb(var(--text-rgb) / 5%),
-      transparent 55%
-    ),
-    var(--surface);
-
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  background: var(--surface);
+  color: var(--text);
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
-.demo-card-content {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.4rem 1.5rem;
-
-  max-width: 48rem;
-  margin-top: 1rem;
-}
-
 .demo-card-number {
-  grid-row: 1 / 3;
-
-  margin: 0;
-
   color: var(--muted);
-
   font-size: 0.7rem;
   letter-spacing: 0.16em;
 }
 
+/* Shared grid cell reserves the tallest caption at each viewport width. */
+.demo-captions {
+  display: grid;
+  max-width: 48rem;
+  margin: 1rem auto 0;
+}
+
+.demo-card-content {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1.5rem;
+}
+
+.demo-card-content[inert] {
+  visibility: hidden;
+}
+
 .demo-card-content .demo-card-number {
+  grid-row: 1 / 3;
   color: var(--tertiary);
 }
 
@@ -117,41 +114,126 @@
 
 .demo-carousel-controls {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
-
+  gap: clamp(0.25rem, 2vw, 1.5rem);
   margin-top: 1.25rem;
 }
 
-.demo-carousel-status {
+.demo-filmstrip {
   display: flex;
-  gap: 0.5rem;
+  flex: 1;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 4px 4px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  user-select: none;
 }
 
-.demo-carousel-status span {
-  display: block;
+.demo-filmstrip::-webkit-scrollbar {
+  display: none;
+}
 
-  width: 1.75rem;
+.demo-indicators {
+  display: flex;
+  justify-content: center;
+}
+
+.demo-indicators button {
+  display: grid;
+  place-items: center;
+  flex: 0 1 44px;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgb(var(--text-rgb) / 28%);
+  cursor: pointer;
+}
+
+.demo-indicators button::before {
+  content: "";
+  width: 75%;
   height: 1px;
-
-  background: var(--border);
-
-  transition: background 180ms ease;
+  background: currentColor;
 }
 
-.demo-carousel-status span.is-active {
-  background: var(--tertiary);
+.demo-indicators button:hover {
+  color: var(--muted);
 }
 
-.demo-carousel-buttons {
-  display: flex;
-  gap: 0.6rem;
+.demo-indicators button[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.demo-indicators button[aria-pressed="true"]::before {
+  height: 2px;
+}
+
+.demo-indicators button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.demo-thumbnail {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  flex: 1 0 11rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (any-pointer: fine) {
+  .demo-filmstrip,
+  .demo-filmstrip .demo-thumbnail {
+    cursor: grab;
+  }
+
+  .demo-filmstrip.is-dragging,
+  .demo-filmstrip.is-dragging .demo-thumbnail {
+    cursor: grabbing;
+  }
+}
+
+.demo-thumbnail-frame {
+  padding: 3px;
+  border: 1px solid transparent;
+  transition: border-color 180ms ease;
+}
+
+.demo-thumbnail .demo-media-placeholder {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+}
+
+.demo-thumbnail:hover .demo-thumbnail-frame {
+  border-color: var(--muted);
+}
+
+.demo-thumbnail[aria-pressed="true"] .demo-thumbnail-frame {
+  border-color: var(--accent);
+}
+
+.demo-thumbnail:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .demo-carousel-button {
   display: grid;
+  flex: none;
   place-items: center;
 
   width: 2.75rem;
@@ -177,54 +259,38 @@
   color: var(--tertiary);
 }
 
-.demo-carousel-viewport .photo-frame {
-  --frame-padding: 12px;
-  --corner-inset: 8px;
-}
-
-.demo-carousel-viewport .demo-media-placeholder {
-  border: 0;
-  background: var(--surface);
+.demo-carousel-button:disabled {
+  color: var(--muted);
+  opacity: 0.3;
+  cursor: default;
 }
 
 .demo-carousel-button:focus-visible {
   outline: 1px solid var(--accent);
-  outline-offset: 4px;
-}
-
-.demo-carousel-viewport .photo-frame {
-  --frame-padding: 12px;
-  --corner-inset: 8px;
-}
-
-.demo-carousel-viewport .demo-media-placeholder {
-  border: 0;
-  background: var(--surface);
+  outline-offset: 2px;
 }
 
 @media (max-width: 700px) {
-  .demo-carousel {
-    margin-top: 2rem;
+  .demo-details {
+    position: relative;
   }
 
-  .demo-carousel-track {
-    padding-right: 0;
+  .demo-carousel-button {
+    position: absolute;
+    top: -1rem;
+    right: 0;
   }
 
-  .demo-card {
-    flex-basis: 100%;
-  }
-
-  .demo-carousel-viewport .photo-frame {
-    --frame-padding: 9px;
-    --corner-inset: 5px;
+  .demo-carousel-previous {
+    right: 3rem;
   }
 
   .demo-card-content {
     grid-template-columns: 1fr;
   }
 
-  .demo-card-number {
+  .demo-card-content .demo-card-number {
     grid-row: auto;
+    margin-bottom: 0.6rem;
   }
 }

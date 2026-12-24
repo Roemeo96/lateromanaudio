@@ -1,21 +1,5 @@
-              <article class="demo-card">
-                <div class="photo-frame demo-media-frame">
-                  <div class="demo-media-placeholder">
-                    <span>{{placeholder}}</span>
-                  </div>
-                </div>
-
-                <div class="demo-card-content">
-                  <p class="demo-card-number">
-                    {{number}}
-                  </p>
-
-                  <h3>
-                    {{video.heading}}
-                  </h3>
-
-                  <p>
-                    {{video.description}}
-                  </p>
-                </div>
-              </article>
+            <div class="demo-card-content"{{inactive}}>
+              <p class="demo-card-number">{{number}}</p>
+              <h3>{{video.heading}}</h3>
+              <p>{{video.description}}</p>
+            </div>

@@ -22,8 +22,8 @@ function render(template, values) {
   });
 }
 
-const [header, navigation, footer, social, logo, demoCard] = await Promise.all([
-  "header", "landing-navigation", "footer", "footer-social", "stacked-logo", "demo-card",
+const [header, navigation, footer, social, logo, demoCard, demoSlide, demoThumbnail] = await Promise.all([
+  "header", "landing-navigation", "footer", "footer-social", "stacked-logo", "demo-card", "demo-slide", "demo-thumbnail",
 ].map(name => readTemplate("partials/" + name)));
 
 const footerLinks = [
@@ -32,9 +32,15 @@ const footerLinks = [
   ["privacy", "/privacy.html", english.footer.privacy],
 ];
 
-const demoCards = [english.demo.video1, english.demo.video2]
-  .map((video, index) => render(demoCard, { video, placeholder: english.demo.placeholder, number: String(index + 1).padStart(2, "0") }).trimEnd())
-  .join("\n\n");
+function renderDemos(template) {
+  return english.demo.videos.map((video, index) => render(template, {
+    video,
+    placeholder: english.demo.placeholder,
+    number: String(index + 1).padStart(2, "0"),
+    inactive: index === 0 ? "" : " inert",
+    active: index === 0,
+  }).trimEnd()).join("\n");
+}
 
 const productView = {
   ...product,
@@ -128,7 +134,13 @@ for (const page of pages) {
   }).trimEnd();
 
   const html = render(await readTemplate(page), {
-    ...english, product: productView, productStructuredData, pageMetadata, siteHeader, siteFooter, stackedLogo, demoCards,
+    ...english, product: productView, productStructuredData, pageMetadata, siteHeader, siteFooter, stackedLogo,
+    demoCards: renderDemos(demoCard),
+    demoSlides: renderDemos(demoSlide),
+    demoThumbnails: renderDemos(demoThumbnail),
+    demoIndicators: renderDemos(
+      '              <button type="button" aria-label="{{number}} {{video.heading}}" aria-pressed="{{active}}"></button>'
+    ),
   });
   const file = page + ".html";
   await writeFile(new URL(file, projectRoot), html, "utf8");

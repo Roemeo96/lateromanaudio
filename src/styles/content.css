@@ -57,20 +57,6 @@
   line-height: 1.5;
 }
 
-.has-section-reveals .reveal-section {
-  opacity: 0;
-  transform: translateY(3rem);
-
-  transition:
-    opacity 550ms ease,
-    transform 550ms ease;
-}
-
-.has-section-reveals .reveal-section:is(.is-visible, :focus-within) {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 #features .feature-list {
   display: grid;
   row-gap: 0.9rem;
@@ -133,17 +119,14 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.panorama-window {
   /* Offset the existing footer margin on the landing page only. */
   margin-bottom: -8rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .has-section-reveals .reveal-section {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
   .effect-keywords > span { transition: none; }
 }
 

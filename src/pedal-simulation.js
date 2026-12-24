@@ -11,6 +11,7 @@ import {
 } from './pedal-model.js';
 
 import { productTiming } from './product.js';
+import { bindPaperInput } from './paper-input.js';
 
 // Keep native range stepping and keyboard behavior. Only replace pointer input.
 function bindKnobDrag(input) {
@@ -53,7 +54,7 @@ export function createPedalSimulation({ onOutput } = {}) {
     manualInput: 0,
     inputSource: 'manual',
 
-    attackMs: 0,
+    attackMs: productTiming.riseMaxMs,
     releaseMs: productTiming.fallMaxMs,
     invert: false,
 
@@ -524,27 +525,17 @@ export function createPedalSimulation({ onOutput } = {}) {
     renderControls();
   });
 
-  inputLevelInput.addEventListener(
-    'input',
-    event => {
-      if (state.inputSource !== 'manual') {
-        return;
-      }
+  function setManualInput(value) {
+    if (state.inputSource !== 'manual' || !Number.isFinite(value)) return;
+    state.manualInput = value;
+    state.input = value;
+    updateTargetPosition();
+    renderInput();
+    updateRangeFill(inputLevelInput);
+  }
 
-      const newValue =
-        Number(event.target.value);
-
-      if (!Number.isFinite(newValue)) {
-        return;
-      }
-
-      state.manualInput = newValue;
-      state.input = newValue;
-
-      updateTargetPosition();
-      renderInput();
-    },
-  );
+  bindPaperInput(inputLevelInput, inputSourceInputs, setManualInput);
+  bindNumberInput(inputLevelInput, setManualInput);
 
   bindNumberInput(attackInput, value => {
     state.attackMs = Number(attackInput.max) - value;
