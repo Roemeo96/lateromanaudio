@@ -67,22 +67,16 @@
   #why-weltgeist .image-reveal { --mask-start: inset(0 0 0 100%); }
   #features .image-reveal { --mask-start: inset(0 100% 0 0); }
 
-  .image-reveal:not(.motion-pending) {
+  .image-reveal {
     animation: open-mask 700ms cubic-bezier(.45,0,.18,1) backwards;
   }
 
   .draw-corners::before { --mask-start: inset(0 100% 100% 0); }
   .draw-corners::after { --mask-start: inset(100% 0 0 100%); }
 
-  .draw-corners:not(.motion-pending)::before,
-  .draw-corners:not(.motion-pending)::after {
+  .draw-corners::before,
+  .draw-corners::after {
     animation: open-mask 680ms cubic-bezier(.35,.05,.22,1) backwards;
-  }
-
-  .image-reveal.motion-pending,
-  .draw-corners.motion-pending::before,
-  .draw-corners.motion-pending::after {
-    opacity: 0;
   }
 }
 
@@ -91,25 +85,17 @@
   overflow: clip;
 }
 
-.landing-intro {
-  z-index: 1;
-}
-
 .photo-plane {
   position: relative;
 }
 
 .photo-frame .photo-plane {
   position: absolute;
-  inset: 0;
+  inset: var(--bleed, 0px) 0;
 }
 
 .photo-in-view .photo-plane {
   will-change: transform;
-}
-
-.photo-frame .photo-plane {
-  inset-block: var(--bleed, 0px);
 }
 
 @media (prefers-reduced-motion: no-preference) {

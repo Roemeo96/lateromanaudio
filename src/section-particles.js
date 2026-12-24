@@ -131,10 +131,7 @@ function createParticleOptions() {
 }
 
 export async function initializeSectionParticles() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
-
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const elements = [...document.querySelectorAll(".section-particles[id]")];
   if (elements.length === 0) {
     return;
@@ -143,27 +140,53 @@ export async function initializeSectionParticles() {
   await loadSlim(tsParticles);
   await loadWobbleUpdater(tsParticles);
 
-  const containers = [];
+  const containers = new Map();
+  const nearby = new Map();
   const wobbleFactors = new WeakMap();
   let currentOutput = 0;
 
+  // Keep the existing preload distance and resume with the latest output.
+  function syncContainer(element) {
+    const container = containers.get(element);
+    if (!container) return;
+    if (reducedMotion.matches || !nearby.has(element)) {
+      container.pause();
+      return;
+    }
+    nearby.set(element, container);
+    updateParticleWobble([container], wobbleFactors, currentOutput);
+    if (!container.animationStatus && !document.hidden) container.play();
+  }
+
   const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const { id } = entry.target;
-      observer.unobserve(entry.target);
-      tsParticles.load({ id, options: createParticleOptions() }).then(container => {
-        if (!container) return;
-        containers.push(container);
-        updateParticleWobble([container], wobbleFactors, currentOutput);
-      }).catch(error => console.error("Section particles could not be loaded:", error));
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) nearby.set(target, containers.get(target));
+      else nearby.delete(target);
+
+      if (isIntersecting && !containers.has(target)) {
+        containers.set(target, null); // Prevent duplicate loads during fast scrolling.
+        tsParticles.load({ id: target.id, options: createParticleOptions() }).then(container => {
+          containers.set(target, container);
+          syncContainer(target);
+        }).catch(error => console.error("Section particles could not be loaded:", error));
+      } else {
+        syncContainer(target);
+      }
     }
   }, { rootMargin: "120px" });
-  elements.forEach(element => observer.observe(element));
+
+  function updateMotion() {
+    observer.disconnect();
+    nearby.clear();
+    if (reducedMotion.matches) containers.forEach(container => container?.pause());
+    else elements.forEach(element => observer.observe(element));
+  }
+  reducedMotion.addEventListener("change", updateMotion);
+  updateMotion();
 
   return output => {
     currentOutput = output;
-    updateParticleWobble(containers, wobbleFactors, output);
+    updateParticleWobble(nearby, wobbleFactors, output);
   };
 }
 
@@ -190,6 +213,7 @@ function updateParticleWobble(containers, wobbleFactors, currentOutput) {
 
   containers.forEach(
     container => {
+      if (!container) return;
       const particles =
         container.particles;
 

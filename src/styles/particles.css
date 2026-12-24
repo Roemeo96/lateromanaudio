@@ -30,3 +30,7 @@
   pointer-events: none;
   overflow: hidden;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .section-particles canvas { display: none; }
+}

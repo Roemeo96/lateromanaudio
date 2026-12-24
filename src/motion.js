@@ -10,7 +10,7 @@ const motion = {
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 export function feedbackEnabled() {
-  return motion.feedback && matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  return motion.feedback && !reducedMotion.matches;
 }
 
 function introduceLogo() {
@@ -90,18 +90,15 @@ function revealOnEntry(selector, effect) {
     for (const entry of entries) {
       if (entry.intersectionRatio < 0.1) continue;
       observer.unobserve(entry.target);
-      entry.target.classList.remove('motion-pending');
+      entry.target.classList.add(effect);
     }
   }, { threshold: 0.1 });
 
-  for (const target of targets) {
-    target.classList.add(effect, 'motion-pending');
-    observer.observe(target);
-  }
+  for (const target of targets) observer.observe(target);
 
   reducedMotion.addEventListener('change', () => {
     observer.disconnect();
-    for (const target of targets) target.classList.remove(effect, 'motion-pending');
+    for (const target of targets) target.classList.remove(effect);
   }, { once: true });
 }
 

@@ -3,7 +3,6 @@
   --reading-width: 800px;
   --section-width: 76rem;
   --section-gutter: clamp(1.25rem, 3vw, 2.5rem);
-  --editorial-section-space: clamp(3.5rem, 7vw, 6rem);
   --footer-width: 1080px;
 
   font-family: var(--font-serif);

@@ -11,21 +11,3 @@ export function updateRangeFill(input) {
     `${percentage}%`,
   );
 }
-
-export function initializeRangeFills() {
-  const rangeInputs =
-    document.querySelectorAll(
-      'input[type="range"]',
-    );
-
-  rangeInputs.forEach(input => {
-    updateRangeFill(input);
-
-    input.addEventListener(
-      "input",
-      () => {
-        updateRangeFill(input);
-      },
-    );
-  });
-}

@@ -36,13 +36,17 @@ function bindKnobDrag(input) {
     }
   });
 
-  knob.addEventListener('lostpointercapture', event => {
+  function finishDrag(event) {
     if (event.pointerId !== drag?.id) return;
     if (drag.value !== input.valueAsNumber) {
       input.dispatchEvent(new Event('change', { bubbles: true }));
     }
     drag = null;
-  });
+  }
+
+  knob.addEventListener('pointerup', finishDrag);
+  knob.addEventListener('pointercancel', finishDrag);
+  knob.addEventListener('lostpointercapture', finishDrag);
 }
 
 export function createPedalSimulation({ onOutput } = {}) {
@@ -228,6 +232,7 @@ export function createPedalSimulation({ onOutput } = {}) {
 
     inputLevelInput.value =
       String(state.input);
+    updateRangeFill(inputLevelInput);
   }
 
   function renderPedalPosition(output) {
@@ -268,10 +273,6 @@ export function createPedalSimulation({ onOutput } = {}) {
 
         updateTargetPosition();
         renderInput();
-
-        updateRangeFill(
-          inputLevelInput,
-        );
       },
     });
 
@@ -416,10 +417,6 @@ export function createPedalSimulation({ onOutput } = {}) {
           updateTargetPosition();
           renderInput();
 
-          updateRangeFill(
-            inputLevelInput,
-          );
-
           return;
         }
 
@@ -488,10 +485,6 @@ export function createPedalSimulation({ onOutput } = {}) {
 
           updateTargetPosition();
           renderInput();
-
-          updateRangeFill(
-            inputLevelInput,
-          );
         }
       },
     );
@@ -531,7 +524,6 @@ export function createPedalSimulation({ onOutput } = {}) {
     state.input = value;
     updateTargetPosition();
     renderInput();
-    updateRangeFill(inputLevelInput);
   }
 
   bindPaperInput(inputLevelInput, inputSourceInputs, setManualInput);
@@ -561,8 +553,6 @@ export function createPedalSimulation({ onOutput } = {}) {
 
   return {
     render,
-
-    start: scheduleOutput,
 
     getCurrentOutput() {
       return toOutput(state.currentPosition);
