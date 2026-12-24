@@ -71,18 +71,6 @@
   transform: translateY(0);
 }
 
-#features > .section-content {
-  display: grid;
-  grid-template-columns: minmax(0, 12fr) minmax(0, 13fr);
-  --content-max: 1300px;
-  align-items: center;
-  gap: 2.5rem clamp(2rem, 5vw, 4rem);
-}
-
-#features-heading {
-  grid-column: 1 / -1;
-}
-
 #features .feature-list {
   display: grid;
   row-gap: 0.9rem;
@@ -94,13 +82,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   margin-bottom: 0;
-}
-
-@media (max-width: 850px) {
-  #features > .section-content {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: var(--reading-width);
-  }
 }
 
 #specifications {
@@ -290,11 +271,56 @@
   text-transform: uppercase;
 }
 
-#why-weltgeist > .section-content {
+#why-weltgeist > .section-content,
+#features > .section-content {
   display: grid;
-  grid-template-columns: minmax(0, 13fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+  width: 100%;
+  max-width: none;
+  margin-block: var(--interactive-section-space);
+}
+
+#features > .section-content {
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+}
+
+.why-copy,
+.features-copy {
+  width: min(100%, 48rem);
+  padding-inline: clamp(2rem, 4vw, 4rem);
+}
+
+.why-copy {
+  justify-self: end;
+}
+
+#features-heading {
+  text-align: left;
+  margin-bottom: 1.75rem;
+}
+
+:is(#why-weltgeist, #features) .photo-frame {
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+:is(#why-weltgeist, #features) .photo-frame::before,
+:is(#why-weltgeist, #features) .photo-frame::after {
+  content: none;
+}
+
+:is(#why-weltgeist, #features) .photo-frame img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+#why-weltgeist .photo-frame img {
+  object-position: 50% 45%;
 }
 
 .why-copy .section-heading,
@@ -315,14 +341,16 @@
 }
 
 @media (max-width: 850px) {
-  #why-weltgeist > .section-content {
+  #why-weltgeist > .section-content,
+  #features > .section-content {
     grid-template-columns: minmax(0, 1fr);
-    max-width: var(--reading-width);
+    row-gap: 2rem;
   }
 
-  #why-weltgeist .photo-frame {
-    max-width: 25rem;
+  .why-copy,
+  .features-copy {
     justify-self: center;
+    padding-inline: var(--section-gutter);
   }
 }
 

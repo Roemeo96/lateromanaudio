@@ -158,13 +158,12 @@
   height: 2.75rem;
   padding: 0;
 
-  border: 1px solid var(--border);
-
+  border: 0;
   background: transparent;
-  color: var(--muted);
+  color: var(--text);
 
   font: inherit;
-  font-size: 1rem;
+  font-size: 1.5rem;
 
   cursor: pointer;
 
@@ -175,13 +174,32 @@
 
 .demo-carousel-button:hover,
 .demo-carousel-button:focus-visible {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--tertiary);
+}
+
+.demo-carousel-viewport .photo-frame {
+  --frame-padding: 12px;
+  --corner-inset: 8px;
+}
+
+.demo-carousel-viewport .demo-media-placeholder {
+  border: 0;
+  background: var(--surface);
 }
 
 .demo-carousel-button:focus-visible {
   outline: 1px solid var(--accent);
   outline-offset: 4px;
+}
+
+.demo-carousel-viewport .photo-frame {
+  --frame-padding: 12px;
+  --corner-inset: 8px;
+}
+
+.demo-carousel-viewport .demo-media-placeholder {
+  border: 0;
+  background: var(--surface);
 }
 
 @media (max-width: 700px) {
@@ -195,6 +213,11 @@
 
   .demo-card {
     flex-basis: 100%;
+  }
+
+  .demo-carousel-viewport .photo-frame {
+    --frame-padding: 9px;
+    --corner-inset: 5px;
   }
 
   .demo-card-content {

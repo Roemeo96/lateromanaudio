@@ -15,7 +15,7 @@
 
 .landing-intro {
   position: absolute;
-  top: 5vw;
+  top: 12%;
   left: 0;
   width: 40%;
   display: flex;
@@ -42,7 +42,7 @@
 }
 
 .landing-details {
-  padding-block: 3rem 4rem;
+  padding-block: 3rem var(--interactive-section-space);
 }
 
 .landing-hero .landing-description {
@@ -157,6 +157,14 @@
 
   text-align: center;
   text-transform: uppercase;
+}
+
+@media (width > 900px) {
+  .landing-photo {
+    /* Keep the pedal in frame even on short, wide screens. */
+    height: max(36vw, min(42.2vw, 68svh, 740px));
+    object-position: center 47%;
+  }
 }
 
 @media (900px < width < 1280px) {

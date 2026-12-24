@@ -25,6 +25,10 @@
     overflow: hidden;
 }
 
+.weltgeist-model-stage.photo-frame {
+    box-sizing: content-box;
+}
+
 .weltgeist-model {
     display: block;
 

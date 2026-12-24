@@ -12,6 +12,38 @@ import {
 
 import { productTiming } from './product.js';
 
+// Keep native range stepping and keyboard behavior. Only replace pointer input.
+function bindKnobDrag(input) {
+  const knob = input.parentElement;
+  let drag;
+
+  knob.addEventListener('pointerdown', event => {
+    if (drag || event.button !== 0) return;
+    event.preventDefault();
+    input.focus({ preventScroll: true });
+    knob.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, y: event.clientY, value: input.valueAsNumber };
+  });
+
+  knob.addEventListener('pointermove', event => {
+    if (event.pointerId !== drag?.id) return;
+    const previous = input.value;
+    const span = Number(input.max) - Number(input.min);
+    input.valueAsNumber = drag.value + (drag.y - event.clientY) * span / 200;
+    if (input.value !== previous) {
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+
+  knob.addEventListener('lostpointercapture', event => {
+    if (event.pointerId !== drag?.id) return;
+    if (drag.value !== input.valueAsNumber) {
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    drag = null;
+  });
+}
+
 export function createPedalSimulation({ onOutput } = {}) {
   const state = {
     base: 0,
@@ -145,6 +177,9 @@ export function createPedalSimulation({ onOutput } = {}) {
 
   state.currentPosition = calculatePosition(state.input, state);
 
+  const knobs = [baseInput, sensitivityInput, attackInput, releaseInput];
+  knobs.forEach(bindKnobDrag);
+
   function renderControls() {
     baseValue.textContent =
       state.base.toFixed(2);
@@ -170,6 +205,14 @@ export function createPedalSimulation({ onOutput } = {}) {
     releaseInput.value =
       String(state.releaseMs);
 
+    releaseInput.setAttribute('aria-valuetext', releaseValue.textContent);
+
+    for (const input of knobs) {
+      const min = Number(input.min);
+      const fraction = (input.valueAsNumber - min) / (Number(input.max) - min);
+      input.parentElement.style.setProperty('--angle', (fraction * 270 - 135) + 'deg');
+    }
+
     invertInput.checked =
       state.invert;
   }
@@ -177,6 +220,7 @@ export function createPedalSimulation({ onOutput } = {}) {
   function renderInput() {
     inputLevelValue.textContent =
       state.input.toFixed(2);
+    document.querySelector('#input-level-live').textContent = inputLevelValue.textContent;
 
     currentInputValue.textContent =
       state.input.toFixed(2);

@@ -238,7 +238,7 @@
       <h2 id="model-heading" class="section-heading">{{model.heading}}</h2>
     </div>
 
-    <div class="weltgeist-model-stage">
+    <div class="weltgeist-model-stage photo-frame model-frame">
 
       <model-viewer
         class="weltgeist-model"
@@ -269,10 +269,6 @@
       <div id="features-particles" class="section-particles" aria-hidden="true"></div>
 
       <div class="section-content content-container">
-        <h2 id="features-heading" class="section-heading">
-          {{features.heading}}
-        </h2>
-
         <div class="photo-frame">
           <img
             src="/images/weltgeist/SOL_0019.webp"
@@ -284,57 +280,63 @@
           >
         </div>
 
-        <dl class="feature-list">
-          <div class="feature-row">
-            <dt>
-              {{product.controls.base}}
-            </dt>
+        <div class="features-copy">
+          <h2 id="features-heading" class="section-heading">
+            {{features.heading}}
+          </h2>
 
-            <dd>
-              {{features.base.description}}
-            </dd>
-          </div>
+          <dl class="feature-list">
+            <div class="feature-row">
+              <dt>
+                {{product.controls.base}}
+              </dt>
 
-          <div class="feature-row">
-            <dt>
-              {{product.controls.sensitivity}}
-            </dt>
+              <dd>
+                {{features.base.description}}
+              </dd>
+            </div>
 
-            <dd>
-              {{features.sensitivity.description}}
-            </dd>
-          </div>
+            <div class="feature-row">
+              <dt>
+                {{product.controls.sensitivity}}
+              </dt>
 
-          <div class="feature-row">
-            <dt>
-              {{product.controls.rise}}
-            </dt>
+              <dd>
+                {{features.sensitivity.description}}
+              </dd>
+            </div>
 
-            <dd>
-              {{features.rise.description}}
-            </dd>
-          </div>
+            <div class="feature-row">
+              <dt>
+                {{product.controls.rise}}
+              </dt>
 
-          <div class="feature-row">
-            <dt>
-              {{product.controls.fall}}
-            </dt>
+              <dd>
+                {{features.rise.description}}
+              </dd>
+            </div>
 
-            <dd>
-              {{features.fall.description}}
-            </dd>
-          </div>
+            <div class="feature-row">
+              <dt>
+                {{product.controls.fall}}
+              </dt>
 
-          <div class="feature-row">
-            <dt>
-              {{product.controls.invert}}
-            </dt>
+              <dd>
+                {{features.fall.description}}
+              </dd>
+            </div>
 
-            <dd>
-              {{features.invert.description}}
-            </dd>
-          </div>
-        </dl>
+            <div class="feature-row">
+              <dt>
+                {{product.controls.invert}}
+              </dt>
+
+              <dd>
+                {{features.invert.description}}
+              </dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -491,6 +493,7 @@
               </div>
 
               <input id="input-level" type="range" min="0" max="1" step="0.01" value="0">
+              <output class="control-live-value" id="input-level-live" aria-hidden="true">0.00</output>
             </div>
 
           </div>
@@ -498,63 +501,39 @@
 
 
         <div class="simulation-controls-group">
-        <div class="control control--horizontal">
-          <div class="control-heading">
-            <label for="sensitivity">
-              {{product.controls.sensitivity}}
-            </label>
-
-            <output id="sensitivity-value" for="sensitivity">
-              6.5
-            </output>
+          <div class="knob-control">
+            <label for="base">{{product.controls.base}}</label>
+            <div class="knob">
+              <input id="base" type="range" min="0" max="5" step="0.05" value="1">
+            </div>
+            <output id="base-value" for="base">0.00</output>
           </div>
 
-          <input id="sensitivity" type="range" min="0.5" max="10" step="0.1" value="6.5">
-        </div>
-
-        <div class="control control--horizontal">
-          <div class="control-heading">
-            <label for="base">
-              {{product.controls.base}}
-            </label>
-
-            <output id="base-value" for="base">
-              1.00
-            </output>
+          <div class="knob-control">
+            <label for="sensitivity">{{product.controls.sensitivity}}</label>
+            <div class="knob">
+              <input id="sensitivity" type="range" min="0.5" max="10" step="0.1" value="6.5">
+            </div>
+            <output id="sensitivity-value" for="sensitivity">4.0</output>
           </div>
 
-          <input id="base" type="range" min="0" max="5" step="0.05" value="1">
-        </div>
-
-        <div class="control control--horizontal">
-          <div class="control-heading">
-            <label for="attack">
-              {{product.controls.rise}}
-            </label>
-
-            <output id="attack-value" for="attack">
-              0 ms
-            </output>
+          <div class="knob-control">
+            <label for="attack">{{product.controls.rise}}</label>
+            <div class="knob">
+              <input id="attack" type="range" min="0" max="{{product.timing.riseMaxMs}}" step="10" value="{{product.timing.riseMaxMs}}">
+            </div>
+            <output id="attack-value" for="attack">0 ms</output>
           </div>
 
-          <input id="attack" type="range" min="0" max="{{product.timing.riseMaxMs}}" step="10" value="{{product.timing.riseMaxMs}}">
-        </div>
-
-        <div class="control control--horizontal">
-          <div class="control-heading">
-            <label for="release">
-              {{product.controls.fall}}
-            </label>
-
-            <output id="release-value" for="release">
-              4000 ms
-            </output>
+          <div class="knob-control">
+            <label for="release">{{product.controls.fall}}</label>
+            <div class="knob">
+              <input id="release" type="range" min="10" max="{{product.timing.fallMaxMs}}" step="10" value="{{product.timing.fallMaxMs}}">
+            </div>
+            <output id="release-value" for="release">{{product.timing.fallMaxMs}} ms</output>
           </div>
 
-          <input id="release" type="range" min="10" max="{{product.timing.fallMaxMs}}" step="10" value="{{product.timing.fallMaxMs}}">
-        </div>
-
-        <div class="control control--horizontal">
+        <div class="control control--horizontal invert-control">
           <div class="control-heading">
             <label for="invert">
               {{product.controls.invert}}
@@ -582,27 +561,6 @@
           </div>
 
 
-          <dl class="live-values">
-            <div>
-              <dt>
-                {{simulation.values.input}}
-              </dt>
-
-              <dd id="current-input">
-                0.00
-              </dd>
-            </div>
-
-            <div>
-              <dt>
-                {{simulation.values.output}}
-              </dt>
-
-              <dd id="current-output" class="simulation-output-value">
-                0.00
-              </dd>
-            </div>
-          </dl>
         </header>
 
 <div class="expression-pedal-stage">
@@ -672,8 +630,17 @@
 </div>
 </figure>
 
-
 </div>
+          <dl class="live-values">
+            <div>
+              <dt>{{simulation.values.input}}</dt>
+              <dd id="current-input">0.00</dd>
+            </div>
+            <div>
+              <dt>{{simulation.values.output}}</dt>
+              <dd id="current-output" class="simulation-output-value">0.00</dd>
+            </div>
+          </dl>
       </section>
     </section>
 

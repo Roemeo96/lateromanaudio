@@ -1,10 +1,10 @@
 .app {
   display: grid;
-  grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: clamp(1.25rem, 2.5vw, 2.5rem);
 
-  --content-max: 1000px;
+  --content-max: 1200px;
 
   margin: 1.5rem auto;
 
@@ -85,7 +85,8 @@
   justify-content: space-between;
 }
 
-.control-heading label {
+.control-heading label,
+.knob-control label {
   color: var(--muted);
 
   font-weight: 400;
@@ -270,18 +271,30 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 }
 
 .live-values {
-  display: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.input-level-control {
+  grid-template-columns: max-content minmax(0, 1fr) 3.5rem;
+}
+
+.control-live-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
 }
 
 .live-values div {
-  min-width: 5.5rem;
-  padding: 0.65rem 0.8rem;
+  min-width: 0;
+  padding: 0.5rem 1rem;
+}
 
-  border: 1px solid var(--border);
-  border-radius: 0.65rem;
-
-  background:
-    rgb(var(--background-rgb) / 18%);
+.live-values div + div {
+  border-left: 1px solid var(--border);
 }
 
 .live-values dt {
@@ -299,9 +312,31 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 
   color: var(--accent);
 
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.pedal-panel {
+  padding-right: clamp(1rem, 2vw, 2rem);
+  border-right: 1px solid var(--border);
+}
+
+.visualization-panel {
+  padding-left: clamp(1rem, 2vw, 2rem);
+}
+
+@media (max-width: 900px) {
+  .pedal-panel {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .visualization-panel {
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+  }
 }
 
 .expression-pedal-illustration {
@@ -543,8 +578,15 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 }
 
 #simulation {
-  padding-block: 0;
-  margin-block: var(--interactive-section-space);
+  padding-top: var(--interactive-section-space);
+  margin-block: 0;
+}
+
+#pedal-simulation {
+  margin-block: 0;
+  --panel-padding: clamp(0.75rem, 1.5vw, 1.5rem);
+  /* The last panel already contributes its bottom padding to the gap. */
+  padding-block: 2rem calc(var(--interactive-section-space) - var(--panel-padding));
 }
 
 @media (max-width: 1180px) {
@@ -574,7 +616,7 @@ input[type="range"]:focus-visible::-moz-range-thumb {
   .pedal-panel,
   .visualization-panel {
     padding: 1.25rem;
-    border-radius: 1rem;
+    border-radius: 0;
   }
 
   .live-values {
@@ -599,13 +641,13 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 
 .pedal-panel,
 .visualization-panel {
-  padding: clamp(0.75rem, 1.5vw, 1.5rem);
+  padding: var(--panel-padding, clamp(0.75rem, 1.5vw, 1.5rem));
 }
 .pedal-panel .simulation-input-control {
   min-width: 0;
   width: 100%;
   gap: 1.1rem;
-  margin-bottom: 1.6rem;
+  margin-bottom: 0.75rem;
 }
 .pedal-panel .input-source-selector {
   flex-wrap: wrap;
@@ -619,19 +661,74 @@ input[type="range"]:focus-visible::-moz-range-thumb {
   gap: 0.35rem;
 }
 .pedal-panel .simulation-input-control .input-level-control {
-  margin: 0.75rem 0 0;
+  margin: 0;
 }
+
 .simulation-controls-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 0.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+}
+
+.knob-control {
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.knob {
+  position: relative;
+  width: clamp(3.5rem, 5vw, 4.25rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--text-rgb) / 40%);
+  background: linear-gradient(145deg, #fffdf3, #e6e1d2 65%, #ccc6b7);
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 35%), 0 2px 3px rgb(0 0 0 / 12%);
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.knob::after {
+  content: "";
+  position: absolute;
+  inset: 6% calc(50% - 1.5px) 50%;
+  background: #171714;
+  transform-origin: bottom center;
+  transform: rotate(var(--angle));
+}
+
+.knob input[type="range"] {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.knob:has(:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.invert-control {
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr auto;
   border-top: 1px solid var(--border);
   padding-top: 1rem;
+  margin: 0;
 }
-.pedal-panel .control {
-  margin-top: 0.7rem;
-  margin-bottom: 0.7rem;
+
+@media (max-width: 1000px) {
+  .simulation-controls-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
+
 .visualization-header {
   margin-bottom: clamp(2rem, 5vw, 4rem);
 }
@@ -664,7 +761,7 @@ input[type="range"]:focus-visible::-moz-range-thumb {
     gap: 1.25rem;
   }
   .visualization-panel {
-    padding-top: 0;
+    padding-top: 1.5rem;
   }
   .visualization-header {
     margin-bottom: 1.5rem;
