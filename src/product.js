@@ -3,7 +3,7 @@ export const productTiming = { riseMaxMs: 2000, fallMaxMs: 4000 };
 
 export const product = {
   name: "Weltgeist",
-  price: "229.00",
+  price: "239.00",
   currency: productCurrency,
   availability: {
     label: "Coming soon",
@@ -12,6 +12,8 @@ export const product = {
   image: "/images/weltgeist.webp",
   quantity: { min: 1, max: 5 },
   cables: { count: 2, lengthCm: 60 },
+  tagline: "DYNAMICS-CONTROLLED EXPRESSION PEDAL",
+  origin: "Designed and assembled in Germany.",
   timing: productTiming,
   controls: {
     base: "Base",

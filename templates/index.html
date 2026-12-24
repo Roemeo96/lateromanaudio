@@ -106,14 +106,12 @@
           </p>
 
           <h2 id="pedal-heading">{{product.name}}</h2>
+          <p class="pedal-purchase-tagline">{{product.tagline}}</p>
 
-          <p class="pedal-purchase-price">
-            {{product.displayPrice}}
-          </p>
-
-          <p class="pedal-purchase-status">
-            {{product.availability.label}}
-          </p>
+          <div class="pedal-price-row">
+            <p class="pedal-purchase-price">{{product.displayPrice}}</p>
+            <p class="pedal-purchase-status">{{product.availability.label}}</p>
+          </div>
 
           <div class="pedal-purchase-controls">
             <div class="quantity-control">
@@ -121,8 +119,12 @@
                 {{purchase.quantity}}
               </label>
 
-              <input id="weltgeist-quantity" class="quantity-input" type="number" min="{{product.quantity.min}}" max="{{product.quantity.max}}" step="1" value="{{product.quantity.min}}"
-                inputmode="numeric">
+              <div class="quantity-stepper">
+                <button type="button" class="quantity-adjust" data-quantity-step="-1" aria-label="Decrease quantity" disabled>−</button>
+                <input id="weltgeist-quantity" class="quantity-input" type="number" min="{{product.quantity.min}}" max="{{product.quantity.max}}" step="1" value="{{product.quantity.min}}"
+                  inputmode="numeric">
+                <button type="button" class="quantity-adjust" data-quantity-step="1" aria-label="Increase quantity">+</button>
+              </div>
             </div>
 
             <button id="weltgeist-add-to-cart" class="snipcart-add-item pedal-add-to-cart" type="button"
@@ -163,6 +165,7 @@
                 </span>
               </div>
             </div>
+          <p class="pedal-origin">{{product.origin}}</p>
         </div>
       </div>
     </section>
@@ -185,19 +188,18 @@
         {{why.heading}}
       </h2>
 
+      <p class="landing-description">{{why.intro}}</p>
       <p class="landing-description">{{why.principle}}</p>
       <p class="landing-description">{{why.benefit}}</p>
 
-      <p class="landing-description effect-keywords-line">
-        <strong class="effect-keywords">
-          <span>{{why.effects.modulation}}</span> ·
-          <span>{{why.effects.swell}}</span> ·
-          <span>{{why.effects.filters}}</span> ·
-          <span>{{why.effects.dirt}}</span> ·
-          <span>{{why.effects.delayReverb}}</span> ·
-          <span>{{why.effects.ducking}}</span>
-        </strong>
-      </p>
+      <ul class="landing-description effect-keywords">
+        <li>{{why.effects.modulation}}</li>
+        <li>{{why.effects.filters}}</li>
+        <li>{{why.effects.swell}}</li>
+        <li>{{why.effects.dirt}}</li>
+        <li>{{why.effects.delayReverb}}</li>
+        <li>{{why.effects.ducking}}</li>
+      </ul>
 
       <a class="manual-preview" href="/weltgeist-manual.html">
         <span class="manual-preview__cover" aria-hidden="true">
@@ -240,6 +242,9 @@
 
     <div class="weltgeist-model-heading">
       <h2 id="model-heading" class="section-heading">{{model.heading}}</h2>
+      <p class="landing-description">{{model.intro}}</p>
+      <p class="landing-description">{{model.routing}}</p>
+      <p class="landing-description">{{model.connection}}</p>
     </div>
 
     <div class="weltgeist-model-stage photo-frame model-frame">
@@ -250,13 +255,24 @@
         alt="{{model.alt}}"
         aria-describedby="model-instructions"
         camera-controls
+        interaction-prompt="none"
+        camera-orbit="-12deg 54deg 100%"
         environment-image="/models/environments/forest.hdr"
         tone-mapping="agx"
         exposure="1"
         shadow-intensity="0.35"
         shadow-softness="0.85"
       ></model-viewer>
+      <img class="model-fallback" src="/images/weltgeist/SOL_0024.webp"
+        alt="{{purchase.overviewAlt}}" loading="lazy" hidden>
 
+    </div>
+
+    <div class="model-views" role="group" aria-labelledby="model-heading">
+      <button type="button" data-view="perspective" aria-pressed="false" disabled>{{model.perspective}}</button>
+      <button type="button" data-view="controls" aria-pressed="false" disabled>{{model.controls}}</button>
+      <button type="button" data-view="connections" aria-pressed="false" disabled>{{model.connections}}</button>
+      <button type="button" data-view="reset" disabled>{{model.reset}}</button>
     </div>
 
     <p id="model-load-status" role="status" hidden>The 3D model is unavailable. <a href="#pedal">View the product photo</a>.</p>
@@ -332,14 +348,24 @@
 
             <div class="feature-row">
               <dt>
-                {{product.controls.invert}}
+                {{product.controls.invert}} I / II
               </dt>
 
               <dd>
                 {{features.invert.description}}
               </dd>
             </div>
+
+            <div class="feature-row">
+              <dt>{{features.footswitch.label}}</dt>
+              <dd>{{features.footswitch.description}}</dd>
+            </div>
           </dl>
+
+          <p class="landing-description">{{features.simulationHint}}</p>
+          <a class="controls-simulation-link" href="#simulation">
+            {{features.simulationLink}} <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
     </section>

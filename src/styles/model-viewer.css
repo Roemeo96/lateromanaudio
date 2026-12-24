@@ -15,6 +15,15 @@
     text-align: center;
 }
 
+.weltgeist-model-heading .landing-description {
+    margin: 1.25rem 0 0;
+}
+
+.weltgeist-model-heading h2 + p {
+    margin-top: 1.75rem;
+    font-weight: 600;
+}
+
 .weltgeist-model-stage {
     position: relative;
 
@@ -27,6 +36,9 @@
 
 .weltgeist-model-stage.photo-frame {
     box-sizing: content-box;
+    left: 50%;
+    margin-inline: 0;
+    transform: translateX(-50%);
 }
 
 .weltgeist-model {
@@ -40,7 +52,66 @@
     --poster-color: transparent;
 }
 
+.weltgeist-model[hidden],
+.weltgeist-model-stage .model-fallback[hidden] {
+    display: none;
+}
+
+.weltgeist-model-stage .model-fallback {
+    height: 100%;
+    object-fit: contain;
+}
+
+.model-views {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(100%, 886px);
+    margin: 1rem auto 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.model-views button {
+    justify-self: center;
+    min-height: 48px;
+    padding: 0 .4rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: .75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.model-views button[aria-pressed="true"] {
+    border-bottom-color: var(--tertiary);
+}
+
+.model-views button:enabled:hover,
+.model-views button:focus-visible {
+    color: var(--tertiary);
+}
+
+.model-views button:focus-visible {
+    outline: 1px solid currentColor;
+}
+
+.model-views button:disabled {
+    cursor: default;
+    color: var(--muted);
+}
+
+#model-load-status {
+    text-align: center;
+}
+
 @media (max-width: 700px) {
+    .model-views {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .weltgeist-model-stage {
         height: 400px;
     }

@@ -38,11 +38,14 @@ export function initializePurchaseControls() {
     "#weltgeist-quantity",
   );
 
+  const decrement = document.querySelector('[data-quantity-step="-1"]');
+  const increment = document.querySelector('[data-quantity-step="1"]');
+
   const addToCartButton = document.querySelector(
     "#weltgeist-add-to-cart",
   );
 
-  if (!quantityInput || !addToCartButton) {
+  if (!quantityInput || !addToCartButton || !decrement || !increment) {
     return;
   }
 
@@ -67,7 +70,18 @@ export function initializePurchaseControls() {
 
     addToCartButton.dataset.itemQuantity =
       String(validQuantity);
+    decrement.disabled = validQuantity <= minimum;
+    increment.disabled = validQuantity >= maximum;
   };
+
+  decrement.addEventListener("click", () => {
+    quantityInput.stepDown();
+    updateCartQuantity();
+  });
+  increment.addEventListener("click", () => {
+    quantityInput.stepUp();
+    updateCartQuantity();
+  });
 
   quantityInput.addEventListener(
     "input",

@@ -59,17 +59,18 @@ export default {
     addToCart: "Add to cart",
 
     description: `Dynamics-controlled expression pedal by Late Roman Audio. Includes ${cables.count} × ${cables.lengthCm} cm TRS cables.`,
-    cablesIncluded: `${cables.count} × TRS cables (${cables.lengthCm} cm each) included`,
-    cablesDescription: `Basic TRS cables are included so you can connect ${name} right out of the box. Since cable length, color, and connector type depend on your pedalboard, they're intended as a practical starting point rather than a one-size-fits-all solution.`,
+    cablesIncluded: `${cables.count} × TRS cables included`,
+    cablesDescription: `${cables.lengthCm} cm each · Ready to connect`,
   },
 
   why: {
     photoAlt: `Front view of the ${name} pedal with a circuit board and loose components in the foreground`,
     heading: `Why ${name}?`,
+    intro: "Make the pedals you already own respond to your playing dynamics.",
     principle:
       `${name} emulates the potentiometer inside a traditional expression pedal. As you play, it changes the resistance seen by a compatible expression input, moving the assigned parameter in real time.`,
     benefit:
-      "That lets the pedals you already own respond to your playing dynamics, even if they have no built-in dynamic control. Here are a few things you can do with it.",
+      "That gives your existing effects a new dimension of control, even if they have no built-in dynamic response.",
     effects: {
       modulation: "Dynamic Modulation",
       swell: "Auto-Swell",
@@ -87,13 +88,20 @@ export default {
 
   model: {
     heading: "Explore the pedal",
+    intro: "One input. Two expression outputs.",
+    routing: "Control two effects simultaneously from the same input signal. Each expression output can be inverted independently, allowing one effect to increase while another decreases.",
+    connection: "Connect your existing pedals via TRS cables and let your playing dynamics control both.",
+    perspective: "Perspective",
+    controls: "Controls",
+    connections: "Connections",
+    reset: "Reset view",
     alt: `${name} expression control pedal`,
     pointerInstructions: "Drag to rotate. Scroll to zoom.",
     touchInstructions: "Drag to rotate. Pinch to zoom.",
   },
 
   features: {
-    heading: `${name} Features`,
+    heading: `${name} Controls`,
     photoAlt: `Close-up of the ${name} control knobs, indicator LEDs and toggle switches`,
     base: {
       description:
@@ -105,16 +113,22 @@ export default {
     },
     rise: {
       description:
-        `Turn Rise up for a faster response as input rises. At the lowest setting, the rise time is up to ${product.timing.riseMaxMs / 1000} seconds.`,
+        `Controls how quickly the pedal responds to rising input levels. Turn clockwise for a faster response. At the lowest setting, the rise time is up to ${product.timing.riseMaxMs / 1000} seconds.`,
     },
     fall: {
       description:
-        `Sets how quickly the pedal responds as input falls. Adjustable up to ${product.timing.fallMaxMs / 1000} seconds.`,
+        `Controls how quickly the pedal responds to falling input levels. Adjustable up to ${product.timing.fallMaxMs / 1000} seconds.`,
     },
     invert: {
       description:
-        "Reverses the emulated potentiometer wiring. Rise and Fall still respond to the same input changes.",
+        "Reverses the emulated potentiometer wiring independently for each expression output. Rise and Fall still respond to the same input changes.",
     },
+    footswitch: {
+      label: "Footswitch",
+      description: `Activates or bypasses ${name}. True bypass.`,
+    },
+    simulationHint: "Explore how each control affects the expression response.",
+    simulationLink: "Try the simulation",
   },
 
   demo: {
