@@ -27,6 +27,27 @@
   object-position: center;
 }
 
+.pedal-main-image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.pedal-showcase-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 220ms ease;
+}
+
+@media (hover: hover) {
+  .pedal-main-image-button:hover .pedal-showcase-image { transform: scale(1.025); }
+}
+
 .pedal-thumbnails {
   display: flex;
   justify-content: center;
@@ -284,6 +305,24 @@
   font-size: 0.72rem;
   letter-spacing: 0.12em;
 }
+
+.pedal-lightbox {
+  width: min(92vw, 1100px);
+  max-width: none;
+  max-height: 90vh;
+  padding: 3rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--text);
+}
+
+.pedal-lightbox::backdrop { background: rgb(17 17 15 / 82%); }
+.lightbox-image { display: block; width: 100%; max-height: 78vh; object-fit: contain; }
+.pedal-lightbox button { position: absolute; top: 50%; border: 0; background: transparent; color: inherit; font: inherit; font-size: 1.5rem; cursor: pointer; }
+.pedal-lightbox .lightbox-close { top: 0.5rem; right: 0.75rem; }
+.pedal-lightbox .lightbox-previous { left: 0.5rem; }
+.pedal-lightbox .lightbox-next { right: 0.5rem; }
+.pedal-lightbox button:focus-visible { outline: 1px solid currentColor; }
 
 .pedal-purchase-includes-icon {
   display: block;

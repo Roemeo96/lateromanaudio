@@ -6,9 +6,41 @@ function initializePedalGallery() {
 
   if (!image) return;
 
+  const lightbox = document.querySelector(".pedal-lightbox");
+  const lightboxImage = lightbox?.querySelector(".lightbox-image");
+  let activeIndex = 0;
+  const items = [...buttons].map(button => button.querySelector("img"));
+
+  function show(index) {
+    activeIndex = (index + items.length) % items.length;
+    lightboxImage.src = items[activeIndex].src;
+    lightboxImage.alt = items[activeIndex].alt;
+  }
+
+  function close() { lightbox.close(); }
+  lightbox?.querySelector(".lightbox-close").addEventListener("click", close);
+  lightbox?.querySelector(".lightbox-previous").addEventListener("click", () => show(activeIndex - 1));
+  lightbox?.querySelector(".lightbox-next").addEventListener("click", () => show(activeIndex + 1));
+  image.parentElement.addEventListener("click", () => {
+    show(activeIndex); lightbox.showModal();
+  });
+  lightbox?.addEventListener("click", event => { if (event.target === lightbox) close(); });
+  document.addEventListener("keydown", event => {
+    if (!lightbox?.open) return;
+    if (event.key === "ArrowRight") show(activeIndex + 1);
+    if (event.key === "ArrowLeft") show(activeIndex - 1);
+  });
+  let touchStart = 0;
+  lightboxImage?.addEventListener("touchstart", e => { touchStart = e.touches[0].clientX; }, { passive: true });
+  lightboxImage?.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - touchStart;
+    if (Math.abs(dx) > 40) show(activeIndex + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
   for (const button of buttons) {
     button.addEventListener("click", () => {
       const thumbnail = button.querySelector("img");
+      activeIndex = [...buttons].indexOf(button);
       image.parentElement.querySelector(".gallery-outgoing")?.remove();
       if (feedbackEnabled() && image.src !== thumbnail.src && image.complete && image.naturalWidth) {
         const previous = image.cloneNode();

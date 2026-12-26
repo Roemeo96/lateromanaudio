@@ -47,6 +47,7 @@ const productView = {
   uppercaseName: product.name.toUpperCase(),
   riseMaxSeconds: product.timing.riseMaxMs / 1000,
   fallMaxSeconds: product.timing.fallMaxMs / 1000,
+  tagline: product.tagline,
   displayPrice: new Intl.NumberFormat(english.lang, {
     style: "currency",
     currency: product.currency,
