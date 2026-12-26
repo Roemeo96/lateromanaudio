@@ -14,9 +14,6 @@ export function createLiveAudioInput({
   let liveAudioSamples = null;
   let liveAudioAnimationFrame = null;
 
-  let smoothedLiveInput = 0;
-  let previousAudioFrameTime = null;
-
   function normalizeLiveAudioLevel(rms) {
     const minimumDb = -40;
     const maximumDb = -18;
@@ -47,37 +44,9 @@ export function createLiveAudioInput({
 
   function smoothLiveAudioLevel(
     target,
-    frameTime,
+    _frameTime,
   ) {
-    if (previousAudioFrameTime === null) {
-      previousAudioFrameTime = frameTime;
-      smoothedLiveInput = target;
-
-      return target;
-    }
-
-    const elapsedMs = Math.min(
-      frameTime - previousAudioFrameTime,
-      50,
-    );
-
-    previousAudioFrameTime = frameTime;
-
-    const smoothingMs =
-      target > smoothedLiveInput
-        ? 100
-        : 300;
-
-    const alpha =
-      1 - Math.exp(
-        -elapsedMs / smoothingMs,
-      );
-
-    smoothedLiveInput +=
-      (target - smoothedLiveInput)
-      * alpha;
-
-    return smoothedLiveInput;
+    return target;
   }
 
   function measureLiveAudioLevel(frameTime) {
@@ -121,7 +90,7 @@ export function createLiveAudioInput({
         frameTime,
       );
 
-    onInput(smoothedInput);
+    onInput(smoothedInput, liveAudioSamples, liveAudioContext.sampleRate);
 
     liveAudioAnimationFrame =
       requestAnimationFrame(

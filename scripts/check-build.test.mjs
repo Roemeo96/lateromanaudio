@@ -4,6 +4,80 @@ import { test } from "node:test";
 import { pages } from "./pages.mjs";
 import { product } from "../src/product.js";
 import english from "../src/i18n/en.js";
+import { processEnvelope, stepEnvelope } from "../src/envelope-follower.js";
+import { calculateEnvelopeTarget, mapEnvelopeToPosition } from "../src/pedal-model.js";
+import {
+  fallMsFromPosition,
+  fallPositionFromMs,
+  riseMsFromPosition,
+  risePositionFromMs,
+} from "../src/potentiometer-mapping.js";
+
+test("nonlinear Rise and Fall potentiometers preserve endpoints and inverse mappings", () => {
+  assert.equal(riseMsFromPosition(0), 2000);
+  assert.equal(riseMsFromPosition(1), 0);
+  assert.equal(fallMsFromPosition(0), 10);
+  assert.equal(fallMsFromPosition(1), 4000);
+  for (const p of [0, .1, .25, .5, .75, .9, 1]) {
+    assert(Math.abs(risePositionFromMs(riseMsFromPosition(p)) - p) < 1e-12);
+    assert(Math.abs(fallPositionFromMs(fallMsFromPosition(p)) - p) < 1e-12);
+  }
+  assert.equal(fallMsFromPosition(.5), 200);
+});
+
+test("envelope follower uses independent exponential Rise and Fall constants", () => {
+  const transient = [...Array(5).fill(1), ...Array(95).fill(0)];
+  const peakAtShortRise = Math.max(...processEnvelope(transient, 100, 20, 1000));
+  const peakAtLongRise = Math.max(...processEnvelope(transient, 100, 400, 1000));
+  assert(peakAtShortRise > peakAtLongRise);
+
+  const shortFall = stepEnvelope(1, 0, 300, 10, 300);
+  const longFall = stepEnvelope(1, 0, 300, 10, 1200);
+  assert(longFall > shortFall);
+
+  const sustainedShort = processEnvelope([1, 1, 1, 1, 1], 10, 10, 100, 0).at(-1);
+  const sustainedLong = processEnvelope([1, 1, 1, 1, 1], 10, 400, 100, 0).at(-1);
+  assert(sustainedShort > sustainedLong);
+  assert.equal(processEnvelope(Array(2000).fill(1), 1000, 100, 100, 0).at(-1), 1);
+  assert.equal(stepEnvelope(.2, .8, 0, 0, 10), .8);
+});
+
+test("final mapped output is normalized consistently and saturated to hardware limits", () => {
+  for (const base of [0, 2.5, 5]) {
+    for (const invert of [false, true]) {
+      for (const envelope of [0, .35, 1, 2]) {
+        const output = mapEnvelopeToPosition(envelope, { base, invert });
+        assert(output >= 0 && output <= 5);
+        assert.equal(output / 5, mapEnvelopeToPosition(envelope, { base, invert }) / 5);
+      }
+    }
+  }
+  assert.equal(mapEnvelopeToPosition(0, { base: 1 }), 1);
+  assert.equal(mapEnvelopeToPosition(1, { base: 1 }), 5);
+  assert.equal(mapEnvelopeToPosition(0, { base: 1, invert: true }), 4);
+});
+
+test("follower results are independent of frame batching", () => {
+  const values = [1, 0, 0, 1, 0, 0, 0, 1];
+  const rate = 20;
+  const batch = processEnvelope(values, rate, 100, 400);
+  let envelope = 0;
+  const stepped = values.map(value => {
+    envelope = stepEnvelope(envelope, value, 1000 / rate, 100, 400);
+    return envelope;
+  });
+  batch.forEach((value, index) => assert(Math.abs(value - stepped[index]) < 0.000001));
+});
+
+test("input amplitude precedes sensitivity gain and zero input decays through Fall", () => {
+  const inputLevel = .35;
+  const target = calculateEnvelopeTarget(inputLevel, 4);
+  assert(target < calculateEnvelopeTarget(inputLevel, 8));
+
+  const held = stepEnvelope(.8, 0, 100, 100, 400);
+  assert(held > 0 && held < .8);
+  assert.equal(calculateEnvelopeTarget(0, 10), 0);
+});
 
 const dist = new URL("../dist/", import.meta.url);
 const origin = new URL(english.seo.canonical).origin;

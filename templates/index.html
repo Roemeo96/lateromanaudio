@@ -440,36 +440,36 @@
 
 
         <div class="simulation-controls-group">
-          <div class="knob-control">
+          <div class="knob-control" data-no-pulse>
             <label for="base">{{product.controls.base}}</label>
             <div class="knob">
-              <input id="base" type="range" min="0" max="5" step="0.05" value="1">
+              <input id="base" type="range" min="0" max="5" step="0.05" value="0">
             </div>
-            <output id="base-value" for="base">0.00</output>
+            <output id="base-value" for="base">0.0</output>
           </div>
 
-          <div class="knob-control">
+          <div class="knob-control" data-no-pulse>
             <label for="sensitivity">{{product.controls.sensitivity}}</label>
             <div class="knob">
-              <input id="sensitivity" type="range" min="0.5" max="10" step="0.1" value="6.5">
+              <input id="sensitivity" type="range" min="0.5" max="10" step="0.1" value="7.5">
             </div>
-            <output id="sensitivity-value" for="sensitivity">4.0</output>
+            <output id="sensitivity-value" for="sensitivity">7.4</output>
           </div>
 
-          <div class="knob-control">
+          <div class="knob-control" data-no-pulse>
             <label for="attack">{{product.controls.rise}}</label>
             <div class="knob">
-              <input id="attack" type="range" min="0" max="{{product.timing.riseMaxMs}}" step="10" value="0">
+              <input id="attack" type="range" min="0" max="{{product.timing.riseMaxMs}}" step="10" value="520">
             </div>
-            <output id="attack-value" for="attack">{{product.timing.riseMaxMs}} ms</output>
+            <output id="attack-value" for="attack">2.6</output>
           </div>
 
-          <div class="knob-control">
+          <div class="knob-control" data-no-pulse>
             <label for="release">{{product.controls.fall}}</label>
             <div class="knob">
-              <input id="release" type="range" min="10" max="{{product.timing.fallMaxMs}}" step="10" value="{{product.timing.fallMaxMs}}">
+              <input id="release" type="range" min="10" max="{{product.timing.fallMaxMs}}" step="10" value="3080">
             </div>
-            <output id="release-value" for="release">{{product.timing.fallMaxMs}} ms</output>
+            <output id="release-value" for="release">7.7</output>
           </div>
 
         <div class="control control--horizontal invert-control">
@@ -556,12 +556,6 @@
   aria-valuemax="100"
   aria-valuenow="0"
 >
-  <span
-    class="expression-position-meter__maximum-fill"
-    id="expression-position-meter-maximum"
-    aria-hidden="true"
-  ></span>
-
   <span
     class="expression-position-meter__fill"
     id="expression-position-meter-fill"

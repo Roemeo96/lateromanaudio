@@ -530,19 +530,32 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 }
 
 .dynamics-transition {
-  --content-max: var(--reading-width);
   display: block;
+  width: min(92vw, 1600px);
+  max-width: none;
   height: var(--signal-height);
-  margin-bottom: clamp(56px, 9svh, 88px);
+  margin: 0 auto clamp(16px, 2.5vw, 32px);
   position: relative;
   z-index: 1;
   pointer-events: none;
 }
 
 .simulation-chapter {
+  --signal-height: clamp(180px, 14vw, 200px);
   align-content: start;
-  padding-block: 36px;
+  padding-block: 0;
   row-gap: var(--space-32);
+}
+
+@media (max-width: 700px) {
+  .simulation-chapter {
+    --signal-height: clamp(140px, 40vw, 170px);
+    row-gap: var(--space-16);
+  }
+
+  .dynamics-transition {
+    margin-bottom: 14px;
+  }
 }
 
 .simulation-chapter > section {
@@ -652,7 +665,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
   width: 0%;
   height: 100%;
   background: var(--tertiary);
-  transition: width 80ms linear;
 }
 @media (max-width: 900px) {
   .app {
@@ -678,22 +690,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 
 #input-level {
   --range-accent: var(--tertiary);
-}
-
-.expression-position-meter__maximum-fill {
-  position: absolute;
-  top: 0;
-  left: 0;
-
-  display: block;
-  width: 0;
-  height: 100%;
-
-  background: #999995;
-  border-radius: inherit;
-
-  transition: width 120ms ease-out;
-  pointer-events: none;
 }
 
 .simulation-description-accent {

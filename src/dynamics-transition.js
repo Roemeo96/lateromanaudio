@@ -1,82 +1,137 @@
 const clamp = value => Math.max(0, Math.min(1, value));
-const smooth = t => t * t * (3 - 2 * t);
-
-// Four plucked notes with different strengths and release times.
-function makeSignal() {
-  const notes = [[.09, .65, .075], [.29, 1, .12], [.54, .52, .065], [.68, .84, .09]];
-  return Array.from({ length: 1601 }, (_, i) => {
-    const x = i / 1600;
-    let level = 0;
-    for (const [start, strength, release] of notes) {
-      const age = x - start;
-      if (age <= 0) continue;
-      const attack = smooth(clamp(age / .042));
-      const decay = Math.max(0, age - .042);
-      level += strength * attack * Math.exp(-decay * decay / ((decay + .012) * release));
-    }
-    level *= smooth(clamp((.96 - x) / .16));
-    const phase = 2 * Math.PI * (72 * x + .24 * Math.sin(17 * x));
-    const wave = .82 * Math.sin(phase) + .18 * Math.sin(2 * phase + .6);
-    return { x, signal: .5 - .42 * level * wave, envelope: .5 - .42 * level };
-  });
-}
+const historyDurationMs = 8000;
 
 export function initializeDynamicsTransition(reducedMotion) {
-  const canvas = document.querySelector('.dynamics-transition');
-  const ctx = canvas?.getContext('2d');
+  const canvas = document.querySelector(".dynamics-transition");
+  const ctx = canvas?.getContext("2d");
   if (!ctx) return;
 
-  const samples = makeSignal();
   const style = getComputedStyle(canvas);
-  const ink = style.getPropertyValue('--text');
-  const accent = style.getPropertyValue('--tertiary');
+  const ink = style.getPropertyValue("--text");
+  const accent = style.getPropertyValue("--tertiary");
+  const history = [];
   let frame = 0;
-  let previous = -1;
-  let previousInputLevel = -1;
   let visible = false;
-  let inputLevel = 0;
+  let interacted = false;
+  let latest = { input: 0, output: 0 };
+  let baseOutput = 0;
+  let reveal = 0;
+
+  function updateState(input, output) {
+    if (Number.isFinite(input)) latest.input = clamp(input);
+    if (Number.isFinite(output)) latest.output = clamp(output / 5) * 5;
+    interacted ||= latest.input > 0 || latest.output > 0;
+    schedule();
+  }
+
+  function recordSample(input, output, time = performance.now()) {
+    const sample = {
+      time,
+      input: Number.isFinite(input) ? input : 0,
+      output: Number.isFinite(output) ? clamp(output / 5) * 5 : latest.output,
+    };
+    history.push(sample);
+    latest.input = clamp(Math.abs(sample.input));
+    latest.output = sample.output;
+    interacted ||= sample.input !== 0 || sample.output > 0;
+    schedule();
+  }
+
+  function sampleAt(time, key) {
+    if (history.length === 0) return key === "output" ? baseOutput : 0;
+    let low = 0;
+    let high = history.length;
+    while (low < high) {
+      const middle = (low + high) >>> 1;
+      if (history[middle].time < time) low = middle + 1;
+      else high = middle;
+    }
+    if (low === 0) return key === "output" ? baseOutput : 0;
+    const before = history[low - 1];
+    const after = history[low];
+    if (!after) return before[key];
+    const span = after.time - before.time;
+    if (span <= 0) return after[key];
+    const fraction = clamp((time - before.time) / span);
+    return before[key] + (after[key] - before[key]) * fraction;
+  }
 
   function draw() {
     frame = 0;
-    const { top, width, height } = canvas.getBoundingClientRect();
-    const center = top + height / 2;
-    const travel = clamp(1 - center / window.innerHeight);
-    // Keep the early onset, but leave the last notes oscillating until late in the pass.
-    const progress = reducedMotion.matches ? 1 : travel - travel * travel * (1 - travel);
+    const now = performance.now();
+    const { width, height, top } = canvas.getBoundingClientRect();
+    reveal = clamp(1.5 - (top + height / 2) / window.innerHeight);
     const scale = Math.min(window.devicePixelRatio, 2);
-    const w = Math.round(width * scale);
-    const h = Math.round(height * scale);
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-    } else if (previous === progress && previousInputLevel === inputLevel) return;
-    previous = progress;
-    previousInputLevel = inputLevel;
+    const pixelWidth = Math.round(width * scale);
+    const pixelHeight = Math.round(height * scale);
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+    }
+
+    while (history.length > 1 && history[0].time < now - historyDurationMs) history.shift();
 
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.clearRect(0, 0, width, height);
-    ctx.lineJoin = 'round';
-    const amplitude = 1 + inputLevel / 3;
-    const fitY = value => clamp(.08 + (.5 + (value - .5) * amplitude) * .84);
-    // Keep the signal and its envelope moving together as input rises.
+    ctx.lineJoin = "round";
+    const inputY = value => height / 2 - value * .42 * height;
+    const headroom = 18;
+    const outputY = value => height / 2 - value / 5 * (height / 2 - headroom);
+
     ctx.beginPath();
-    for (const { x, signal } of samples) ctx.lineTo(x * width, fitY(signal) * height);
+    if (!interacted) {
+      ctx.moveTo(0, height / 2);
+      ctx.lineTo(width, height / 2);
+    } else {
+      const start = now - historyDurationMs;
+      for (let pixel = 0; pixel <= Math.ceil(width); pixel++) {
+        const x = Math.min(width, pixel);
+        const time = start + x / width * historyDurationMs;
+        const y = inputY(sampleAt(time, "input"));
+        if (pixel === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+    }
     ctx.strokeStyle = ink;
     ctx.globalAlpha = .34;
     ctx.lineWidth = 1;
     ctx.stroke();
 
     ctx.beginPath();
-    for (const { x, signal, envelope } of samples) {
-      // Start at the first note and finish at the end of the last release.
-      const mix = smooth(clamp((.09 + progress * 1.05 - x) / .18));
-      const y = signal + mix * (envelope - signal);
-      ctx.lineTo(x * width, fitY(y) * height);
+    ctx.setLineDash([4, 5]);
+    ctx.moveTo(0, outputY(baseOutput));
+    ctx.lineTo(width, outputY(baseOutput));
+    ctx.strokeStyle = accent;
+    ctx.globalAlpha = .35;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, width * reveal, height);
+    ctx.clip();
+    ctx.beginPath();
+    if (!interacted) {
+      ctx.moveTo(0, outputY(0));
+      ctx.lineTo(width, outputY(0));
+    } else {
+      const start = now - historyDurationMs;
+      for (let pixel = 0; pixel <= Math.ceil(width); pixel++) {
+        const x = Math.min(width, pixel);
+        const time = start + x / width * historyDurationMs;
+        const y = outputY(sampleAt(time, "output"));
+        if (pixel === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
     }
     ctx.strokeStyle = accent;
     ctx.globalAlpha = .9;
-    ctx.lineWidth = 1.35 + progress * 1.25;
+    ctx.lineWidth = 2.2;
     ctx.stroke();
+    ctx.restore();
+
+    if (visible) frame = requestAnimationFrame(draw);
   }
 
   function schedule() {
@@ -84,10 +139,8 @@ export function initializeDynamicsTransition(reducedMotion) {
   }
 
   function update() {
-    window.removeEventListener('scroll', schedule);
-    if (visible && !reducedMotion.matches) {
-      window.addEventListener('scroll', schedule, { passive: true });
-    }
+    window.removeEventListener("scroll", schedule);
+    if (visible) window.addEventListener("scroll", schedule, { passive: true });
     schedule();
   }
 
@@ -96,13 +149,16 @@ export function initializeDynamicsTransition(reducedMotion) {
     update();
   }).observe(canvas);
   new ResizeObserver(schedule).observe(canvas);
-  window.addEventListener('resize', schedule);
-  reducedMotion.addEventListener('change', update);
+  window.addEventListener("resize", schedule);
+  reducedMotion.addEventListener("change", update);
 
-  return value => {
-    const next = clamp(Number(value) || 0);
-    if (next === inputLevel) return;
-    inputLevel = next;
-    schedule();
+  return {
+    updateState,
+    recordSample,
+    updateParameters(parameters) {
+      baseOutput = Math.max(0, Math.min(5, parameters.base));
+      if (parameters.invert) baseOutput = 5 - baseOutput;
+      schedule();
+    },
   };
 }

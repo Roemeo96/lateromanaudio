@@ -1,13 +1,14 @@
-// Match only the exposed layout surface, never an ancestor of the click target.
-const paper = [
-  '#main-content', '.instrument-chapter', '#simulation', '#simulation .content-section', '#features', '.final-buy',
-  '#main-content > section:not(#pedal-simulation)',
-  '.landing-details', '.landing-copy', '.landing-slogan',
-  '.pedal-showcase-content', '.weltgeist-model-inner',
-  '.section-content', '.features-copy', '.demo-content',
-].join(', ');
+const interactive = [
+  'button', 'a', 'input', 'select', 'textarea', 'summary', 'label',
+  'audio[controls]', 'video[controls]', '[contenteditable]:not([contenteditable="false"])',
+  '[role="button"]', '[role="link"]', '[role="slider"]', '[role="switch"]',
+  '[role="checkbox"]', '[role="radio"]', '[role="combobox"]', '[role="spinbutton"]',
+  '[role="textbox"]', '[role="searchbox"]', '[role="menuitem"]',
+  '[role="menuitemcheckbox"]', '[role="menuitemradio"]', '[role="option"]',
+  '[role="tab"]', '[role="treeitem"]', '[tabindex]', '[data-no-pulse]',
+].join(',');
 
-export function bindPaperInput(slider, sources, setInput) {
+export function bindPaperInput(section, slider, sources, setInput) {
   const manual = [...sources].find(source => source.value === 'manual');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fullTravelMs = 500;
@@ -15,6 +16,13 @@ export function bindPaperInput(slider, sources, setInput) {
   let frame = null;
   let startTime = 0;
   let startValue = 0;
+  let gesture = null;
+
+  function isExcludedTarget(target) {
+    if (!(target instanceof Element)) return false;
+    const excluded = target.closest(interactive);
+    return Boolean(excluded && section.contains(excluded));
+  }
 
   function valueAt(now) {
     const distance = Math.max(0, now - startTime) / fullTravelMs;
@@ -43,6 +51,7 @@ export function bindPaperInput(slider, sources, setInput) {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
     pointer = null;
+    gesture = null;
   }
 
   function reset() {
@@ -56,15 +65,43 @@ export function bindPaperInput(slider, sources, setInput) {
     changeDirection(null);
   }
 
-  window.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || !event.isPrimary || pointer !== null ||
-        reduced.matches || !manual?.checked || slider.disabled ||
-        !event.target.matches(paper)) return;
+  section.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary || gesture !== null) return;
+    gesture = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      excluded: isExcludedTarget(event.target),
+    };
+    if (gesture.excluded || pointer !== null || reduced.matches || !manual?.checked || slider.disabled) return;
     changeDirection(event.pointerId);
   }, { passive: true });
 
-  window.addEventListener('pointerup', release, true);
-  window.addEventListener('pointercancel', release, true);
+  window.addEventListener('pointermove', event => {
+    if (gesture?.id !== event.pointerId) return;
+    if (Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) <= 6) return;
+    gesture.moved = true;
+    if (pointer === event.pointerId) reset();
+  }, { passive: true, capture: true });
+
+  window.addEventListener('pointerup', event => {
+    if (gesture?.id !== event.pointerId) return;
+    const endedInsideSection = event.target instanceof Node && section.contains(event.target);
+    const shouldCancel = gesture.excluded || gesture.moved || isExcludedTarget(event.target) || !endedInsideSection;
+    if (shouldCancel) {
+      if (pointer === event.pointerId) reset();
+      else gesture = null;
+      return;
+    }
+    release(event);
+    gesture = null;
+  }, true);
+
+  window.addEventListener('pointercancel', event => {
+    if (gesture?.id !== event.pointerId) return;
+    if (pointer === event.pointerId) reset();
+    else gesture = null;
+  }, true);
   document.documentElement.addEventListener('pointerleave', release);
   window.addEventListener('blur', reset);
   window.addEventListener('pagehide', reset);

@@ -128,7 +128,7 @@ body,
   --group-gap: var(--space-32);
   --internal-gap: var(--space-48);
   --section-inset: clamp(56px, 5vw, var(--space-80));
-  --signal-height: clamp(64px, 6vw, 88px);
+  --signal-height: clamp(220px, 17vw, 250px);
 }
 
 @media (max-width: 1024px) {
@@ -146,6 +146,7 @@ body,
     --section-large: 0px;
     --group-gap: var(--space-16);
     --section-inset: var(--space-48);
+    --signal-height: clamp(150px, 42vw, 190px);
   }
 }
 

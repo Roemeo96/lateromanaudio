@@ -6,12 +6,18 @@ import {
   createLiveAudioInput,
 } from './live-audio.js';
 
-import {
-  calculatePosition,
-} from './pedal-model.js';
-
-import { productTiming } from './product.js';
 import { bindPaperInput } from './paper-input.js';
+import { stepEnvelope } from './envelope-follower.js';
+import { calculateEnvelopeTarget, mapEnvelopeToPosition } from './pedal-model.js';
+import {
+  fallMsFromPosition,
+  fallPositionFromMs,
+  riseMsFromPosition,
+  risePositionFromMs,
+} from './potentiometer-mapping.js';
+
+const processingStepMs = 0.5;
+const manualCarrierHz = 12.5;
 
 // Keep native range stepping and keyboard behavior. Only replace pointer input.
 function bindKnobDrag(input) {
@@ -52,18 +58,17 @@ function bindKnobDrag(input) {
 export function createPedalSimulation({ onOutput } = {}) {
   const state = {
     base: 0,
-    sensitivity: 4,
+    sensitivity: 7.5,
 
     input: 0,
     manualInput: 0,
     inputSource: 'manual',
 
-    attackMs: productTiming.riseMaxMs,
-    releaseMs: productTiming.fallMaxMs,
+    attackMs: 500,
+    releaseMs: 1000,
     invert: false,
 
-    currentPosition: 0,
-    targetPosition: 0,
+    envelope: 0,
   };
 
   const baseInput =
@@ -113,9 +118,6 @@ export function createPedalSimulation({ onOutput } = {}) {
   const pedalTreadle =
     document.querySelector('#expression-pedal-treadle');
 
-  const positionMeterMaximum =
-    document.querySelector('#expression-position-meter-maximum');
-
   const positionMeter = document.querySelector('#expression-position-meter');
   const positionMeterFill = document.querySelector('#expression-position-meter-fill');
 
@@ -164,53 +166,46 @@ export function createPedalSimulation({ onOutput } = {}) {
   }
 
   let frameId = null;
-  let previousFrameTime = null;
-
-  function toOutput(position) {
-    return state.invert ? 5 - position : position;
-  }
-
-  function updateTargetPosition() {
-    state.targetPosition = calculatePosition(state.input, state);
-    scheduleOutput();
-
-    if (positionMeterMaximum) {
-      const endpoint = toOutput(calculatePosition(1, state));
-      positionMeterMaximum.style.width = `${endpoint / 5 * 100}%`;
-    }
-  }
-
-  state.currentPosition = calculatePosition(state.input, state);
+  let nextSampleTime = null;
+  const manualLevelHistory = [{ time: performance.now(), level: state.input }];
+  let latestLiveWaveform = null;
+  let latestLiveSampleRate = 0;
+  let latestLiveRms = 0;
+  let latestLiveTime = 0;
 
   const knobs = [baseInput, sensitivityInput, attackInput, releaseInput];
   knobs.forEach(bindKnobDrag);
 
+  function knobPosition(input) {
+    const min = Number(input.min);
+    const max = Number(input.max);
+    return ((input.valueAsNumber - min) / (max - min) * 10).toFixed(1);
+  }
+
   function renderControls() {
-    baseValue.textContent =
-      state.base.toFixed(2);
-
-    sensitivityValue.textContent =
-      state.sensitivity.toFixed(1);
-
-    attackValue.textContent =
-      `${state.attackMs} ms`;
-
-    releaseValue.textContent =
-      `${state.releaseMs} ms`;
-
     baseInput.value =
       String(state.base);
 
     sensitivityInput.value =
       String(state.sensitivity);
 
-    attackInput.value = String(Number(attackInput.max) - state.attackMs);
+    attackInput.value = String(risePositionFromMs(state.attackMs) * Number(attackInput.max));
     attackInput.setAttribute('aria-valuetext', attackValue.textContent);
 
-    releaseInput.value =
-      String(state.releaseMs);
+    const fallMinimum = Number(releaseInput.min);
+    releaseInput.value = String(fallMinimum
+      + fallPositionFromMs(state.releaseMs) * (Number(releaseInput.max) - fallMinimum));
 
-    releaseInput.setAttribute('aria-valuetext', releaseValue.textContent);
+    [
+      [baseInput, baseValue],
+      [sensitivityInput, sensitivityValue],
+      [attackInput, attackValue],
+      [releaseInput, releaseValue],
+    ].forEach(([input, value]) => {
+      const position = knobPosition(input);
+      value.textContent = position;
+      input.setAttribute('aria-valuetext', `${position} / 10`);
+    });
 
     for (const input of knobs) {
       const min = Number(input.min);
@@ -220,16 +215,22 @@ export function createPedalSimulation({ onOutput } = {}) {
 
     invertInput.checked =
       state.invert;
+    window.dynamicsVisualization?.updateParameters({
+      base: state.base,
+      invert: state.invert,
+    });
   }
 
   function renderInput() {
     inputLevelValue.textContent =
       state.input.toFixed(2);
     document.querySelector('#input-level-live').textContent = inputLevelValue.textContent;
-    window.updateDynamicsTransition?.(state.input);
-
     currentInputValue.textContent =
       state.input.toFixed(2);
+    window.dynamicsVisualization?.updateState(
+      state.input,
+      mapEnvelopeToPosition(state.envelope, state),
+    );
 
     inputLevelInput.value =
       String(state.input);
@@ -244,36 +245,45 @@ export function createPedalSimulation({ onOutput } = {}) {
     if (positionMeter && positionMeterFill) {
       const percentage = position * 100;
       positionMeterFill.style.width = `${percentage}%`;
-      positionMeter.setAttribute('aria-valuenow', String(Math.round(percentage)));
+      positionMeter.setAttribute('aria-valuenow', String(percentage));
     }
   }
 
   function renderOutput() {
-    const output = toOutput(state.currentPosition);
+    const output = mapEnvelopeToPosition(state.envelope, state);
     currentOutputValue.textContent = output.toFixed(2);
     renderPedalPosition(output);
+    window.dynamicsVisualization?.updateState(state.input, output);
     onOutput?.(output);
   }
 
   function render() {
-    updateTargetPosition();
     renderControls();
     renderInput();
     renderOutput();
+    scheduleOutput();
   }
 
   const liveAudio =
     createLiveAudioInput({
-      onInput(smoothedInput) {
+      onInput(smoothedInput, waveform, sampleRate) {
         if (state.inputSource !== 'live') {
           return;
         }
 
         state.input =
           smoothedInput;
+        latestLiveWaveform = new Float32Array(waveform);
+        latestLiveSampleRate = sampleRate;
+        latestLiveTime = performance.now();
+        let sumOfSquares = 0;
+        for (let index = 0; index < latestLiveWaveform.length; index += 1) {
+          sumOfSquares += latestLiveWaveform[index] ** 2;
+        }
+        latestLiveRms = Math.sqrt(sumOfSquares / Math.max(1, latestLiveWaveform.length));
 
-        updateTargetPosition();
         renderInput();
+        scheduleOutput();
       },
     });
 
@@ -290,7 +300,10 @@ export function createPedalSimulation({ onOutput } = {}) {
 
   function scheduleOutput() {
     if (frameId !== null || document.hidden) return;
-    if (Math.abs(state.targetPosition - state.currentPosition) <= 0.0001) return;
+    if (state.inputSource !== 'live' && state.input <= 0 && state.envelope <= 0.0001) {
+      nextSampleTime = null;
+      return;
+    }
     frameId = requestAnimationFrame(animateOutput);
   }
 
@@ -298,7 +311,7 @@ export function createPedalSimulation({ onOutput } = {}) {
     if (document.hidden) {
       if (frameId !== null) cancelAnimationFrame(frameId);
       frameId = null;
-      previousFrameTime = null;
+      nextSampleTime = null;
     } else {
       scheduleOutput();
     }
@@ -307,61 +320,46 @@ export function createPedalSimulation({ onOutput } = {}) {
   function animateOutput(frameTime) {
     frameId = null;
 
-    if (previousFrameTime === null) {
-      previousFrameTime = frameTime;
-    }
-
-    const elapsedMs =
-      Math.min(
-        frameTime - previousFrameTime,
-        50,
+    if (nextSampleTime === null) nextSampleTime = frameTime;
+    while (nextSampleTime <= frameTime) {
+      const inputSample = getInputSample(nextSampleTime);
+      const target = calculateEnvelopeTarget(Math.abs(inputSample), state.sensitivity);
+      state.envelope = stepEnvelope(
+        state.envelope,
+        target,
+        processingStepMs,
+        state.attackMs,
+        state.releaseMs,
       );
-
-    previousFrameTime =
-      frameTime;
-
-    const difference =
-      state.targetPosition
-      - state.currentPosition;
-
-    if (Math.abs(difference) <= 0.0001) {
-      previousFrameTime = null;
-      return;
-    }
-
-    // The timing follows the internal position before the wiring is inverted.
-    const durationMs =
-      difference > 0
-        ? state.attackMs
-        : state.releaseMs;
-
-    if (durationMs <= 0) {
-      state.currentPosition =
-        state.targetPosition;
-    } else {
-      const maximumChange =
-        (5 / durationMs)
-        * elapsedMs;
-
-      if (
-        Math.abs(difference)
-        <= maximumChange
-      ) {
-        state.currentPosition =
-          state.targetPosition;
-      } else {
-        state.currentPosition +=
-          Math.sign(difference)
-          * maximumChange;
-      }
+      const output = mapEnvelopeToPosition(state.envelope, state);
+      window.dynamicsVisualization?.recordSample(inputSample, output, nextSampleTime);
+      nextSampleTime += processingStepMs;
     }
 
     renderOutput();
-    if (Math.abs(state.targetPosition - state.currentPosition) <= 0.0001) {
-      previousFrameTime = null;
-    } else {
-      scheduleOutput();
+    scheduleOutput();
+  }
+
+  function getInputSample(sampleTime) {
+    if (state.inputSource !== 'live') {
+      let low = 0;
+      let high = manualLevelHistory.length;
+      while (low < high) {
+        const middle = (low + high) >>> 1;
+        if (manualLevelHistory[middle].time <= sampleTime) low = middle + 1;
+        else high = middle;
+      }
+      const level = low > 0 ? manualLevelHistory[low - 1].level : 0;
+      return level * Math.sin(2 * Math.PI * manualCarrierHz * sampleTime / 1000);
     }
+    if (!latestLiveWaveform?.length || latestLiveSampleRate <= 0 || latestLiveRms <= 0) return 0;
+
+    const samplesBehind = Math.max(0, latestLiveTime - sampleTime) * latestLiveSampleRate / 1000;
+    const index = Math.max(0, Math.min(
+      latestLiveWaveform.length - 1,
+      Math.round(latestLiveWaveform.length - 1 - samplesBehind),
+    ));
+    return latestLiveWaveform[index] * state.input / latestLiveRms;
   }
 
   function showLiveAudioInfo(message = '') {
@@ -414,9 +412,10 @@ export function createPedalSimulation({ onOutput } = {}) {
 
           state.input =
             state.manualInput;
+          manualLevelHistory.push({ time: performance.now(), level: state.input });
 
-          updateTargetPosition();
           renderInput();
+          scheduleOutput();
 
           return;
         }
@@ -460,6 +459,7 @@ export function createPedalSimulation({ onOutput } = {}) {
           state.inputSource = 'manual';
           inputLevelInput.disabled = false;
           state.input = state.manualInput;
+          manualLevelHistory.push({ time: performance.now(), level: state.input });
 
           const manualInput =
             document.querySelector(
@@ -484,8 +484,8 @@ export function createPedalSimulation({ onOutput } = {}) {
             );
           }
 
-          updateTargetPosition();
           renderInput();
+          scheduleOutput();
         }
       },
     );
@@ -509,34 +509,40 @@ export function createPedalSimulation({ onOutput } = {}) {
 
   bindNumberInput(baseInput, value => {
     state.base = value;
-    updateTargetPosition();
     renderControls();
+    renderOutput();
   });
 
   bindNumberInput(sensitivityInput, value => {
     state.sensitivity = value;
-    updateTargetPosition();
     renderControls();
+    scheduleOutput();
   });
 
   function setManualInput(value) {
     if (state.inputSource !== 'manual' || !Number.isFinite(value)) return;
     state.manualInput = value;
     state.input = value;
-    updateTargetPosition();
+    manualLevelHistory.push({ time: performance.now(), level: value });
+    while (manualLevelHistory.length > 1 && manualLevelHistory[0].time < performance.now() - 8000) {
+      manualLevelHistory.shift();
+    }
     renderInput();
+    scheduleOutput();
   }
 
-  bindPaperInput(inputLevelInput, inputSourceInputs, setManualInput);
+  bindPaperInput(document.querySelector('.simulation-chapter'), inputLevelInput, inputSourceInputs, setManualInput);
   bindNumberInput(inputLevelInput, setManualInput);
 
   bindNumberInput(attackInput, value => {
-    state.attackMs = Number(attackInput.max) - value;
+    state.attackMs = riseMsFromPosition(value / Number(attackInput.max));
     renderControls();
   });
 
   bindNumberInput(releaseInput, value => {
-    state.releaseMs = value;
+    state.releaseMs = fallMsFromPosition(
+      (value - Number(releaseInput.min)) / (Number(releaseInput.max) - Number(releaseInput.min)),
+    );
     renderControls();
   });
 
@@ -546,7 +552,6 @@ export function createPedalSimulation({ onOutput } = {}) {
       state.invert =
         event.target.checked;
 
-      updateTargetPosition();
       renderControls();
       renderOutput();
     },
@@ -556,7 +561,7 @@ export function createPedalSimulation({ onOutput } = {}) {
     render,
 
     getCurrentOutput() {
-      return toOutput(state.currentPosition);
+      return mapEnvelopeToPosition(state.envelope, state);
     },
   };
 }

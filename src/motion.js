@@ -205,7 +205,7 @@ function initializeParallax() {
 }
 
 export function initializeMotion() {
-  window.updateDynamicsTransition = initializeDynamicsTransition(reducedMotion);
+  window.dynamicsVisualization = initializeDynamicsTransition(reducedMotion);
   if (motion.feedback) document.body.classList.add('motion-feedback');
   if (motion.intro && !reducedMotion.matches) introduceLogo();
   if (motion.frameDrawing) revealOnEntry('.model-frame, .demo-media-frame', 'draw-corners');
