@@ -2,7 +2,9 @@
   color-scheme: only light;
 
   --background-rgb: 244 241 230;
-  --background: rgb(var(--background-rgb));
+  --paper-primary: #f4f1e6;
+  --paper-ivory: #f7f5ef;
+  --background: var(--paper-primary);
 
   --surface-rgb: 247 246 240;
   --surface: rgb(var(--surface-rgb));

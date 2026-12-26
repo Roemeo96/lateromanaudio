@@ -14,6 +14,24 @@ initializeDemoCarousel();
 initializeMobileMenu();
 initializePurchaseControls();
 
+
+const compatibility = document.getElementById("compatibility");
+if (compatibility) {
+  function openCompatibility() {
+    compatibility.closest("details").open = true;
+    compatibility.focus({ preventScroll: true });
+  }
+
+  // A repeated link activation with the same fragment fires no hashchange.
+  document.querySelector('a[href="#compatibility"]').addEventListener("click", event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openCompatibility();
+  });
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#compatibility") openCompatibility();
+  });
+  if (location.hash === "#compatibility") openCompatibility();
+}
+
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const model = document.querySelector("model-viewer");
 const modelStatus = document.querySelector("#model-load-status");

@@ -1,7 +1,8 @@
+import { initializeDynamicsTransition } from './dynamics-transition.js';
+
 // Independent switches for the landing page.
 const motion = {
   intro: true,
-  imageReveal: true,
   frameDrawing: true,
   parallax: true,
   feedback: true,
@@ -44,18 +45,9 @@ function introduceLogo() {
     const controller = new AbortController();
     const options = { signal: controller.signal };
     const timeout = window.setTimeout(finish, 2600);
-    const overlay = document.createElement('div');
-    overlay.className = 'hero-transition';
-    overlay.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 3; i++) {
-      overlay.append(document.createElement('span'));
-    }
-    hero.querySelector('.hero-window').append(overlay);
-
     function finish() {
       controller.abort();
       window.clearTimeout(timeout);
-      overlay.remove();
       hero.classList.remove('logo-intro');
       if (preview || document.hidden) return;
       try {
@@ -65,7 +57,7 @@ function introduceLogo() {
       }
     }
 
-    overlay.lastElementChild.addEventListener('animationend', finish, options);
+    logo.querySelector('.text-logo > div:last-child')?.addEventListener('animationend', finish, options);
     window.addEventListener('keydown', event => {
       if (event.key === 'Escape') finish();
     }, options);
@@ -82,7 +74,7 @@ function introduceLogo() {
   }
 }
 
-function revealOnEntry(selector, effect) {
+function revealOnEntry(selector, effect, rootMargin = "0px") {
   if (!('IntersectionObserver' in window) || reducedMotion.matches) return;
 
   const targets = document.querySelectorAll(selector);
@@ -90,15 +82,18 @@ function revealOnEntry(selector, effect) {
     for (const entry of entries) {
       if (entry.intersectionRatio < 0.1) continue;
       observer.unobserve(entry.target);
-      entry.target.classList.add(effect);
+      entry.target.classList.replace(effect + '-pending', effect);
     }
-  }, { threshold: 0.1 });
+  }, { threshold: 0.1, rootMargin });
 
-  for (const target of targets) observer.observe(target);
+  for (const target of targets) {
+    target.classList.add(effect + '-pending');
+    observer.observe(target);
+  }
 
   reducedMotion.addEventListener('change', () => {
     observer.disconnect();
-    for (const target of targets) target.classList.remove(effect);
+    for (const target of targets) target.classList.remove(effect, effect + '-pending');
   }, { once: true });
 }
 
@@ -108,7 +103,7 @@ function initializeParallax() {
   const strong = import.meta.env.DEV && new URLSearchParams(location.search).get('parallax') === 'strong';
   const desktop = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
   const frames = document.querySelectorAll(
-    '.hero-window, #why-weltgeist .photo-frame, #features .photo-frame, .panorama-window',
+    '.hero-window, .panorama-window',
   );
   const visible = new Map();
   let paused = false;
@@ -127,22 +122,14 @@ function initializeParallax() {
         const travel = strong ? 180 : item.travel;
         if (item.hero) {
           item.offset = scroll => Math.min(travel, Math.max(0, scroll - top - y) * 0.4);
-        } else if (item.panorama) {
+        } else {
           const bottom = top + y + height - viewport;
           const rate = Math.min(0.9, travel / (height * 0.8));
           item.offset = scroll => -Math.min(travel, Math.max(0, bottom - scroll) * rate);
-        } else {
-          const center = top + y + (height - viewport) / 2;
-          const rate = strong ? 0.45 : 0.105;
-          const limit = travel / 2;
-          item.offset = scroll => Math.max(-limit, Math.min(limit, (scroll - center) * rate));
-          // Only the displacement while the full frame is visible needs extra pixels.
-          item.bleed = Math.ceil(Math.min(limit, Math.max(0, viewport - height) * rate / 2)) + 2;
         }
       }
     }
     for (const item of visible.values()) {
-      if (dirty && item.bleed) item.plane.style.setProperty('--bleed', -item.bleed + 'px');
       item.plane.style.transform = 'translate3d(0,' + item.offset(y) + 'px,0)';
     }
     dirty = false;
@@ -173,8 +160,7 @@ function initializeParallax() {
         plane.append(image);
       }
       const hero = target.matches('.hero-window');
-      const panorama = target.matches('.panorama-window');
-      visible.set(target, { plane, hero, panorama, travel: hero ? 100 : panorama ? 50 : 40 });
+      visible.set(target, { plane, hero, travel: hero ? 100 : 50 });
     }
     measure();
   });
@@ -219,9 +205,9 @@ function initializeParallax() {
 }
 
 export function initializeMotion() {
+  window.updateDynamicsTransition = initializeDynamicsTransition(reducedMotion);
   if (motion.feedback) document.body.classList.add('motion-feedback');
   if (motion.intro && !reducedMotion.matches) introduceLogo();
-  if (motion.imageReveal) revealOnEntry('#why-weltgeist .photo-frame, #features .photo-frame', 'image-reveal');
   if (motion.frameDrawing) revealOnEntry('.model-frame, .demo-media-frame', 'draw-corners');
   if (motion.parallax) initializeParallax();
 }

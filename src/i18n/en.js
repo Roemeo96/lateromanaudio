@@ -30,9 +30,9 @@ export default {
     ariaLabel: "Main navigation",
     pedal: "Pedal",
     demo: "Demos",
-    features: "Controls",
+    features: "Explore",
     simulation: "Simulation",
-    specifications: "Specs",
+    specifications: "Details",
     buy: "Buy",
   },
 
@@ -41,6 +41,9 @@ export default {
     heading: `${name} – An Expression Pedal Controlled by Your Playing Dynamics`,
     presents: "presents",
     subtitle: "DYNAMICS-CONTROLLED EXPRESSION PEDAL",
+    benefit: "Play softly or dig in to control your effects directly from your guitar or bass.",
+    explore: "Explore Weltgeist",
+    hear: "Hear it in action",
     tagline1: "The Dynamics You Lost After Compression",
     tagline2: "Reborn as Control",
     description1: {
@@ -64,14 +67,21 @@ export default {
     cablesDescription: `${cables.lengthCm} cm each · Ready to connect`,
   },
 
+  technical: {
+    heading: "Technical Details",
+    check: "Check compatibility",
+    included: "What's included",
+    pedal: `${name} pedal`,
+    cables: `${cables.count} × ${cables.lengthCm} cm TRS cables`,
+    manual: "Weltgeist manual",
+    manualDescription: "Signal routing, controls and example setups.",
+  },
+
   why: {
-    photoAlt: `Front view of the ${name} pedal with a circuit board and loose components in the foreground`,
     heading: `Why ${name}?`,
-    intro: "Make the pedals you already own respond to your playing dynamics.",
+    intro: "Even pedals without a built-in dynamic response can follow your playing. Pick harder to speed up a flanger or let a fading chord bring in more reverb.",
     principle:
       `${name} emulates the potentiometer inside a traditional expression pedal. As you play, it changes the resistance seen by a compatible expression input, moving the assigned parameter in real time.`,
-    benefit:
-      "That gives your existing effects a new dimension of control, even if they have no built-in dynamic response.",
     effects: {
       modulation: "Dynamic Modulation",
       swell: "Auto-Swell",
@@ -79,11 +89,6 @@ export default {
       dirt: "Dynamic Dirt",
       delayReverb: "Dynamic Delay &amp; Reverb",
       ducking: "Sidechain Ducking",
-    },
-    manual: {
-      title: `${name} Manual`,
-      description: "Signal routing, controls and example setups.",
-      action: "Open manual",
     },
   },
 
@@ -103,7 +108,7 @@ export default {
 
   features: {
     heading: `${name} Controls`,
-    photoAlt: `Close-up of the ${name} control knobs, indicator LEDs and toggle switches`,
+    photoAlt: `${name} pedal with its controls facing forward, surrounded by electronic components`,
     base: {
       description:
         "Sets the expression position used when the input signal is quiet.",
@@ -137,6 +142,7 @@ export default {
     placeholder: "Video coming soon",
     previousAriaLabel: "Previous demo",
     nextAriaLabel: "Next demo",
+    // Publish a demo by adding its local src and poster image paths.
     videos: [
       {
         heading: "Dynamic Tremolo Rate",

@@ -1,13 +1,16 @@
 export const productCurrency = "EUR";
 export const productTiming = { riseMaxMs: 2000, fallMaxMs: 4000 };
 
+const available = false;
+
 export const product = {
   name: "Weltgeist",
   price: "239.00",
   currency: productCurrency,
   availability: {
-    label: "Coming soon",
-    structuredData: "https://schema.org/PreOrder",
+    available,
+    label: available ? "Available" : "Coming soon",
+    structuredData: available ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
   },
   image: "/images/weltgeist.webp",
   quantity: { min: 1, max: 5 },
@@ -61,7 +64,7 @@ export const product = {
       value: "300 g",
     },
     compatibility: {
-      heading: "Compatibility Notice",
+      heading: "Compatibility",
       description:
         "The pedal emulates the behavior of an expression-pedal potentiometer, but neither a perfectly linear transfer characteristic nor a constant total resistance across the emulated travel is guaranteed.",
       resistance: "Use it only with devices that do not require a specific potentiometer resistance.",

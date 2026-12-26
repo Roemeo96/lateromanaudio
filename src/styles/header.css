@@ -69,7 +69,7 @@
   gap: clamp(1rem, 2.5vw, 2.5rem);
 }
 
-.site-header-navigation a {
+.site-header-navigation a:not(:where(.sticky-purchase)) {
   position: relative;
 
   padding: 0.3rem 0;
@@ -89,7 +89,7 @@
     opacity 180ms ease;
 }
 
-.site-header-navigation a::after {
+.site-header-navigation a:not(:where(.sticky-purchase))::after {
   content: "";
 
   position: absolute;
@@ -289,7 +289,7 @@
     padding-inline: 0.5rem;
   }
 
-  .site-header-navigation a {
+  .site-header-navigation a:not(:where(.sticky-purchase)) {
     width: 100%;
     min-height: 44px;
     padding: 0.85rem 0;

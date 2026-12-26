@@ -81,6 +81,11 @@ export function initializePurchaseControls() {
     return;
   }
 
+  // Keep the original Snipcart trigger as the only owner of quantity and checkout.
+  for (const action of document.querySelectorAll("button.sticky-purchase")) {
+    action.addEventListener("click", () => addToCartButton.click());
+  }
+
   const updateCartQuantity = () => {
     const minimum = Number(quantityInput.min) || 1;
     const maximum = Number(quantityInput.max) || Infinity;

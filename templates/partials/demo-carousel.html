@@ -1,0 +1,30 @@
+        <div class="demo-carousel">
+          <div class="photo-frame demo-media-frame">
+            <div class="demo-carousel-viewport">
+              <div class="demo-carousel-track">
+{{demoSlides}}
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-details">
+            <div class="demo-captions" aria-live="polite" aria-atomic="true">
+{{demoCards}}
+            </div>
+
+            <div class="demo-carousel-controls">
+              <button class="demo-carousel-button demo-carousel-previous" type="button" aria-label="{{demo.previousAriaLabel}}">
+                <span aria-hidden="true">←</span>
+              </button>
+              <div class="demo-filmstrip">
+{{demoThumbnails}}
+              </div>
+              <button class="demo-carousel-button demo-carousel-next" type="button" aria-label="{{demo.nextAriaLabel}}">
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="demo-indicators">
+{{demoIndicators}}
+            </div>
+          </div>
+        </div>

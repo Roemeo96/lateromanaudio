@@ -19,7 +19,6 @@
 }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
   background-color: var(--background);
@@ -84,8 +83,9 @@ input {
 
 
 body,
-.landing-page main,
-.landing-page main section {
+.landing-page .landing-hero,
+.pedal-showcase,
+.instrument-chapter {
   background-image:
     linear-gradient(
       var(--texture-overlay),
@@ -95,13 +95,85 @@ body,
 }
 
 .landing-page {
-  --section-gap: clamp(140px, 20svh, 280px);
-  /* Adjacent blocks share one gap, with the divider at their boundary. */
-  --interactive-section-space: calc(var(--section-gap) / 2);
+  --paper-opacity: 85%;
+  --paper-primary: var(--paper-ivory);
+  --texture-overlay: color-mix(in srgb, var(--paper-ivory) var(--paper-opacity), transparent);
 }
 
-@media (max-width: 900px) {
+.pedal-showcase,
+.instrument-chapter {
+  background-color: var(--paper-primary);
+}
+
+.pedal-showcase {
+  background-color: #f4f1e6;
+  --texture-overlay: color-mix(in srgb, #f4f1e6 var(--paper-opacity), transparent);
+}
+
+.instrument-chapter {
+  --paper-primary: var(--paper-ivory);
+}
+
+/* Landing-page rhythm. Minima include padding; content can always grow. */
+.landing-page {
+  --space-16: 16px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-80: 80px;
+  --space-120: 120px;
+
+  --section-small: 300px;
+  --section-medium: 600px;
+  --section-large: 900px;
+  --group-gap: var(--space-32);
+  --internal-gap: var(--space-48);
+  --section-inset: clamp(56px, 5vw, var(--space-80));
+  --signal-height: clamp(64px, 6vw, 88px);
+}
+
+@media (max-width: 1024px) {
   .landing-page {
-    --section-gap: clamp(70px, 10svh, 100px);
+    --section-small: 240px;
+    --section-medium: 480px;
+    --section-large: 720px;
   }
+}
+
+@media (max-width: 700px) {
+  .landing-page {
+    --section-small: 0px;
+    --section-medium: 0px;
+    --section-large: 0px;
+    --group-gap: var(--space-16);
+    --section-inset: var(--space-48);
+  }
+}
+
+.shop-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding-block: var(--section-inset);
+}
+
+.section-small { min-height: var(--section-small); }
+.section-medium { min-height: var(--section-medium); }
+
+@media (min-width: 901px) {
+  .weltgeist-model-section,
+  .controls-section {
+    min-height: 88svh;
+  }
+
+  #demos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-height: 80svh;
+  }
+}
+
+.landing-page .site-footer {
+  margin-top: 0;
 }

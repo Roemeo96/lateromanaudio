@@ -1,10 +1,10 @@
 // Match only the exposed layout surface, never an ancestor of the click target.
 const paper = [
-  '#main-content',
+  '#main-content', '.instrument-chapter', '#simulation', '#simulation .content-section', '#features', '.final-buy',
   '#main-content > section:not(#pedal-simulation)',
   '.landing-details', '.landing-copy', '.landing-slogan',
   '.pedal-showcase-content', '.weltgeist-model-inner',
-  '.section-content', '.why-copy', '.features-copy', '.demo-content',
+  '.section-content', '.features-copy', '.demo-content',
 ].join(', ');
 
 export function bindPaperInput(slider, sources, setInput) {

@@ -26,23 +26,61 @@ const [header, navigation, footer, social, logo, demoCard, demoSlide, demoThumbn
   "header", "landing-navigation", "footer", "footer-social", "stacked-logo", "demo-card", "demo-slide", "demo-thumbnail",
 ].map(name => readTemplate("partials/" + name)));
 
+const symbol = await readTemplate("partials/logo-symbol");
+const landingSymbol = render(symbol, {
+  logo: { symbol: "logo-symbol", barGroup: "logo-bar-group" },
+}).trimEnd();
+const [placeholderSlide, placeholderThumbnail] = await Promise.all([
+  readTemplate("partials/demo-slide-placeholder"),
+  readTemplate("partials/demo-thumbnail-placeholder"),
+]);
+const videos = english.demo.videos;
+for (const video of videos) {
+  if (video.src && !video.poster) throw new Error("Missing demo poster for " + video.heading);
+}
+const hasDemos = videos.some(video => video.src);
+
 const footerLinks = [
   ["index", english.links.home, english.footer.home],
   ["imprint", "/imprint.html", english.footer.imprint],
   ["privacy", "/privacy.html", english.footer.privacy],
 ];
 
-function renderDemos(template) {
-  return english.demo.videos.map((video, index) => render(template, {
-    video,
+function renderDemos(template, fallback = template) {
+  return videos.map((video, index) => render(video.src ? template : fallback, {
     placeholder: english.demo.placeholder,
+    video,
     number: String(index + 1).padStart(2, "0"),
     inactive: index === 0 ? "" : " inert",
     active: index === 0,
   }).trimEnd()).join("\n");
 }
 
+const demoIntro = render(await readTemplate("partials/demo-preview"), english);
+const demoContent = render(await readTemplate("partials/demo-carousel"), {
+  demo: english.demo,
+  demoCards: renderDemos(demoCard),
+  demoSlides: renderDemos(demoSlide, placeholderSlide),
+  demoThumbnails: renderDemos(demoThumbnail, placeholderThumbnail),
+  demoIndicators: renderDemos(
+    '              <button type="button" aria-label="{{number}} {{video.heading}}" aria-pressed="{{active}}"></button>'
+  ),
+});
+
+const canPurchase = product.availability.available;
+const discovery = hasDemos ? english.hero.hear : english.hero.explore;
+const destination = hasDemos ? "#demos" : "#features";
+const discoverLink = '<a class="shop-action" href="' + destination + '">' + discovery + '</a>';
+const buyLink = '<a class="shop-action" href="#pedal">' + english.nav.buy + ' ' + product.name + '</a>';
+const demoLink = '<a class="controls-simulation-link" href="#demos">' + (hasDemos ? english.hero.hear : english.demo.heading) + '</a>';
 const productView = {
+  controlsHidden: canPurchase ? "" : "hidden",
+  discoveryAction: canPurchase ? demoLink : discoverLink,
+  finalAction: canPurchase ? buyLink : discoverLink,
+  purchaseDisabled: canPurchase ? "" : "disabled",
+  stickyAction: canPurchase
+    ? '<button type="button" class="sticky-purchase">' + english.purchase.addToCart + '</button>'
+    : '<a class="sticky-purchase" href="#pedal">' + product.availability.label + '</a>',
   ...product,
   uppercaseName: product.name.toUpperCase(),
   riseMaxSeconds: product.timing.riseMaxMs / 1000,
@@ -100,7 +138,7 @@ for (const page of pages) {
   const siteHeader = render(header, {
     ...english,
     headerClass: isLanding ? " has-mobile-menu" : "",
-    headerNavigation: isLanding ? "\n\n" + render(navigation, english).trimEnd() : "",
+    headerNavigation: isLanding ? "\n\n" + render(navigation, { ...english, product: productView }).trimEnd() : "",
   }).trimEnd();
 
   const siteFooter = render(footer, {
@@ -114,11 +152,12 @@ for (const page of pages) {
   }).trimEnd();
 
   const stackedLogo = render(logo, {
+    logoSymbol: isManual ? render(symbol, {
+      logo: { symbol: "manual-logo-symbol", barGroup: "manual-logo-bar-group" },
+    }).trimEnd() : landingSymbol,
     logo: {
       container: isManual ? "manual-logo" : "landing-logo",
       text: isManual ? "manual-logo-text" : "text-logo",
-      symbol: isManual ? "manual-logo-symbol" : "logo-symbol",
-      barGroup: isManual ? "manual-logo-bar-group" : "logo-bar-group",
     },
   }).trimEnd();
 
@@ -135,13 +174,8 @@ for (const page of pages) {
   }).trimEnd();
 
   const html = render(await readTemplate(page), {
-    ...english, product: productView, productStructuredData, pageMetadata, siteHeader, siteFooter, stackedLogo,
-    demoCards: renderDemos(demoCard),
-    demoSlides: renderDemos(demoSlide),
-    demoThumbnails: renderDemos(demoThumbnail),
-    demoIndicators: renderDemos(
-      '              <button type="button" aria-label="{{number}} {{video.heading}}" aria-pressed="{{active}}"></button>'
-    ),
+    ...english, product: productView, productStructuredData, pageMetadata, siteHeader, siteFooter, stackedLogo, demoContent,
+    demoIntro,
   });
   const file = page + ".html";
   await writeFile(new URL(file, projectRoot), html, "utf8");

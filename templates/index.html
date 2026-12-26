@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
 {{pageMetadata}}
 
@@ -54,7 +54,7 @@
         </div>
       </div>
 
-      <div id="introduction" class="landing-details particle-section">
+      <div id="introduction" class="landing-details particle-section shop-section section-small">
         <div id="hero-particles" class="section-particles" aria-hidden="true"></div>
 
         <div class="landing-slogan content-container">
@@ -75,178 +75,184 @@
       </div>
     </section>
 
+    <section id="pedal" class="pedal-showcase shop-section section-medium" aria-labelledby="pedal-heading">
+      <div class="pedal-showcase-content content-container">
+        <figure class="pedal-showcase-figure">
+          <div class="photo-frame photo-frame--gallery">
+            <button type="button" class="pedal-main-image-button" aria-haspopup="dialog" aria-label="Enlarge {{product.name}} photo">
+              <img
+                class="pedal-showcase-image"
+                src="/images/weltgeist/SOL_0024.webp"
+                alt="{{purchase.overviewAlt}}"
+                width="1800"
+                height="1198"
+                decoding="async"
+                loading="lazy"
+              >
+            </button>
+          </div>
+          <dialog class="pedal-lightbox" aria-label="{{product.name}} photos">
+            <button type="button" class="lightbox-close" aria-label="Close gallery">&#215;</button>
+            <button type="button" class="lightbox-previous" aria-label="Previous photo">&#8249;</button>
+            <img class="lightbox-image" alt="">
+            <button type="button" class="lightbox-next" aria-label="Next photo">&#8250;</button>
+          </dialog>
+          <div class="pedal-thumbnails">
+            <button type="button" aria-pressed="true">
+              <img src="/images/weltgeist/SOL_0024.webp" alt="{{purchase.overviewAlt}}" loading="lazy">
+            </button>
+            <button type="button" aria-pressed="false">
+              <img src="/images/weltgeist/SOL_0021.webp" alt="{{purchase.detailAlt}}" loading="lazy">
+            </button>
+          </div>
+        </figure>
 
-<section
-  id="why-weltgeist"
-  class="content-section particle-section"
-  aria-labelledby="why-weltgeist-heading"
->
-  <div
-    id="why-weltgeist-particles"
-    class="section-particles"
-    aria-hidden="true"
-  ></div>
+        <div class="pedal-purchase">
+          <p class="eyebrow">
+            Late Roman Audio
+          </p>
 
-  <div class="section-content content-container">
-    <div class="why-copy">
-      <h2 id="why-weltgeist-heading" class="section-heading">
-        {{why.heading}}
-      </h2>
+          <h2 id="pedal-heading">{{product.name}}</h2>
+          <p class="pedal-purchase-tagline">{{product.tagline}}</p>
 
-      <p class="landing-description">{{why.intro}}</p>
-      <p class="landing-description">{{why.principle}}</p>
-      <p class="landing-description">{{why.benefit}}</p>
-
-      <ul class="landing-description effect-keywords">
-        <li>{{why.effects.modulation}}</li>
-        <li>{{why.effects.filters}}</li>
-        <li>{{why.effects.swell}}</li>
-        <li>{{why.effects.dirt}}</li>
-        <li>{{why.effects.delayReverb}}</li>
-        <li>{{why.effects.ducking}}</li>
-      </ul>
-
-      <a class="manual-preview" href="/weltgeist-manual.html">
-        <span class="manual-preview__cover" aria-hidden="true">
-          <span class="manual-preview__brand">Late Roman Avdio</span>
-          <span class="manual-preview__columns">
-            <span></span><span></span><span></span>
-          </span>
-          <span class="manual-preview__cover-title">{{product.name}}</span>
-          <span class="manual-preview__edition">Manual</span>
-        </span>
-
-        <span class="manual-preview__copy">
-          <strong class="manual-preview__title">{{why.manual.title}}</strong>
-          <span class="manual-preview__description">
-            {{why.manual.description}}
-          </span>
-          <span class="manual-preview__action">
-            {{why.manual.action}} <span aria-hidden="true">↗</span>
-          </span>
-        </span>
-      </a>
-    </div>
-
-    <div class="photo-frame">
-      <img
-        src="/images/weltgeist/SOL_0010.webp"
-        alt="{{why.photoAlt}}"
-        width="1440"
-        height="1800"
-        loading="lazy"
-        decoding="async"
-      >
-    </div>
-  </div>
-</section>
-
-
-    <section class="demo-showcase" aria-labelledby="demo-heading">
-      <div id="demos" class="demo-content content-container">
-        <h2 id="demo-heading" class="section-heading">
-          {{demo.heading}}
-        </h2>
-
-        <div class="demo-carousel">
-          <div class="photo-frame demo-media-frame">
-            <div class="demo-carousel-viewport">
-              <div class="demo-carousel-track">
-{{demoSlides}}
-              </div>
-            </div>
+          <div class="pedal-price-row">
+            <p class="pedal-purchase-price">{{product.displayPrice}}</p>
+            <p class="pedal-purchase-status">{{product.availability.label}}</p>
           </div>
 
-          <div class="demo-details">
-            <div class="demo-captions" aria-live="polite" aria-atomic="true">
-{{demoCards}}
+          <div class="pedal-purchase-controls" {{product.controlsHidden}}>
+            <div class="quantity-control">
+              <label for="weltgeist-quantity">
+                {{purchase.quantity}}
+              </label>
+
+              <div class="quantity-stepper">
+                <button type="button" class="quantity-adjust" data-quantity-step="-1" aria-label="Decrease quantity" disabled>−</button>
+                <input id="weltgeist-quantity" class="quantity-input" type="number" min="{{product.quantity.min}}" max="{{product.quantity.max}}" step="1" value="{{product.quantity.min}}"
+                  inputmode="numeric">
+                <button type="button" class="quantity-adjust" data-quantity-step="1" aria-label="Increase quantity">+</button>
+              </div>
             </div>
 
-            <div class="demo-carousel-controls">
-              <button class="demo-carousel-button demo-carousel-previous" type="button" aria-label="{{demo.previousAriaLabel}}">
-                <span aria-hidden="true">←</span>
-              </button>
-              <div class="demo-filmstrip">
-{{demoThumbnails}}
-              </div>
-              <button class="demo-carousel-button demo-carousel-next" type="button" aria-label="{{demo.nextAriaLabel}}">
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-            <div class="demo-indicators">
-{{demoIndicators}}
-            </div>
+            <button id="weltgeist-add-to-cart" {{product.purchaseDisabled}} class="snipcart-add-item pedal-add-to-cart" type="button"
+              data-item-id="weltgeist" data-item-name="{{product.name}}" data-item-price="{{product.price}}" data-item-url="{{links.home}}"
+              data-item-taxable="false" data-item-image="{{product.image}}"
+              data-item-description="{{purchase.description}}"
+              data-item-min-quantity="{{product.quantity.min}}" data-item-max-quantity="{{product.quantity.max}}" data-item-quantity="{{product.quantity.min}}">
+              {{purchase.addToCart}}
+            </button>
           </div>
+          {{product.discoveryAction}}
+          <div class="pedal-purchase-includes">
+            <svg
+              class="pedal-purchase-includes-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/>
+              <path d="M17 21v-2"/>
+              <path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/>
+              <path d="M21 21v-2"/>
+              <path d="M3 5V3"/>
+              <path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/>
+              <path d="M7 5V3"/>
+            </svg>
+
+              <div class="pedal-purchase-includes-text">
+                <span class="pedal-purchase-includes-title">
+                  {{purchase.cablesIncluded}}
+                </span>
+                <span class="pedal-purchase-includes-description">
+                  {{purchase.cablesDescription}}
+                </span>
+              </div>
+            </div>
+          <p class="purchase-compatibility">
+            {{product.specifications.compatibility.resistance}}
+            <a href="#compatibility">{{technical.check}}</a>
+          </p>
+          <p class="pedal-origin">{{product.origin}}</p>
         </div>
       </div>
     </section>
 
-    <img class="pedal-divider" src="/images/weltgeist/SOL_0023-filler.webp"
+    <section class="demo-showcase shop-section" aria-labelledby="why-weltgeist">
+      <div class="demo-content content-container">
+        <h2 id="why-weltgeist" class="section-heading">{{why.heading}}</h2>
+        <p class="landing-description">{{why.intro}}</p>
+{{demoIntro}}
+        <div id="demos" role="region" aria-labelledby="demo-heading">
+          <h2 id="demo-heading" class="section-heading">{{demo.heading}}</h2>
+{{demoContent}}
+        </div>
+      </div>
+    </section>
+
+    <div class="instrument-chapter">
+      <img class="pedal-divider cinematic-dissolve" src="/images/weltgeist/SOL_0023-filler.webp"
       width="2400" height="418" alt="" loading="lazy" decoding="async">
 
-<section class="weltgeist-model-section" aria-labelledby="model-heading">
-  <div class="weltgeist-model-inner content-container">
+      <section id="features" class="weltgeist-model-section shop-section" aria-labelledby="model-heading">
 
-    <div class="weltgeist-model-heading">
-      <h2 id="model-heading" class="section-heading">{{model.heading}}</h2>
-      <p class="landing-description">{{model.intro}}</p>
-      <p class="landing-description">{{model.routing}}</p>
-      <p class="landing-description">{{model.connection}}</p>
-    </div>
+        <div class="weltgeist-model-inner content-container">
+          <div class="model-explorer">
+            <div class="weltgeist-model-heading">
+              <h2 id="model-heading" class="section-heading">{{model.heading}}</h2>
+              <p class="landing-description">{{model.intro}}</p>
+              <p class="landing-description">{{model.routing}}</p>
+              <p class="landing-description">{{model.connection}}</p>
+            </div>
 
-    <div class="weltgeist-model-stage photo-frame model-frame">
+            <div class="weltgeist-model-stage photo-frame model-frame">
 
-      <model-viewer
-        class="weltgeist-model"
-        src="/models/weltgeist.glb"
-        alt="{{model.alt}}"
-        aria-describedby="model-instructions"
-        camera-controls
-        interaction-prompt="none"
-        camera-orbit="-12deg 54deg 100%"
-        environment-image="/models/environments/forest.hdr"
-        tone-mapping="agx"
-        exposure="1"
-        shadow-intensity="0.35"
-        shadow-softness="0.85"
-      ></model-viewer>
-      <img class="model-fallback" src="/images/weltgeist/SOL_0024.webp"
-        alt="{{purchase.overviewAlt}}" loading="lazy" hidden>
+              <model-viewer
+                class="weltgeist-model"
+                src="/models/weltgeist.glb"
+                alt="{{model.alt}}"
+                aria-describedby="model-instructions"
+                camera-controls
+                interaction-prompt="none"
+                camera-orbit="-12deg 54deg 100%"
+                environment-image="/models/environments/forest.hdr"
+                tone-mapping="agx"
+                exposure="1"
+                shadow-intensity="0.35"
+                shadow-softness="0.85"
+              ></model-viewer>
+              <img class="model-fallback" src="/images/weltgeist/SOL_0024.webp"
+                alt="{{purchase.overviewAlt}}" loading="lazy" hidden>
 
-    </div>
+            </div>
 
-    <div class="model-views" role="group" aria-labelledby="model-heading">
-      <button type="button" data-view="perspective" aria-pressed="false" disabled>{{model.perspective}}</button>
-      <button type="button" data-view="controls" aria-pressed="false" disabled>{{model.controls}}</button>
-      <button type="button" data-view="connections" aria-pressed="false" disabled>{{model.connections}}</button>
-      <button type="button" data-view="reset" disabled>{{model.reset}}</button>
-    </div>
+            <div class="model-views" role="group" aria-labelledby="model-heading">
+              <button type="button" data-view="perspective" aria-pressed="false" disabled>{{model.perspective}}</button>
+              <button type="button" data-view="controls" aria-pressed="false" disabled>{{model.controls}}</button>
+              <button type="button" data-view="connections" aria-pressed="false" disabled>{{model.connections}}</button>
+              <button type="button" data-view="reset" disabled>{{model.reset}}</button>
+            </div>
 
-    <p id="model-load-status" role="status" hidden>The 3D model is unavailable. <a href="#pedal">View the product photo</a>.</p>
+            <p id="model-load-status" role="status" hidden>3D unavailable. <a href="#pedal">View product photo</a>.</p>
 
-    <p id="model-instructions" class="weltgeist-model-instructions">
-      <span class="model-instructions-pointer">{{model.pointerInstructions}}</span>
-      <span class="model-instructions-touch">{{model.touchInstructions}}</span>
-    </p>
+            <p id="model-instructions" class="weltgeist-model-instructions">
+              <span class="model-instructions-pointer">{{model.pointerInstructions}}</span>
+              <span class="model-instructions-touch">{{model.touchInstructions}}</span>
+            </p>
+          </div>
 
-  </div>
-</section>
-
-    <section id="features" class="content-section particle-section" aria-labelledby="features-heading">
-      <div id="features-particles" class="section-particles" aria-hidden="true"></div>
-
-      <div class="section-content content-container">
-        <div class="photo-frame">
-          <img
-            src="/images/weltgeist/SOL_0019.webp"
-            alt="{{features.photoAlt}}"
-            width="1800"
-            height="1198"
-            loading="lazy"
-            decoding="async"
-          >
         </div>
+      </section>
+    </div>
 
+    <section id="controls" class="controls-section shop-section" aria-labelledby="features-heading">
+      <div class="section-content">
+        <img class="controls-photo" src="/images/weltgeist/SOL_0011.webp"
+          alt="{{features.photoAlt}}" width="1800" height="2705" loading="lazy" decoding="async">
         <div class="features-copy">
           <h2 id="features-heading" class="section-heading">
             {{features.heading}}
@@ -317,27 +323,19 @@
       </div>
     </section>
 
+    <div id="simulation" class="instrument-chapter simulation-chapter shop-section particle-section">
+      <div id="simulation-particles" class="section-particles" aria-hidden="true"></div>
+      <canvas class="dynamics-transition content-container" aria-hidden="true"></canvas>
+      <section class="content-section" aria-labelledby="simulation-heading">
+        <h2 id="simulation-heading" class="section-heading content-container">
+          {{simulation.heading}}
+        </h2>
 
-<section
-  id="simulation"
-  class="content-section particle-section"
-  aria-labelledby="simulation-heading"
->
-  <div
-    id="simulation-particles"
-    class="section-particles"
-    aria-hidden="true"
-  ></div>
-
-  <h2 id="simulation-heading" class="section-heading content-container">
-    {{simulation.heading}}
-  </h2>
-
-  <p class="landing-description content-container">
-    {{simulation.description.before}}
-    <span class="simulation-description-accent">{{simulation.description.accent}}</span>{{simulation.description.after}}
-  </p>
-</section>
+        <p class="landing-description content-container">
+          {{simulation.description.before}}
+          <span class="simulation-description-accent">{{simulation.description.accent}}</span>{{simulation.description.after}}
+        </p>
+      </section>
 
 
     <section id="pedal-simulation" class="app content-container"
@@ -585,15 +583,15 @@
       </section>
     </section>
 
-    <section id="specifications" class="content-section particle-section" aria-labelledby="specifications-heading">
-      <div id="specifications-particles" class="section-particles" aria-hidden="true"></div>
+    </div>
+
+    <section id="specifications" class="content-section shop-section section-small" aria-labelledby="specifications-heading">
 
       <div class="section-content content-container">
-        <div>
-          <h2 id="specifications-heading" class="section-heading">
-            {{product.specifications.heading}}
-          </h2>
+        <h2 id="specifications-heading" class="section-heading">{{technical.heading}}</h2>
 
+        <details>
+          <summary>{{product.specifications.heading}}</summary>
           <dl class="feature-list">
 
             <div class="feature-row">
@@ -687,114 +685,38 @@
             </div>
 
           </dl>
-        </div>
+        </details>
 
-        <div>
-          <h2 id="compatibility" class="section-heading">
-            {{product.specifications.compatibility.heading}}
-          </h2>
+        <details>
+          <summary id="compatibility">{{product.specifications.compatibility.heading}}</summary>
 
+          <p class="landing-description">{{why.principle}}</p>
           <p class="landing-description">{{product.specifications.compatibility.description}}</p>
           <p class="landing-description">{{product.specifications.compatibility.resistance}}</p>
           <p class="landing-description">{{product.specifications.compatibility.output}}</p>
+          <a class="controls-simulation-link" href="/weltgeist-manual.html">{{technical.manual}}</a>
+          <p class="landing-description">{{technical.manualDescription}}</p>
+        </details>
+
+        <details>
+          <summary>{{technical.included}}</summary>
+          <ul class="landing-description">
+            <li>{{technical.pedal}}</li>
+            <li>{{technical.cables}}</li>
+          </ul>
+        </details>
+
+        <div class="technical-links">
+          <a class="controls-simulation-link" href="/weltgeist-manual.html">{{technical.manual}}</a>
         </div>
       </div>
     </section>
 
-    <section id="pedal" class="pedal-showcase" aria-labelledby="pedal-heading">
-      <div class="pedal-showcase-content content-container">
-        <figure class="pedal-showcase-figure">
-          <div class="photo-frame photo-frame--gallery">
-            <img
-              class="pedal-showcase-image"
-              src="/images/weltgeist/SOL_0024.webp"
-              alt="{{purchase.overviewAlt}}"
-              width="1800"
-              height="1198"
-              decoding="async"
-              loading="lazy"
-            >
-          </div>
-          <div class="pedal-thumbnails">
-            <button type="button" aria-pressed="true">
-              <img src="/images/weltgeist/SOL_0024.webp" alt="{{purchase.overviewAlt}}" loading="lazy">
-            </button>
-            <button type="button" aria-pressed="false">
-              <img src="/images/weltgeist/SOL_0021.webp" alt="{{purchase.detailAlt}}" loading="lazy">
-            </button>
-          </div>
-        </figure>
-
-        <div class="pedal-purchase">
-          <p class="eyebrow">
-            Late Roman Audio
-          </p>
-
-          <h2 id="pedal-heading">{{product.name}}</h2>
-          <p class="pedal-purchase-tagline">{{product.tagline}}</p>
-
-          <div class="pedal-price-row">
-            <p class="pedal-purchase-price">{{product.displayPrice}}</p>
-            <p class="pedal-purchase-status">{{product.availability.label}}</p>
-          </div>
-
-          <div class="pedal-purchase-controls">
-            <div class="quantity-control">
-              <label for="weltgeist-quantity">
-                {{purchase.quantity}}
-              </label>
-
-              <div class="quantity-stepper">
-                <button type="button" class="quantity-adjust" data-quantity-step="-1" aria-label="Decrease quantity" disabled>−</button>
-                <input id="weltgeist-quantity" class="quantity-input" type="number" min="{{product.quantity.min}}" max="{{product.quantity.max}}" step="1" value="{{product.quantity.min}}"
-                  inputmode="numeric">
-                <button type="button" class="quantity-adjust" data-quantity-step="1" aria-label="Increase quantity">+</button>
-              </div>
-            </div>
-
-            <button id="weltgeist-add-to-cart" class="snipcart-add-item pedal-add-to-cart" type="button"
-              data-item-id="weltgeist" data-item-name="{{product.name}}" data-item-price="{{product.price}}" data-item-url="{{links.home}}"
-              data-item-taxable="false" data-item-image="{{product.image}}"
-              data-item-description="{{purchase.description}}"
-              data-item-min-quantity="{{product.quantity.min}}" data-item-max-quantity="{{product.quantity.max}}" data-item-quantity="{{product.quantity.min}}">
-              {{purchase.addToCart}}
-            </button>
-          </div>
-          <div class="pedal-purchase-includes">
-            <svg
-              class="pedal-purchase-includes-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/>
-              <path d="M17 21v-2"/>
-              <path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/>
-              <path d="M21 21v-2"/>
-              <path d="M3 5V3"/>
-              <path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/>
-              <path d="M7 5V3"/>
-            </svg>
-
-              <div class="pedal-purchase-includes-text">
-                <span class="pedal-purchase-includes-title">
-                  {{purchase.cablesIncluded}}
-                </span>
-                <span class="pedal-purchase-includes-description">
-                  {{purchase.cablesDescription}}
-                </span>
-              </div>
-            </div>
-          <p class="pedal-origin">{{product.origin}}</p>
-        </div>
-      </div>
-    </section>
-
+    <div class="final-buy shop-section">
+      <p class="pedal-purchase-price">{{product.displayPrice}}</p>
+      <p class="pedal-purchase-status">{{product.availability.label}}</p>
+      {{product.finalAction}}
+    </div>
   </main>
 
   <div class="panorama-window">
@@ -810,6 +732,14 @@
   </div>
 
 {{siteFooter}}
+
+  <div class="mobile-purchase" role="group" aria-labelledby="sticky-product">
+    <div>
+      <strong id="sticky-product">{{product.name}}</strong>
+      <span>{{product.displayPrice}}</span>
+    </div>
+    {{product.stickyAction}}
+  </div>
 
   <script type="module" src="/src/main.js"></script>
 </body>

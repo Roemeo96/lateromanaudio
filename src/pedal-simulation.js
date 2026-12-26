@@ -226,6 +226,7 @@ export function createPedalSimulation({ onOutput } = {}) {
     inputLevelValue.textContent =
       state.input.toFixed(2);
     document.querySelector('#input-level-live').textContent = inputLevelValue.textContent;
+    window.updateDynamicsTransition?.(state.input);
 
     currentInputValue.textContent =
       state.input.toFixed(2);

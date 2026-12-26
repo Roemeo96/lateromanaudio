@@ -529,16 +529,33 @@ input[type="range"]:focus-visible::-moz-range-thumb {
     );
 }
 
-#simulation {
-  padding-top: var(--interactive-section-space);
-  margin-block: 0;
+.dynamics-transition {
+  --content-max: var(--reading-width);
+  display: block;
+  height: var(--signal-height);
+  margin-bottom: clamp(56px, 9svh, 88px);
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.simulation-chapter {
+  align-content: start;
+  padding-block: 36px;
+  row-gap: var(--space-32);
+}
+
+.simulation-chapter > section {
+  position: relative;
+}
+
+.simulation-chapter .content-section > p {
+  margin-top: var(--space-16);
 }
 
 #pedal-simulation {
   margin-block: 0;
   --panel-padding: clamp(0.75rem, 1.5vw, 1.5rem);
-  /* The last panel already contributes its bottom padding to the gap. */
-  padding-block: 2rem calc(var(--interactive-section-space) - var(--panel-padding));
 }
 
 .pedal-panel,
@@ -564,7 +581,7 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 
 .knob {
   position: relative;
-  width: clamp(3.5rem, 5vw, 4.25rem);
+  width: clamp(3.25rem, 5vw - .25rem, 4rem);
   aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid rgb(var(--text-rgb) / 40%);
@@ -599,7 +616,8 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 
 .invert-control {
   grid-column: 1 / -1;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto auto;
+  justify-content: center;
   border-top: 1px solid var(--border);
   padding-top: 1rem;
 }

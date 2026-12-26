@@ -117,3 +117,31 @@ test("only production files are shipped and compiled CSS assets exist", async ()
     }
   }
 });
+
+test("shop actions reflect availability and published demos", () => {
+  const html = htmlByPath.get("/");
+  const videos = english.demo.videos.filter(video => video.src);
+  const available = product.availability.available;
+  assert.doesNotMatch(html, /class="hero-actions"|hero-benefit/);
+  assert.equal(/id="weltgeist-add-to-cart"[^>]*\bdisabled/.test(html), !available);
+  assert.equal(/class="pedal-purchase-controls"[^>]*\bhidden/.test(html), !available);
+  const sticky = [...html.matchAll(/<(button|a) [^>]*class="sticky-purchase"[^>]*>/g)];
+  assert.equal(sticky.length, 2);
+  for (const [tag, type] of sticky) {
+    assert.equal(type, available ? "button" : "a");
+    if (!available) assert.equal(attributes(tag).href, "#pedal");
+  }
+  assert(html.includes('class="demo-carousel"'));
+  const count = english.demo.videos.length;
+  for (const name of ["demo-slide", "demo-card-content", "demo-thumbnail"]) {
+    assert.equal(html.split('class="' + name + '"').length - 1, count);
+  }
+  assert.equal(html.split('class="demo-media-placeholder"').length - 1, 2 * (count - videos.length));
+  assert.equal((html.match(/<video\b/g) ?? []).length, videos.length);
+  for (const [tag] of html.matchAll(/<video\b[^>]*>/g)) {
+    assert.doesNotMatch(tag, /\bautoplay\b/);
+    assert.equal(attributes(tag).preload, "none");
+    assert(attributes(tag).poster);
+  }
+});
+

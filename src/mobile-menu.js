@@ -52,16 +52,23 @@ export function initializeMobileMenu() {
 
   setMenuOpen(false);
 
-  const sections = [...navigation.querySelectorAll('a[href^="#"]')]
+  const sections = [...navigation.querySelectorAll('a[href^="#"]:not(.sticky-purchase)')]
     .map(link => ({ link, target: document.getElementById(link.hash.slice(1)) }))
     .filter(({ target }) => target);
+  const purchase = document.getElementById('pedal');
   let current;
 
   function updateCurrentSection() {
+    if (purchase) {
+      document.body.classList.toggle('past-purchase', purchase.getBoundingClientRect().bottom <= 0);
+    }
     // Match the native anchor offset, including the taller mobile header.
     const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 2;
-    const section = sections.findLast(({ target }) => target.getBoundingClientRect().top <= offset);
-    // The divider, 3D viewer and footer have no corresponding navigation link.
+    // On tall screens the last section cannot reach the header offset.
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const section = atEnd ? sections.at(-1)
+      : sections.findLast(({ target }) => target.getBoundingClientRect().top <= offset);
+    // The photo divider has no corresponding navigation link.
     const bounded = section?.target.id === 'demos' || section?.target.id === 'pedal';
     const next = bounded && section.target.getBoundingClientRect().bottom <= offset
       ? undefined
@@ -74,6 +81,7 @@ export function initializeMobileMenu() {
 
   window.addEventListener('scroll', updateCurrentSection, { passive: true });
   window.addEventListener('resize', updateCurrentSection);
+  if (purchase) new ResizeObserver(updateCurrentSection).observe(document.body);
   updateCurrentSection();
 
   toggle.addEventListener(

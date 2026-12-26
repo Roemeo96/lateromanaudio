@@ -145,7 +145,6 @@ export async function initializeSectionParticles() {
   const wobbleFactors = new WeakMap();
   let currentOutput = 0;
 
-  // Keep the existing preload distance and resume with the latest output.
   function syncContainer(element) {
     const container = containers.get(element);
     if (!container) return;
@@ -173,7 +172,7 @@ export async function initializeSectionParticles() {
         syncContainer(target);
       }
     }
-  }, { rootMargin: "120px" });
+  });
 
   function updateMotion() {
     observer.disconnect();

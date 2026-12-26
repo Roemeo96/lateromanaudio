@@ -58,7 +58,8 @@ export function initializeCheckout() {
 
       pendingShopInteraction = null;
 
-      element.click();
+      // Let Snipcart finish registering its click handlers after snipcart.ready.
+      window.setTimeout(() => element.click(), 0);
     },
   );
 

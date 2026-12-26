@@ -1,4 +1,4 @@
-/* Columns and lettering finish at 1200ms. Only the overlay moves. */
+/* Columns and lettering finish at 1200ms. */
 @keyframes build-columns {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
@@ -7,14 +7,6 @@
 @keyframes vertical-mask {
   from { clip-path: inset(100% 0 0); }
   to { clip-path: inset(0); }
-}
-
-@keyframes lift-shutter {
-  to { transform: scaleY(0); }
-}
-
-@keyframes reveal-caption {
-  from { opacity: 0; }
 }
 
 @keyframes open-mask {
@@ -38,39 +30,6 @@
   .logo-intro .text-logo > div:nth-child(2) { animation-delay: 840ms; }
   .logo-intro .text-logo > div:nth-child(3) { animation-delay: 920ms; }
 
-  .logo-intro .hero-window {
-    position: relative;
-  }
-
-  .hero-transition {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    pointer-events: none;
-  }
-
-  .hero-transition > span {
-    flex: 1;
-    background: var(--background);
-    transform-origin: top;
-    animation: lift-shutter 700ms cubic-bezier(.65,0,.2,1) 1200ms both;
-  }
-
-  .hero-transition > :nth-child(2) { animation-delay: 1280ms; }
-  .hero-transition > :nth-child(3) { animation-delay: 1360ms; }
-
-  .logo-intro .landing-intro > p {
-    animation: reveal-caption 700ms ease-in-out 1200ms backwards;
-  }
-
-  /* Keep the mask on the frame and the scroll transform on the inner plane. */
-  #why-weltgeist .image-reveal { --mask-start: inset(0 0 0 100%); }
-  #features .image-reveal { --mask-start: inset(0 100% 0 0); }
-
-  .image-reveal {
-    animation: open-mask 700ms cubic-bezier(.45,0,.18,1) backwards;
-  }
-
   .draw-corners::before { --mask-start: inset(0 100% 100% 0); }
   .draw-corners::after { --mask-start: inset(100% 0 0 100%); }
 
@@ -87,11 +46,6 @@
 
 .photo-plane {
   position: relative;
-}
-
-.photo-frame .photo-plane {
-  position: absolute;
-  inset: var(--bleed, 0px) 0;
 }
 
 .photo-in-view .photo-plane {
