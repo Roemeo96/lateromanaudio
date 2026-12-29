@@ -1,3 +1,11 @@
+    <button type="button" class="particle-toggle" aria-label="Pause particles"
+      aria-pressed="false" title="Pause particles" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 4v16M16 4v16"/>
+        <path d="M6 4l13 8-13 8z"/>
+      </svg>
+    </button>
     <button
         class="site-header-menu-toggle"
         type="button"
@@ -26,7 +34,7 @@
       <a href="#features">{{nav.features}}</a>
       <a href="#simulation">{{nav.simulation}}</a>
       <a href="#specifications">{{nav.specifications}}</a>
-      <button class="snipcart-checkout site-header-cart" type="button" aria-label="{{header.cartAriaLabel}}">
+      <button class="site-header-cart" type="button" aria-label="{{header.cartAriaLabel}}">
         <svg class="site-header-cart-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H7" fill="none" stroke="currentColor"
             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
@@ -39,7 +47,6 @@
         <span>
           {{header.cart}}
         </span>
-
-        <span class="site-header-cart-count snipcart-items-count"></span>
+        <span class="site-header-cart-count" aria-hidden="true"></span>
       </button>
     </nav>

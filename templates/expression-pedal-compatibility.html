@@ -1,0 +1,42 @@
+      <p class="lead">To check expression pedal compatibility, start with the device you want to control. Find the input type, plug wiring and potentiometer requirements in its manual. Two pedals can accept the same TRS plug and expect different circuits.</p>
+      <p>If you’re unsure which jack to use, trace the <a href="/what-is-an-expression-pedal.html">audio and control paths</a> first.</p>
+
+      <h2>Check the input mode</h2>
+      <p>An EXP input may expect a passive pedal. A shared EXP/FS jack may need to be switched from footswitch mode to expression mode. A volume pedal’s audio output and a footswitch contact serve different purposes. Check the manual for the exact model and revision before plugging anything in.</p>
+
+      <h2>TRS wiring and the wiper</h2>
+      <p>TRS stands for tip, ring and sleeve, the three contacts on the plug. In a common three-wire arrangement, two contacts connect to the ends of the potentiometer track. The third connects to the moving contact, or wiper.</p>
+      <table>
+        <caption>Two passive expression wiring examples</caption>
+        <thead><tr><th scope="col">Contact</th><th scope="col">Tip wiper</th><th scope="col">Ring wiper</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tip</th><td>Wiper</td><td>High end</td></tr>
+          <tr><th scope="row">Ring</th><td>High end</td><td>Wiper</td></tr>
+          <tr><th scope="row">Sleeve</th><td>Low end</td><td>Low end</td></tr>
+        </tbody>
+      </table>
+      <p>The <a href="https://www.ehx.com/wp-content/uploads/2023/03/ehx-expression.pdf">Electro-Harmonix Single Expression instructions (PDF)</a> document both arrangements. These are examples, not a pinout for Weltgeist. A TS plug has only two contacts. Use the cable specified for the particular input.</p>
+      <p>A switch labelled <em>polarity</em> may swap tip and ring. Reversing the assigned parameter range in a menu changes which sound corresponds to heel or toe. Check the wiring before choosing which way the effect should respond.</p>
+
+      <h2>Why the resistance value matters</h2>
+      <p>A conventional 10 kΩ potentiometer has about 10 kΩ between the ends of its track throughout the sweep. The wiper divides that track into two parts. At the electrical midpoint of an ideal linear pot, each part measures 5 kΩ. The total is still 10 kΩ.</p>
+      <p>In an ideal unloaded voltage divider, the ratio between the two resistances sets the output voltage. In a real input, the total resistance affects how much current the reference must supply, and the sensing circuit can load the divider. The taper describes how that ratio changes with travel. A different taper can concentrate most of the audible movement at one end.</p>
+      <p>For example, the EHX instructions above specify a 10 kΩ pedal. <a href="https://www.strymon.net/faq/what-expression-pedal-can-i-use/">Strymon’s expression pedal guidance</a> recommends at least 25 kΩ for the equipment it covers. One figure describes a controller and the other an input recommendation. Neither establishes that a particular pairing has been tested.</p>
+
+      <h2>Expression versus control voltage</h2>
+      <p>A passive expression pedal typically divides a voltage supplied by the receiving device. A control voltage (CV) source supplies a voltage of its own. Some inputs accept both under specific conditions. <a href="https://www.redpandalab.com/blog/control-voltage-cv-with-red-panda-pedals/">Red Panda’s CV wiring notes</a> illustrate why the permitted voltage range and the treatment of the ring contact matter.</p>
+      <p>Do not connect a voltage source to an EXP jack unless the manufacturer explicitly supports it. Confirm the voltage limits, polarity, cable and input mode. A plug adapter alone cannot establish electrical compatibility.</p>
+
+      <h2>Before rehearsal</h2>
+      <ol>
+        <li><strong>Identify the input.</strong> Look up the jack, its operating mode and the required cable. If the manual only names a recommended pedal, ask the manufacturer for the electrical requirements.</li>
+        <li><strong>Compare both ends.</strong> Match wiper contact, track connections, resistance range and taper. If a requirement is missing, resolve it before connecting.</li>
+        <li><strong>Set one assignment.</strong> Once compatibility is established, follow the device’s connection instructions. Choose an obvious parameter such as tremolo rate and set distinct slow and fast endpoints.</li>
+        <li><strong>Calibrate if supported.</strong> Follow the receiver’s procedure for learning the extremes. Some devices ask for heel and toe positions. See <a href="https://kb.line6.com/pod-hd500x-hd500-pedal-calibration">this Line 6 example for a built-in pedal</a>. Calibration cannot correct an unsuitable circuit.</li>
+        <li><strong>Check the middle.</strong> Move slowly through the range in both directions. If nothing changes, recheck the jack mode and assignment. If it jumps or hits the limit early, revisit wiring, taper, resistance and calibration before adjusting the musical range.</li>
+      </ol>
+
+      <h2 id="weltgeist">Using Weltgeist with an EXP input</h2>
+      <p>Late Roman Audio’s <a href="/#pedal">Weltgeist</a> provides two TRS expression outputs. Each emulates a potentiometer. Neither a constant end-to-end resistance over the sweep nor a perfectly linear response is guaranteed. {{product.specifications.compatibility.resistance}} The outputs are not true CV sources.</p>
+      <p>Check each receiving effect separately. If its manual requires a fixed potentiometer value, do not assume Weltgeist meets that requirement. If calibration requires holding exact heel and toe positions, ask how the receiver handles a dynamics-controlled source. The Invert switches reverse the emulated wiring independently. They do not establish compatibility.</p>
+      <p>See the <a href="/weltgeist-manual.html#routing">Weltgeist connection instructions</a> and <a href="/#compatibility">manufacturer’s compatibility notice</a>. No specific pairing with Weltgeist is certified or reported as tested here.</p>

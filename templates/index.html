@@ -28,16 +28,14 @@
   <main id="main-content" tabindex="-1">
 
     <section class="landing-hero">
-      <h1 class="visually-hidden">
-        {{hero.heading}}
-      </h1>
-
       <div class="landing-composition">
         <div class="landing-intro">
 {{stackedLogo}}
           <p class="landing-eyebrow">{{hero.presents}}</p>
-          <p class="landing-product-name">{{product.name}}</p>
-          <p class="landing-subtitle">{{hero.subtitle}}</p>
+          <h1 class="landing-title">
+            <span class="landing-product-name">{{product.name}}</span>
+            <span class="landing-subtitle">{{hero.subtitle}}</span>
+          </h1>
         </div>
 
         <div class="hero-window">
@@ -54,7 +52,7 @@
         </div>
       </div>
 
-      <div id="introduction" class="landing-details particle-section shop-section section-small">
+      <div id="introduction" tabindex="-1" class="landing-details particle-section shop-section section-small">
         <div id="hero-particles" class="section-particles" aria-hidden="true"></div>
 
         <div class="landing-slogan content-container">
@@ -75,14 +73,14 @@
       </div>
     </section>
 
-    <section id="pedal" class="pedal-showcase shop-section section-medium" aria-labelledby="pedal-heading">
+    <section id="pedal" tabindex="-1" class="pedal-showcase shop-section section-medium" aria-labelledby="pedal-heading">
       <div class="pedal-showcase-content content-container">
         <figure class="pedal-showcase-figure">
           <div class="photo-frame photo-frame--gallery">
             <button type="button" class="pedal-main-image-button" aria-haspopup="dialog" aria-label="Enlarge {{product.name}} photo">
               <img
                 class="pedal-showcase-image"
-                src="/images/weltgeist/SOL_0024.webp"
+                src="{{product.photos.overview}}"
                 alt="{{purchase.overviewAlt}}"
                 width="1800"
                 height="1198"
@@ -92,6 +90,7 @@
             </button>
           </div>
           <dialog class="pedal-lightbox" aria-label="{{product.name}} photos">
+            <span class="visually-hidden" role="status"></span>
             <button type="button" class="lightbox-close" aria-label="Close gallery">&#215;</button>
             <button type="button" class="lightbox-previous" aria-label="Previous photo">&#8249;</button>
             <img class="lightbox-image" alt="">
@@ -99,17 +98,17 @@
           </dialog>
           <div class="pedal-thumbnails">
             <button type="button" aria-pressed="true">
-              <img src="/images/weltgeist/SOL_0024.webp" alt="{{purchase.overviewAlt}}" loading="lazy">
+              <img src="{{product.photos.overview}}" alt="{{purchase.overviewAlt}}" loading="lazy">
             </button>
             <button type="button" aria-pressed="false">
-              <img src="/images/weltgeist/SOL_0021.webp" alt="{{purchase.detailAlt}}" loading="lazy">
+              <img src="{{product.photos.detail}}" alt="{{purchase.detailAlt}}" loading="lazy">
             </button>
           </div>
         </figure>
 
         <div class="pedal-purchase">
           <p class="eyebrow">
-            Late Roman Audio
+            {{product.manufacturer}}
           </p>
 
           <h2 id="pedal-heading">{{product.name}}</h2>
@@ -120,7 +119,7 @@
             <p class="pedal-purchase-status">{{product.availability.label}}</p>
           </div>
 
-          <div class="pedal-purchase-controls" {{product.controlsHidden}}>
+          <div class="pedal-purchase-controls" hidden>
             <div class="quantity-control">
               <label for="weltgeist-quantity">
                 {{purchase.quantity}}
@@ -134,11 +133,7 @@
               </div>
             </div>
 
-            <button id="weltgeist-add-to-cart" {{product.purchaseDisabled}} class="snipcart-add-item pedal-add-to-cart" type="button"
-              data-item-id="weltgeist" data-item-name="{{product.name}}" data-item-price="{{product.price}}" data-item-url="{{links.home}}"
-              data-item-taxable="false" data-item-image="{{product.image}}"
-              data-item-description="{{purchase.description}}"
-              data-item-min-quantity="{{product.quantity.min}}" data-item-max-quantity="{{product.quantity.max}}" data-item-quantity="{{product.quantity.min}}">
+            <button id="weltgeist-add-to-cart" disabled class="pedal-add-to-cart" type="button">
               {{purchase.addToCart}}
             </button>
           </div>
@@ -187,7 +182,7 @@
         <h2 id="why-weltgeist" class="section-heading">{{why.heading}}</h2>
         <p class="landing-description">{{why.intro}}</p>
 {{demoIntro}}
-        <div id="demos" role="region" aria-labelledby="demo-heading">
+        <div id="demos" tabindex="-1" role="region" aria-labelledby="demo-heading">
           <h2 id="demo-heading" class="section-heading">{{demo.heading}}</h2>
 {{demoContent}}
         </div>
@@ -198,7 +193,7 @@
       <img class="pedal-divider cinematic-dissolve" src="/images/weltgeist/SOL_0023-filler.webp"
       width="2400" height="418" alt="" loading="lazy" decoding="async">
 
-      <section id="features" class="weltgeist-model-section shop-section" aria-labelledby="model-heading">
+      <section id="features" tabindex="-1" class="weltgeist-model-section shop-section" aria-labelledby="model-heading">
 
         <div class="weltgeist-model-inner content-container">
           <div class="model-explorer">
@@ -225,7 +220,7 @@
                 shadow-intensity="0.35"
                 shadow-softness="0.85"
               ></model-viewer>
-              <img class="model-fallback" src="/images/weltgeist/SOL_0024.webp"
+              <img class="model-fallback" src="{{product.photos.overview}}"
                 alt="{{purchase.overviewAlt}}" loading="lazy" hidden>
 
             </div>
@@ -237,11 +232,12 @@
               <button type="button" data-view="reset" disabled>{{model.reset}}</button>
             </div>
 
-            <p id="model-load-status" role="status" hidden>3D unavailable. <a href="#pedal">View product photo</a>.</p>
+            <p id="model-load-status" role="status" hidden>The 3D view is unavailable. <a href="#pedal">View product photo</a>.</p>
 
             <p id="model-instructions" class="weltgeist-model-instructions">
               <span class="model-instructions-pointer">{{model.pointerInstructions}}</span>
               <span class="model-instructions-touch">{{model.touchInstructions}}</span>
+              Use arrow keys to rotate or choose a view above.
             </p>
           </div>
 
@@ -249,9 +245,9 @@
       </section>
     </div>
 
-    <section id="controls" class="controls-section shop-section" aria-labelledby="features-heading">
+    <section id="controls" tabindex="-1" class="controls-section shop-section" aria-labelledby="features-heading">
       <div class="section-content">
-        <img class="controls-photo" src="/images/weltgeist/SOL_0011.webp"
+        <img class="controls-photo" src="{{product.photos.controls}}"
           alt="{{features.photoAlt}}" width="1800" height="2705" loading="lazy" decoding="async">
         <div class="features-copy">
           <h2 id="features-heading" class="section-heading">
@@ -315,7 +311,6 @@
             </div>
           </dl>
 
-          <p class="landing-description">{{features.simulationHint}}</p>
           <a class="controls-simulation-link" href="#simulation">
             {{features.simulationLink}} <span aria-hidden="true">↓</span>
           </a>
@@ -323,7 +318,7 @@
       </div>
     </section>
 
-    <div id="simulation" class="instrument-chapter simulation-chapter shop-section particle-section">
+    <div id="simulation" tabindex="-1" class="instrument-chapter simulation-chapter shop-section particle-section">
       <div id="simulation-particles" class="section-particles" aria-hidden="true"></div>
       <canvas class="dynamics-transition content-container" aria-hidden="true"></canvas>
       <section class="content-section" aria-labelledby="simulation-heading">
@@ -338,7 +333,7 @@
       </section>
 
 
-    <section id="pedal-simulation" class="app content-container"
+    <section id="pedal-simulation" tabindex="-1" class="app content-container"
       aria-labelledby="simulation-panel-heading">
       <h2 id="simulation-panel-heading" class="visually-hidden">
         {{simulation.panelHeading}}
@@ -426,12 +421,13 @@
                   {{simulation.input.level}}
                 </label>
 
-                <output id="input-level-value" for="input-level">
+                <output aria-hidden="true" id="input-level-value" for="input-level">
                   0
                 </output>
               </div>
 
-              <input id="input-level" type="range" min="0" max="1" step="0.01" value="0">
+              <span hidden id="signal-help">Input ranges from 0 to 1. The pedal follows its envelope from heel down (0) to toe down (5). Base sets the starting position. Sensitivity sets how far the pedal moves. Rise and Fall set how fast it moves. Invert reverses direction. Read Input and Output after the controls for current levels.</span>
+              <input aria-describedby="signal-help" id="input-level" type="range" min="0" max="1" step="0.01" value="0">
               <output class="control-live-value" id="input-level-live" aria-hidden="true">0.00</output>
             </div>
 
@@ -439,13 +435,14 @@
 
 
 
+        <p class="knob-help" data-no-pulse>Drag up or down, or tap the top or bottom half of a knob. Use the arrow keys for fine adjustments.</p>
         <div class="simulation-controls-group">
           <div class="knob-control" data-no-pulse>
             <label for="base">{{product.controls.base}}</label>
             <div class="knob">
               <input id="base" type="range" min="0" max="5" step="0.05" value="0">
             </div>
-            <output id="base-value" for="base">0.0</output>
+            <output aria-hidden="true" id="base-value" for="base">0.0</output>
           </div>
 
           <div class="knob-control" data-no-pulse>
@@ -453,7 +450,7 @@
             <div class="knob">
               <input id="sensitivity" type="range" min="0.5" max="10" step="0.1" value="7.5">
             </div>
-            <output id="sensitivity-value" for="sensitivity">7.4</output>
+            <output aria-hidden="true" id="sensitivity-value" for="sensitivity">7.4</output>
           </div>
 
           <div class="knob-control" data-no-pulse>
@@ -461,7 +458,7 @@
             <div class="knob">
               <input id="attack" type="range" min="0" max="{{product.timing.riseMaxMs}}" step="10" value="520">
             </div>
-            <output id="attack-value" for="attack">2.6</output>
+            <output aria-hidden="true" id="attack-value" for="attack">2.6</output>
           </div>
 
           <div class="knob-control" data-no-pulse>
@@ -469,7 +466,7 @@
             <div class="knob">
               <input id="release" type="range" min="10" max="{{product.timing.fallMaxMs}}" step="10" value="3080">
             </div>
-            <output id="release-value" for="release">7.7</output>
+            <output aria-hidden="true" id="release-value" for="release">7.7</output>
           </div>
 
         <div class="control control--horizontal invert-control">
@@ -579,7 +576,7 @@
 
     </div>
 
-    <section id="specifications" class="content-section shop-section section-small" aria-labelledby="specifications-heading">
+    <section id="specifications" tabindex="-1" class="content-section shop-section section-small" aria-labelledby="specifications-heading">
 
       <div class="section-content content-container">
         <h2 id="specifications-heading" class="section-heading">{{technical.heading}}</h2>
@@ -702,6 +699,8 @@
 
         <div class="technical-links">
           <a class="controls-simulation-link" href="/weltgeist-manual.html">{{technical.manual}}</a>
+          <a class="controls-simulation-link" href="/what-is-an-expression-pedal.html">How expression pedals work</a>
+          <a class="controls-simulation-link" href="/expression-pedal-compatibility.html">Expression pedal compatibility</a>
         </div>
       </div>
     </section>

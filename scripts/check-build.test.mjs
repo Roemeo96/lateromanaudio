@@ -1,7 +1,9 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { pages } from "./pages.mjs";
+import { pages, guides } from "./pages.mjs";
+import { assertPresentation, escapeHTML, jsonLD, localPath, render } from "./presentation.mjs";
+import { productSchema } from "./product-schema.mjs";
 import { product } from "../src/product.js";
 import english from "../src/i18n/en.js";
 import { processEnvelope, stepEnvelope } from "../src/envelope-follower.js";
@@ -98,7 +100,11 @@ const idsByPath = new Map([...htmlByPath].map(([path, html]) => [
 ]));
 
 async function checkLocalReference(ref, path) {
+  assert(ref.trim() && ref !== "#", path + ": empty reference");
   const url = new URL(ref.replaceAll("&amp;", "&"), origin + path);
+  if ([new URL(origin).hostname, "www." + new URL(origin).hostname].includes(url.hostname)) {
+    assert.equal(url.origin, origin, ref);
+  }
   if (url.origin !== origin) return;
 
   if (htmlByPath.has(url.pathname)) {
@@ -113,6 +119,7 @@ async function checkLocalReference(ref, path) {
 }
 
 test("all published pages have consistent metadata and valid local references", async () => {
+  assert.equal(origin, "https://lateromanaudio.de");
   const titleSet = new Set();
   const descriptionSet = new Set();
   const sitemap = await readFile(new URL("sitemap.xml", dist), "utf8");
@@ -128,6 +135,9 @@ test("all published pages have consistent metadata and valid local references", 
 
     const meta = [...html.matchAll(/<meta\b[^>]+>/gi)].map(([tag]) => attributes(tag));
     const links = [...html.matchAll(/<link\b[^>]+>/gi)].map(([tag]) => attributes(tag));
+    assert.equal(links.filter(tag => tag.rel === "canonical").length, 1, path);
+    assert.equal(meta.filter(tag => tag.name === "description").length, 1, path);
+    assert.equal([...html.matchAll(/<title>/g)].length, 1, path);
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1].trim();
     const description = meta.find(tag => tag.name === "description")?.content;
     const canonical = links.find(tag => tag.rel === "canonical")?.href;
@@ -142,36 +152,126 @@ test("all published pages have consistent metadata and valid local references", 
     assert.equal(noindex, path === "/imprint.html" || path === "/privacy.html", path);
     assert.equal(sitemap.includes(`<loc>${canonical}</loc>`), !noindex, path);
 
+    const field = key => meta.find(tag => (tag.property ?? tag.name) === key)?.content;
+    assert.equal(field("og:url"), canonical);
+    for (const prefix of ["og:", "twitter:"]) {
+      assert.equal(field(prefix + "title"), title);
+      assert.equal(field(prefix + "description"), description);
+    }
     if (!noindex) {
-      assert.equal(meta.find(tag => tag.property === "og:url")?.content, canonical);
       const image = meta.find(tag => tag.property === "og:image")?.content;
       assert(image?.startsWith(origin + "/"), path);
+      assert.equal(field("twitter:image"), image);
+      assert(field("og:image:alt") && field("og:image:alt") === field("twitter:image:alt"));
       await checkLocalReference(image, path);
     }
 
-    for (const [, ref] of html.matchAll(/\s(?:href|src|data-item-url|data-item-image)="([^"]+)"/g)) {
+    for (const [, ref] of html.matchAll(/\s(?:href|src|poster|environment-image|data-item-url|data-item-image)="([^"]*)"/g)) {
       await checkLocalReference(ref, path);
     }
-    if (path !== "/") assert.doesNotMatch(html, /<script\b[^>]*\bsrc=/i);
+    if (path === "/weltgeist-manual.html") {
+      const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)];
+      assert.deepEqual(scripts.map(match => match[1]), ["/assets/manual-print.js"]);
+    } else if (path !== "/") assert.doesNotMatch(html, /<script\b[^>]*\bsrc=/i);
   }
 });
 
+function readProduct() {
+  const scripts = [...htmlByPath.get("/").matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 1);
+  return JSON.parse(scripts[0][1]);
+}
+
 test("checkout attributes and structured data agree with the product source", () => {
   const html = htmlByPath.get("/");
-  const offer = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const data = readProduct();
   const button = attributes(html.match(/<button[^>]*id="weltgeist-add-to-cart"[^>]*>/)[0]);
   const quantity = attributes(html.match(/<input[^>]*id="weltgeist-quantity"[^>]*>/)[0]);
-  assert.equal(offer.name, product.name);
-  assert.equal(offer.name, button["data-item-name"]);
-  assert.equal(offer.offers.price, product.price);
-  assert.equal(offer.offers.price, button["data-item-price"]);
-  assert.equal(offer.offers.priceCurrency, product.currency);
-  assert.equal(offer.offers.availability, product.availability.structuredData);
-  assert.equal(new URL(offer.image).pathname, button["data-item-image"]);
+  assert.equal(data.name, product.name);
+  assert.equal(data.url, origin + "/");
+  assert.equal(data["@id"], origin + "/#" + product.id);
+  assert(html.includes('<p class="pedal-purchase-status">' + product.availability.label + '</p>'));
+  if (product.availability.available) {
+    assert.equal(data.name, button["data-item-name"]);
+    assert.equal(product.price, button["data-item-price"]);
+    assert.equal(new URL(data.image[0]).pathname, button["data-item-image"]);
+    assert.equal(quantity.min, button["data-item-min-quantity"]);
+    assert.equal(quantity.max, button["data-item-max-quantity"]);
+    assert.equal(data.offers.price, button["data-item-price"]);
+    assert.equal(data.offers.priceCurrency, product.currency);
+    assert.equal(data.offers.availability, "https://schema.org/InStock");
+  } else {
+    assert(!("offers" in data));
+    assert.doesNotMatch(html, /data-item-|snipcart-add-item|snipcart-checkout/i);
+    assert.doesNotMatch(html, /schema\.org\/(?:PreOrder|InStock|OutOfStock)/);
+  }
   assert.equal(Number(quantity.min), product.quantity.min);
   assert.equal(Number(quantity.max), product.quantity.max);
-  assert.equal(quantity.min, button["data-item-min-quantity"]);
-  assert.equal(quantity.max, button["data-item-max-quantity"]);
+});
+
+test("announcements omit offers and the sales branch uses configured price and currency", () => {
+  const build = available => productSchema({ ...product, availability: { available } }, english.seo);
+  assert(!("offers" in build(false)));
+  const { offers } = build(true);
+  assert.equal(offers["@type"], "Offer");
+  assert.equal(offers.url, origin + "/#pedal");
+  assert.equal(offers.price, product.price);
+  assert.equal(offers.priceCurrency, product.currency);
+  assert.equal(offers.availability, "https://schema.org/InStock");
+});
+
+test("product identity, manufacturer, manual, images and specifications match the page", async () => {
+  const data = readProduct();
+  assert.equal(data["@context"], "https://schema.org");
+  assert.equal(data["@type"], "Product");
+  assert.equal(data.url, origin + "/");
+  assert.equal(data["@id"], origin + "/#weltgeist");
+  assert.equal(data.category, "Expression Pedal");
+  assert.equal(data.description, english.seo.description);
+  assert.equal(data.brand["@type"], "Brand");
+  assert.equal(data.manufacturer["@type"], "Organization");
+  assert.equal(data.brand.name, "Late Roman Audio");
+  assert.equal(data.manufacturer.name, data.brand.name);
+  assert.notEqual(data.brand["@id"], data.manufacturer["@id"]);
+  assert.equal(data.subjectOf.publisher["@id"], data.manufacturer["@id"]);
+  assert.equal(data.subjectOf.url, origin + "/weltgeist-manual.html");
+  await checkLocalReference(data.subjectOf["@id"], "/");
+  assert.deepEqual(data.image, [product.image,...Object.values(product.photos)].map(path => origin + path));
+  for (const image of data.image) await checkLocalReference(image, "/");
+  assert.equal(data.weight.unitCode, "GRM");
+  assert.equal(data.weight.value + " g", product.specifications.weight.value);
+  const specs = Object.values(product.specifications).filter(s => s.label && s !== product.specifications.weight);
+  assert.deepEqual(data.additionalProperty, specs.map(s => ({ "@type":"PropertyValue", name:s.label, value:s.value })));
+});
+
+test("guide metadata identifies the article, publisher and referenced product", () => {
+  for (const [slug, guide] of Object.entries(guides)) {
+    const path = "/" + slug + ".html";
+    const html = htmlByPath.get(path);
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(data["@context"], "https://schema.org");
+    assert.equal(data["@type"], "TechArticle");
+    assert.equal(data["@id"], origin + path + "#article");
+    assert.equal(data.mainEntityOfPage, origin + path);
+    assert.equal(data.url, origin + path);
+    assert.equal(data.headline, guide.heading);
+    assert.equal(data.description, guide.description);
+    assert.equal(data.inLanguage, "en");
+    assert.deepEqual(data.publisher, readProduct().manufacturer);
+    assert.equal(data.mentions["@id"], readProduct()["@id"]);
+    assert.match(html, /property="og:type" content="article"/);
+    assert(!data.offers && !data.review);
+  }
+});
+
+test("sitemap contains only indexable canonicals and robots permits search crawling", async () => {
+  const xml = await readFile(new URL("sitemap.xml", dist), "utf8");
+  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+  const expected = locations.filter(path => !["/imprint.html", "/privacy.html"].includes(path));
+  assert.deepEqual(urls.sort(), expected.map(path => origin + path).sort());
+  const robots = await readFile(new URL("robots.txt", dist), "utf8");
+  assert.match(robots, /User-agent: \*\s+Allow: \/\s+Sitemap:/);
+  assert.doesNotMatch(robots, /^Disallow:\s*\//im);
 });
 
 test("only production files are shipped and compiled CSS assets exist", async () => {
@@ -219,3 +319,23 @@ test("shop actions reflect availability and published demos", () => {
   }
 });
 
+
+test("presentation lock rejects conflicting stock, price, URL and currency", () => {
+  assertPresentation(product, origin + "/");
+  for (const override of [{ availability: { available: true } }, { availability: { available: "false" } },
+    { price: "0" }, { currency: "USD" }, { id: "" }, { quantity: { min: 0, max: 5 } }]) {
+    assert.throws(() => assertPresentation({ ...product, ...override }, origin + "/"));
+  }
+  assert.throws(() => assertPresentation(product, "https://example.org/"));
+});
+
+test("template data stays text, JSON-LD stays data and assets are local", () => {
+  const value = 'A & "B" </script>';
+  assert.equal(escapeHTML(value), "A &amp; &quot;B&quot; &lt;/script&gt;");
+  assert.equal(render("{{product.name}}", { product: { name: value } }), escapeHTML(value));
+  assert.equal(JSON.parse(jsonLD({ value })).value, value);
+  assert(!jsonLD({ value }).includes("<"));
+  for (const ref of ["//example.org", "https://example.org/", "javascript:void(0)", "/../a", "/%2f", "/a b"]) {
+    assert.throws(() => localPath(ref));
+  }
+});

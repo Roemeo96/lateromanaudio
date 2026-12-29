@@ -4,22 +4,10 @@
   overflow: hidden;
 }
 
-
 .section-particles canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
-}
-
-
-.content-section.particle-section {
-  position: relative;
-  width: 100%;
-  max-width: none;
-  margin-inline: 0;
-  padding-inline: 0;
-  overflow: hidden;
-  isolation: isolate;
 }
 
 .section-particles {
@@ -33,4 +21,43 @@
 
 @media (prefers-reduced-motion: reduce) {
   .section-particles canvas { display: none; }
+}
+
+.particle-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  margin: -10px 0 -10px auto;
+  background: none;
+  border: 0;
+  color: var(--header-label);
+  transition: color 180ms ease;
+  cursor: pointer;
+}
+.particle-toggle[hidden],
+.particle-toggle[aria-pressed="false"] path:last-child,
+.particle-toggle[aria-pressed="true"] path:first-child { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .particle-toggle { display: none; }
+}
+
+.particle-toggle svg { width: 1rem; height: 1rem; }
+.particle-toggle:is(:hover, :focus-visible) { color: var(--text); }
+.particle-toggle:focus-visible { outline: 1px solid var(--text); outline-offset: .25rem; }
+
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .site-header.has-mobile-menu {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: .25rem;
+  }
+}
+
+@media (max-width: 350px) and (prefers-reduced-motion: no-preference) {
+  body.landing-page .site-header {
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  }
 }

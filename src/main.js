@@ -4,14 +4,13 @@ import "./styles/motion.css";
 import { initializeDemoCarousel } from "./demo-carousel.js";
 import { initializeMobileMenu } from "./mobile-menu.js";
 import { createPedalSimulation } from "./pedal-simulation.js";
+import { initializeDynamicsTransition } from "./dynamics-transition.js";
 import { initializePurchaseControls } from "./purchase.js";
 import { initializeMotion } from "./motion.js";
-import { initializeCheckout } from "./snipcart.js";
 
 initializeMotion();
-initializeCheckout();
-initializeDemoCarousel();
 initializeMobileMenu();
+initializeDemoCarousel();
 initializePurchaseControls();
 
 
@@ -181,17 +180,35 @@ function renderParticles(output) {
   }
 }
 
-const simulation = createPedalSimulation({ onOutput: renderParticles });
+const visualization = initializeDynamicsTransition(reducedMotion);
+const simulation = createPedalSimulation({ onOutput: renderParticles, visualization });
 simulation.render();
 
+const particleToggle = document.querySelector(".particle-toggle");
+particleToggle.hidden = false;
+particleToggle.addEventListener("click", () => {
+  const paused = document.body.classList.toggle("particles-paused");
+  particleToggle.setAttribute("aria-pressed", String(paused));
+  particleToggle.title = paused ? "Resume particles" : "Pause particles";
+  document.dispatchEvent(new Event("particlepausechange"));
+});
+
+let loadingParticles = false;
 function scheduleParticles() {
+  if (loadingParticles || updateParticles || reducedMotion.matches || document.hidden) return;
+  loadingParticles = true;
   const loadParticles = async () => {
     try {
+      if (reducedMotion.matches || document.hidden) return;
       const { initializeSectionParticles } = await import("./section-particles.js");
       updateParticles = await initializeSectionParticles();
+      reducedMotion.removeEventListener("change", scheduleParticles);
+      document.removeEventListener("visibilitychange", scheduleParticles);
       renderParticles(simulation.getCurrentOutput());
     } catch (error) {
-      console.error("Section particles could not be initialized:", error);
+      console.warn("Section particles could not be initialized:", error);
+    } finally {
+      loadingParticles = false;
     }
   };
 
@@ -202,8 +219,6 @@ function scheduleParticles() {
   }
 }
 
-if (reducedMotion.matches) {
-  reducedMotion.addEventListener("change", scheduleParticles, { once: true });
-} else {
-  scheduleParticles();
-}
+reducedMotion.addEventListener("change", scheduleParticles);
+document.addEventListener("visibilitychange", scheduleParticles);
+scheduleParticles();

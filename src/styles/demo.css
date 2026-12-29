@@ -58,11 +58,10 @@
 
 .demo-content > .landing-description,
 .demo-preview {
-  max-width: var(--reading-width);
+  max-width: var(--prose-width);
   margin: 1.5rem auto 0;
 }
 
-.demo-content > .landing-description { text-align: center; }
 .demo-preview .effect-keywords { margin: 0; }
 
 #demos {
@@ -173,7 +172,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgb(var(--text-rgb) / 28%);
+  color: rgb(var(--text-rgb) / 55%);
   cursor: pointer;
 }
 
@@ -252,11 +251,6 @@
   border-color: var(--accent);
 }
 
-.demo-thumbnail:focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .demo-carousel-button {
   display: grid;
   flex: none;
@@ -291,6 +285,7 @@
   cursor: default;
 }
 
+.demo-thumbnail:focus-visible,
 .demo-carousel-button:focus-visible {
   outline: 1px solid var(--accent);
   outline-offset: 2px;

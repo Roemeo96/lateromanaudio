@@ -72,7 +72,7 @@
     .motion-feedback .demo-carousel-previous:hover span { transform: translateX(-3px); }
     .motion-feedback .demo-carousel-next:hover span { transform: translateX(3px); }
     .motion-feedback .pedal-thumbnails button:hover,
-    .motion-feedback .knob:hover { border-color: var(--muted); }
+    .motion-feedback .knob:hover,
     .motion-feedback #invert:hover { border-color: var(--muted); }
   }
 

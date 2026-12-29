@@ -14,10 +14,8 @@
 }
 
 .weltgeist-model-heading {
-    width: min(100%, var(--reading-width));
+    width: min(100%, var(--prose-width));
     margin: 0 auto var(--group-gap);
-
-    text-align: center;
 }
 
 .weltgeist-model-heading .landing-description {
@@ -27,6 +25,7 @@
 .weltgeist-model-heading h2 + p {
     margin-top: 1rem;
     font-weight: 600;
+    text-align: center;
 }
 
 .weltgeist-model-stage {
@@ -128,3 +127,5 @@
         display: inline;
     }
 }
+
+.weltgeist-model:focus-within { outline: 2px solid var(--text); outline-offset: 3px; }

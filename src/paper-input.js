@@ -5,7 +5,7 @@ const interactive = [
   '[role="checkbox"]', '[role="radio"]', '[role="combobox"]', '[role="spinbutton"]',
   '[role="textbox"]', '[role="searchbox"]', '[role="menuitem"]',
   '[role="menuitemcheckbox"]', '[role="menuitemradio"]', '[role="option"]',
-  '[role="tab"]', '[role="treeitem"]', '[tabindex]', '[data-no-pulse]',
+  '[role="tab"]', '[role="treeitem"]', '[tabindex]:not([tabindex="-1"])', '[data-no-pulse]',
 ].join(',');
 
 export function bindPaperInput(section, slider, sources, setInput) {

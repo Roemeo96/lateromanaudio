@@ -1,5 +1,3 @@
-import { initializeDynamicsTransition } from './dynamics-transition.js';
-
 // Independent switches for the landing page.
 const motion = {
   intro: true,
@@ -130,7 +128,10 @@ function initializeParallax() {
       }
     }
     for (const item of visible.values()) {
-      item.plane.style.transform = 'translate3d(0,' + item.offset(y) + 'px,0)';
+      const offset = item.offset(y);
+      if (item.last === offset) continue;
+      item.last = offset;
+      item.plane.style.transform = 'translate3d(0,' + offset + 'px,0)';
     }
     dirty = false;
   }
@@ -185,7 +186,9 @@ function initializeParallax() {
       if (active) observer.observe(frame);
     }
     if (active) {
-      resize.observe(document.body);
+      for (const element of document.querySelectorAll('body, main > *, .hero-window, .panorama-window')) {
+        resize.observe(element);
+      }
       window.addEventListener('scroll', schedule, { passive: true });
       window.addEventListener('resize', measure);
     }
@@ -205,7 +208,6 @@ function initializeParallax() {
 }
 
 export function initializeMotion() {
-  window.dynamicsVisualization = initializeDynamicsTransition(reducedMotion);
   if (motion.feedback) document.body.classList.add('motion-feedback');
   if (motion.intro && !reducedMotion.matches) introduceLogo();
   if (motion.frameDrawing) revealOnEntry('.model-frame, .demo-media-frame', 'draw-corners');

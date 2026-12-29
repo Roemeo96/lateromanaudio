@@ -15,6 +15,8 @@ function initializePedalGallery() {
     activeIndex = (index + items.length) % items.length;
     lightboxImage.src = items[activeIndex].src;
     lightboxImage.alt = items[activeIndex].alt;
+    lightbox.querySelector('[role="status"]').textContent =
+      `Photo ${activeIndex + 1} of ${items.length}. ${lightboxImage.alt}`;
   }
 
   function close() { lightbox.close(); }
@@ -22,7 +24,10 @@ function initializePedalGallery() {
   lightbox?.querySelector(".lightbox-previous").addEventListener("click", () => show(activeIndex - 1));
   lightbox?.querySelector(".lightbox-next").addEventListener("click", () => show(activeIndex + 1));
   image.parentElement.addEventListener("click", () => {
-    show(activeIndex); lightbox.showModal();
+    activeIndex = [...buttons].findIndex(button => button.getAttribute("aria-pressed") === "true");
+    image.parentElement.focus({ preventScroll: true });
+    lightbox.showModal();
+    show(activeIndex);
   });
   lightbox?.addEventListener("click", event => { if (event.target === lightbox) close(); });
   document.addEventListener("keydown", event => {
@@ -30,11 +35,14 @@ function initializePedalGallery() {
     if (event.key === "ArrowRight") show(activeIndex + 1);
     if (event.key === "ArrowLeft") show(activeIndex - 1);
   });
-  let touchStart = 0;
-  lightboxImage?.addEventListener("touchstart", e => { touchStart = e.touches[0].clientX; }, { passive: true });
+  let touchStart;
+  lightboxImage?.addEventListener("touchstart", e => { touchStart = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
   lightboxImage?.addEventListener("touchend", e => {
-    const dx = e.changedTouches[0].clientX - touchStart;
-    if (Math.abs(dx) > 40) show(activeIndex + (dx < 0 ? 1 : -1));
+    if (!touchStart) return;
+    const dx = e.changedTouches[0].clientX - touchStart.clientX;
+    const dy = e.changedTouches[0].clientY - touchStart.clientY;
+    touchStart = null;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) show(activeIndex + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
   for (const button of buttons) {
@@ -65,6 +73,13 @@ function initializePedalGallery() {
 
 export function initializePurchaseControls() {
   initializePedalGallery();
+  // The announcement has no checkout code or third-party requests.
+  document.querySelector(".site-header-cart")?.addEventListener("click", event => {
+    if (event.defaultPrevented || event.currentTarget.matches(".snipcart-checkout")) return;
+    const product = document.querySelector("#pedal");
+    product.focus({ preventScroll: true });
+    product.scrollIntoView();
+  });
 
   const quantityInput = document.querySelector(
     "#weltgeist-quantity",
@@ -81,10 +96,6 @@ export function initializePurchaseControls() {
     return;
   }
 
-  // Keep the original Snipcart trigger as the only owner of quantity and checkout.
-  for (const action of document.querySelectorAll("button.sticky-purchase")) {
-    action.addEventListener("click", () => addToCartButton.click());
-  }
 
   const updateCartQuantity = () => {
     const minimum = Number(quantityInput.min) || 1;
@@ -105,8 +116,6 @@ export function initializePurchaseControls() {
     quantityInput.value =
       String(validQuantity);
 
-    addToCartButton.dataset.itemQuantity =
-      String(validQuantity);
     decrement.disabled = validQuantity <= minimum;
     increment.disabled = validQuantity >= maximum;
   };

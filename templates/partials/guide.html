@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{{pageMetadata}}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <link rel="stylesheet" href="/src/styles/guide.css">
+  <script type="application/ld+json">
+{{articleSchema}}
+  </script>
+</head>
+<body>
+{{siteHeader}}
+  <main id="main-content" tabindex="-1">
+    <article id="article" class="guide">
+      <header>
+        <p>Late Roman Audio · Field notes</p>
+        <h1>{{heading}}</h1>
+      </header>
+{{articleBody}}
+    </article>
+  </main>
+{{siteFooter}}
+</body>
+</html>

@@ -7,11 +7,9 @@ export default {
 
   seo: {
     canonical: "https://lateromanaudio.de/",
-    title: `Late Roman Audio | ${name} – Dynamics-Controlled Expression Pedal`,
+    title: `${name} – ${product.type} | ${product.manufacturer}`,
     description:
-      `${name} transforms your instrument's playing dynamics into expression-pedal control, letting you control compatible effects directly through your performance.`,
-    productDescription:
-      "Dynamics-controlled expression pedal by Late Roman Audio.",
+      `${name} is a dynamics-controlled expression pedal by ${product.manufacturer}. Use your playing dynamics to control compatible guitar and bass effects pedals.`,
   },
 
   links: {
@@ -19,10 +17,10 @@ export default {
   },
 
   header: {
-    homeAriaLabel: "Late Roman Audio – Home",
+    homeAriaLabel: "Late Roman Avdio – Home",
     openNavigationAriaLabel: "Open navigation",
     closeNavigationAriaLabel: "Close navigation",
-    cartAriaLabel: "Open shopping cart",
+    cartAriaLabel: "Cart unavailable. View product details.",
     cart: "Cart",
   },
 
@@ -33,75 +31,71 @@ export default {
     features: "Explore",
     simulation: "Simulation",
     specifications: "Details",
-    buy: "Buy",
+    buy: "Price",
   },
 
   hero: {
     photoAlt: `Cream-coloured ${name} pedal surrounded by electronic components`,
-    heading: `${name} – An Expression Pedal Controlled by Your Playing Dynamics`,
     presents: "presents",
-    subtitle: "DYNAMICS-CONTROLLED EXPRESSION PEDAL",
-    benefit: "Play softly or dig in to control your effects directly from your guitar or bass.",
+    subtitle: product.tagline,
     explore: "Explore Weltgeist",
     hear: "Hear it in action",
     tagline1: "The Dynamics You Lost After Compression",
     tagline2: "Reborn as Control",
     description1: {
-      before: `${name} turns your instrument's `,
+      before: name + " turns your ",
       accent: "playing dynamics into expression control",
-      after:
-        ". Instead of moving a conventional expression pedal with your foot, you can control compatible effects directly through how softly or aggressively you play.",
+      after: ". Connect a compatible filter’s EXP input to Weltgeist and assign it to cutoff. The harder you play, the further the filter opens.",
     },
-    description2: "Dig in to increase tremolo depth, or use a light touch to keep it subtle. Sweep an EQ band with your picking dynamics to create an envelope filter.",
+    description2: "Place Weltgeist before your compressor so your accents still shape the sweep when the compressor evens out the notes.",
   },
 
   purchase: {
     overviewAlt: `Cream-coloured ${name} pedal with four knobs and top-mounted jacks`,
     detailAlt: `Close-up of the ${name} footswitch, LEDs and Invert II toggle`,
-    imageAlt: `${name} pedal by Late Roman Audio`,
     quantity: "Quantity",
     addToCart: "Add to cart",
 
     description: `Dynamics-controlled expression pedal by Late Roman Audio. Includes ${cables.count} × ${cables.lengthCm} cm TRS cables.`,
-    cablesIncluded: `${cables.count} × TRS cables included`,
-    cablesDescription: `${cables.lengthCm} cm each · Ready to connect`,
+    cablesIncluded: `${cables.count} TRS cables included`,
+    cablesDescription: `${cables.lengthCm} cm each`,
   },
 
   technical: {
-    heading: "Technical Details",
+    heading: "Technical details",
     check: "Check compatibility",
     included: "What's included",
     pedal: `${name} pedal`,
     cables: `${cables.count} × ${cables.lengthCm} cm TRS cables`,
-    manual: "Weltgeist manual",
-    manualDescription: "Signal routing, controls and example setups.",
+    manual: "Weltgeist Manual",
+    manualDescription: "Signal routing, controls and example setups for guitar and bass.",
   },
 
   why: {
-    heading: `Why ${name}?`,
-    intro: "Even pedals without a built-in dynamic response can follow your playing. Pick harder to speed up a flanger or let a fading chord bring in more reverb.",
+    heading: "What can you control?",
+    intro: "Each effect determines what you can assign to its EXP input. On a tremolo, try the rate. On a delay, invert the mix response so the repeats come forward between phrases.",
     principle:
-      `${name} emulates the potentiometer inside a traditional expression pedal. As you play, it changes the resistance seen by a compatible expression input, moving the assigned parameter in real time.`,
+      `${name} emulates the potentiometer inside a traditional expression pedal. As your signal level changes, a compatible EXP input reads a change in resistance.`,
     effects: {
-      modulation: "Dynamic Modulation",
-      swell: "Auto-Swell",
-      filters: "Envelope Filter",
-      dirt: "Dynamic Dirt",
-      delayReverb: "Dynamic Delay &amp; Reverb",
-      ducking: "Sidechain Ducking",
+      modulation: "Modulation",
+      swell: "Auto-swell",
+      filters: "Envelope filter",
+      dirt: "Drive blend",
+      delayReverb: "Delay & reverb",
+      ducking: "Sidechain ducking",
     },
   },
 
   model: {
     heading: "Explore the pedal",
     intro: "One input. Two expression outputs.",
-    routing: "Control two effects simultaneously from the same input signal. Each expression output can be inverted independently, allowing one effect to increase while another decreases.",
-    connection: "Connect your existing pedals via TRS cables and let your playing dynamics control both.",
+    routing: "Both outputs follow the same signal. Invert either one independently to move two settings in opposite directions. A hard attack can open a filter and turn down the delay mix at the same time.",
+    connection: "Before connecting a TRS cable, check the EXP wiring and resistance requirements of each effect.",
     perspective: "Perspective",
     controls: "Controls",
     connections: "Connections",
     reset: "Reset view",
-    alt: `${name} expression control pedal`,
+    alt: `${name} expression control pedal with four knobs and top-mounted jacks`,
     pointerInstructions: "Drag to rotate. Scroll to zoom.",
     touchInstructions: "Drag to rotate. Pinch to zoom.",
   },
@@ -111,19 +105,19 @@ export default {
     photoAlt: `${name} pedal with its controls facing forward, surrounded by electronic components`,
     base: {
       description:
-        "Sets the expression position used when the input signal is quiet.",
+        "Sets the resting position when the input is quiet.",
     },
     sensitivity: {
       description:
-        "Adjusts how strongly the expression output responds to changes in input level.",
+        "Turn it up for more expression travel at the same picking strength.",
     },
     rise: {
       description:
-        `Controls how quickly the pedal responds to rising input levels. Turn clockwise for a faster response. At the lowest setting, the rise time is up to ${product.timing.riseMaxMs / 1000} seconds.`,
+        `Sets the response to a rising signal. Turn clockwise for a faster attack. At the lowest setting, rise time can reach ${product.timing.riseMaxMs / 1000} seconds.`,
     },
     fall: {
       description:
-        `Controls how quickly the pedal responds to falling input levels. Adjustable up to ${product.timing.fallMaxMs / 1000} seconds.`,
+        `Sets the return time as the signal fades, up to ${product.timing.fallMaxMs / 1000} seconds.`,
     },
     invert: {
       description:
@@ -131,62 +125,59 @@ export default {
     },
     footswitch: {
       label: "Footswitch",
-      description: `Activates or bypasses ${name}. True bypass.`,
+      description: `Switches ${name} between active and true bypass.`,
     },
-    simulationHint: "Explore how each control affects the expression response.",
     simulationLink: "Try the simulation",
   },
 
   demo: {
-    heading: "Demo previews",
+    heading: "Demos",
     placeholder: "Video coming soon",
     previousAriaLabel: "Previous demo",
     nextAriaLabel: "Next demo",
     // Publish a demo by adding its local src and poster image paths.
     videos: [
       {
-        heading: "Dynamic Tremolo Rate",
-        description: "Control tremolo speed with the intensity of your playing.",
+        heading: "Tremolo rate",
+        description: "Speed up the pulse on accents and let it slow as the chord fades.",
       },
       {
-        heading: "Dynamic Flanger Rate",
-        description: "Vary the flanger's modulation speed through your playing dynamics.",
+        heading: "Flanger rate",
+        description: "Pick lightly for a slow sweep. Dig in to make the flanger cycle faster.",
       },
       {
-        heading: "Dynamic Low-Pass Filter",
-        description: "Turn a bass low-pass filter into an envelope filter by controlling its cutoff frequency.",
+        heading: "Low-pass filter",
+        description: "Raise the cutoff on accented bass notes for an envelope filter effect.",
       },
       {
-        heading: "Auto-Swell",
-        description: "Create gradual volume swells by adjusting the Rise and Fall controls.",
+        heading: "Auto-swell",
+        description: "Set a slow Rise to soften the attack. Adjust Fall to leave room for the next swell.",
       },
       {
-        heading: "Dynamic Delay Modulation",
-        description: "Control the depth of delay modulation with your picking dynamics.",
+        heading: "Delay modulation",
+        description: "Make the repeats wobble more as you pick harder.",
       },
       {
-        heading: "Dynamic Reverb Modulation Depth",
-        description: "Control the intensity of reverb modulation through your playing dynamics.",
+        heading: "Reverb modulation",
+        description: "Let the modulation depth in the reverb tail follow the level of each chord.",
       },
       {
-        heading: "Dynamic Delay Time",
-        description: "Manipulate delay time with your picking dynamics for expressive pitch-bending effects.",
+        heading: "Delay time",
+        description: "Bend the pitch of the repeats by changing delay time as you play.",
       },
       {
-        heading: "Dynamic Phaser Rate",
-        description: "Control the speed of the phaser sweep with the intensity of your playing.",
+        heading: "Phaser rate",
+        description: "Let the phaser sweep faster on strong beats and slower on quiet ones.",
       },
     ],
   },
 
   simulation: {
-    heading: "Pedal Simulation",
+    heading: "Pedal simulation",
     description: {
-      before:
-        `Try the interactive simulation below to explore how ${name} translates `,
-      accent: "playing dynamics into expression control",
-      after:
-        ". Use the manual input slider or your microphone to see how the pedal responds.",
+      before: "Move the input slider or select Live Audio to use your ",
+      accent: "microphone or audio interface",
+      after: ". Try a slower Fall and watch how long the pedal takes to return to rest.",
     },
     panelHeading: `Interactive ${name} simulation`,
     pedal: {
@@ -195,21 +186,21 @@ export default {
     },
     invertAriaLabel: "Invert expression direction",
     visualization: {
-      eyebrow: "Expression Mapping",
-      heading: "From Dynamics to Expression",
+      eyebrow: "Expression output",
+      heading: "Pedal position",
     },
     input: {
       source: "Input Source",
       manual: "Manual",
       liveAudio: "Live Audio",
       listening: "Listening…",
-      privacy: "Processed locally in your browser. Not uploaded.",
+      privacy: "Your browser processes the audio locally. Nothing is uploaded.",
       level: "Input Level",
 
       requesting: "Requesting audio access…",
       accessDenied: "Audio input access denied.",
       noDevice: "No audio input device found.",
-      startFailed: "Audio input could not be started.",
+      startFailed: "Couldn’t start audio input. Check your device and try again.",
     },
     values: {
       input: "Input",

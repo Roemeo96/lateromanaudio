@@ -6,29 +6,46 @@
 {{pageMetadata}}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/src/styles/site.css">
+  <link rel="stylesheet" href="/src/styles/guide.css">
   <link rel="stylesheet" href="/src/styles/manual.css">
+  <script defer src="/assets/manual-print.js"></script>
 </head>
 <body class="manual-page">
 {{siteHeader}}
   <main id="main-content" tabindex="-1" class="manual-content">
+    <div id="manual" class="guide manual-web-header">
+      <header>
+        <p>Late Roman Audio · Field notes</p>
+        <h1>Weltgeist Manual</h1>
+      </header>
+      <p class="lead">Play a short bass line twice. The first time, keep every note even. The second time, lean into the first note of each bar. With {{product.name}} controlling a low-pass filter, you can make just those accents sound brighter.</p>
+      <p>On a conventional <a href="/what-is-an-expression-pedal.html">expression pedal</a>, you’d rock your foot forward to open the filter. {{product.name}} follows the level of your playing instead. As a note fades, the filter can gradually close again.</p>
+      <nav class="manual-toc" aria-label="Manual contents">
+        <a href="#routing">Setup</a>
+        <a href="#controls">Controls</a>
+        <a href="#examples">Examples</a>
+        <button class="manual-print" type="button" hidden>Print manual</button>
+      </nav>
+    </div>
     <section class="page cover" aria-labelledby="title">
       <header class="manual-eyebrow">Late Roman Audio</header>
 
       <div class="cover-title">
 {{stackedLogo}}
 
-        <h1 id="title">{{product.name}}</h1>
-        <p class="subtitle">Dynamics-Controlled Expression Pedal</p>
+        <p id="title">{{product.name}}<span class="visually-hidden"> Manual</span></p>
+        <p class="subtitle">{{product.type}}</p>
         <p class="manual-eyebrow">Manual</p>
       </div>
 
-      <footer><a href="https://lateromanaudio.de/">lateromanaudio.de</a></footer>
+      <footer><a href="{{links.home}}" aria-label="Weltgeist product page at lateromanaudio.de">lateromanaudio.de</a></footer>
     </section>
 
-    <section class="page" aria-labelledby="routing">
+    <section class="page guide" aria-labelledby="routing">
       <header class="manual-eyebrow">01 / Setup</header>
-      <h2 id="routing">In the Pedal Chain</h2>
-      <p>Place {{product.name}} before your compressor so it captures the full difference between soft and hard picking before the compressor evens out the levels.</p>
+      <h2 id="routing" tabindex="-1">Signal routing</h2>
+      <p class="web">Follow the two cables from {{product.name}}. One carries the sound of your instrument. The other tells the effect where an expression pedal would be in its travel. The effect decides what that movement changes.</p>
+      <p>Place {{product.name}} before the compressor. It then responds to the full difference between soft and hard picking.</p>
 
       <div class="routing">
         <h3 class="manual-eyebrow">Audio Signal</h3>
@@ -37,7 +54,7 @@
           <span class="weltgeist">{{product.name}}</span><b aria-label="to">→</b>
           <span>Compressor</span>
         </div>
-        <p>From the compressor, run the audio into your effect pedal and then to your amp.</p>
+        <p>Connect the compressor output to your effect pedal, then run the effect into your amp.</p>
       </div>
 
       <div class="routing">
@@ -48,22 +65,22 @@
         </div>
       </div>
 
-      <p class="connection">Use a TRS cable to connect a {{product.name}} EXP output to the expression input of a compatible effect pedal.</p>
-      <p>Some pedals allow you to configure the expression settings of the target pedal. Some do not.</p>
-      <p>If so, configure the target pedal first, then adjust the {{product.name}} settings.</p>
-      <p>Otherwise, experiment with {{product.controls.base}}, {{product.controls.sensitivity}} and {{product.controls.invert}} to fine-tune the expression response.</p>
-      <p>Check the <a class="manual-compatibility-link" href="{{seo.canonical}}#compatibility">compatibility notice</a> for your effect pedal before connecting.</p>
+      <p class="connection">Check the <a class="manual-compatibility-link" href="{{seo.canonical}}#compatibility">compatibility notice</a> for your effect pedal before connecting.</p>
+      <p>Use a TRS cable to connect a {{product.name}} EXP output to the expression input of a compatible effect pedal.</p>
+      <p>If the effect lets you assign a parameter or set its range, do that first. Then adjust {{product.name}}.</p>
+      <p>For a fixed assignment, use {{product.controls.base}}, {{product.controls.sensitivity}} and {{product.controls.invert}} to set the starting position, response and direction.</p>
+      <p class="web">For the bass line above, assign EXP to filter cutoff. If you can set both ends of the sweep, start with a warm, clear sound at one end and a brighter sound at the other. You should still hear the quiet notes clearly.</p>
       <footer><span>{{product.name}}</span><span>2 / 4</span></footer>
     </section>
 
-    <section class="page" aria-labelledby="controls">
+    <section class="page guide" aria-labelledby="controls">
       <header class="manual-eyebrow">02 / Controls</header>
-      <h2 id="controls">The Controls</h2>
+      <h2 id="controls" tabindex="-1">Setting the response</h2>
 
       <dl class="controls">
         <div>
           <dt>{{product.controls.sensitivity}}</dt>
-          <dd>Higher {{product.controls.sensitivity}} gives you more expression movement from the same picking strength.</dd>
+          <dd>Turn up {{product.controls.sensitivity}} for more travel at the same picking strength.</dd>
         </div>
         <div>
           <dt>{{product.controls.rise}}</dt>
@@ -71,7 +88,7 @@
         </div>
         <div>
           <dt>{{product.controls.fall}}</dt>
-          <dd>Sets how quickly expression returns to rest as the signal fades, up to {{product.fallMaxSeconds}} seconds.</dd>
+          <dd>Sets the return time as the signal fades, up to {{product.fallMaxSeconds}} seconds.</dd>
         </div>
         <div>
           <dt>{{product.controls.base}}</dt>
@@ -93,40 +110,46 @@
         A slow {{product.controls.rise}} can keep short notes from reaching full travel, even at
         maximum {{product.controls.sensitivity}}. A fast {{product.controls.fall}} can reset the position between notes.
       </p>
+      <div class="web">
+        <h3>How long should an accent last?</h3>
+        <p>Play one strong note followed by two soft ones. Listen to the first soft note. If it’s still as bright as the accent, turn {{product.controls.fall}} up a little and play the phrase again. Stop when you can hear the filter close between notes.</p>
+        <p>Now play the same line twice as fast. The filter has less time to close, so the notes may start to blend together. Try a slower return for a smooth sweep across the phrase, or a faster one to pick out each attack.</p>
+      </div>
       <footer><span>{{product.name}}</span><span>3 / 4</span></footer>
     </section>
 
-    <section class="page" aria-labelledby="examples">
+    <section class="page guide" aria-labelledby="examples">
       <header class="manual-eyebrow">03 / Examples</header>
-      <h2 id="examples">Applications</h2>
+      <h2 id="examples" tabindex="-1">Playing examples</h2>
+      <p class="web">Choose a phrase you can play comfortably on repeat. Keep the rhythm steady and move the accent from one beat to another. Listen for what changes as you strike the note and what happens as it dies away.</p>
 <div class="example">
-  <h3>Dynamic Modulation</h3>
-  <p>Dig in to speed up <strong>Tremolo</strong> or deepen <strong>Chorus</strong>, <strong>Flanger</strong>, <strong>Vibrato</strong> or <strong>Phaser</strong> on accents.</p>
+  <h3>Modulation</h3>
+  <p>Accent a chord to speed up <strong>tremolo</strong> or increase the depth of <strong>chorus</strong>, <strong>flanger</strong>, <strong>vibrato</strong> or <strong>phaser</strong>.</p>
 </div>
 
 <div class="example">
-  <h3>Auto-Swell</h3>
-  <p>Use a slow {{product.controls.rise}} and a low {{product.controls.base}} to fade notes in through an expression-controllable <strong>Volume</strong> knob.</p>
+  <h3>Auto-swell</h3>
+  <p>Assign EXP to <strong>volume</strong>. Set a low {{product.controls.base}} and a slow {{product.controls.rise}} so each note fades in.<span class="web"> Let a chord ring, then try a short, muted note. If the short note barely comes through, turn {{product.controls.rise}} up until you can hear it.</span></p>
 </div>
 
 <div class="example">
-  <h3>Dynamic Dirt</h3>
-  <p>Control the clean/dirty blend to bring in more <strong>Overdrive</strong>, <strong>Fuzz</strong> or <strong>Distortion</strong> as you pick harder.</p>
+  <h3>Drive blend</h3>
+  <p>Assign EXP to the clean/drive blend. Pick harder to bring in more <strong>overdrive</strong>, <strong>fuzz</strong> or <strong>distortion</strong>.<span class="web"> Pick the notes of a chord softly, then strum the whole chord with a firm downstroke. Listen for the clean sound returning as the chord rings out.</span></p>
 </div>
 
 <div class="example">
-  <h3>Envelope Filter &amp; Dynamic EQ</h3>
-  <p>Open a <strong>Filter</strong> with a hard attack or sweep the center frequency of an <strong>EQ</strong> band with your picking dynamics.</p>
+  <h3>Filter &amp; EQ</h3>
+  <p>Dig in to open a <strong>filter</strong> or sweep the centre frequency of an <strong>EQ</strong> band.</p>
 </div>
 
 <div class="example">
-  <h3>Dynamic Delay &amp; Reverb</h3>
-  <p>Push <strong>Delay Feedback</strong> with hard attacks. For <strong>Ducking</strong>, reverse the mix response so delay repeats or reverb tails come forward between phrases.</p>
+  <h3>Delay &amp; reverb</h3>
+  <p>Play harder to increase <strong>delay feedback</strong>. For <strong>ducking</strong>, invert the mix response so repeats or reverb tails come forward between phrases.</p>
 </div>
 
 <div class="example">
-  <h3>Sidechain Ducking</h3>
-  <p>Feed the bass or bass drum into {{product.name}}. Use EXP to turn down the guitar’s <strong>Volume</strong> or cut just its low end with an <strong>EQ</strong> while the bass plays.</p>
+  <h3>Sidechain ducking</h3>
+  <p>Feed the bass or kick drum into {{product.name}}. Use EXP to lower the guitar’s <strong>volume</strong> or cut its low end with <strong>EQ</strong> on each hit.</p>
 </div>
 
       <footer><span>{{product.name}}</span><span>4 / 4</span></footer>

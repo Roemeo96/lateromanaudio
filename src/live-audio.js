@@ -42,14 +42,13 @@ export function createLiveAudioInput({
     return Math.min(1, Math.max(0, normalized));
   }
 
-  function smoothLiveAudioLevel(
-    target,
-    _frameTime,
-  ) {
-    return target;
+  function scheduleMeasurement(context) {
+    liveAudioAnimationFrame = requestAnimationFrame(() => {
+      if (context === liveAudioContext) measureLiveAudioLevel(context);
+    });
   }
 
-  function measureLiveAudioLevel(frameTime) {
+  function measureLiveAudioLevel(context) {
     liveAudioAnimationFrame = null;
     if (
       document.hidden
@@ -83,25 +82,15 @@ export function createLiveAudioInput({
         / liveAudioSamples.length,
       );
 
-    const normalized = normalizeLiveAudioLevel(rms);
-    const smoothedInput =
-      smoothLiveAudioLevel(
-        normalized,
-        frameTime,
-      );
-
-    onInput(smoothedInput, liveAudioSamples, liveAudioContext.sampleRate);
-
-    liveAudioAnimationFrame =
-      requestAnimationFrame(
-        measureLiveAudioLevel,
-      );
+    onInput(normalizeLiveAudioLevel(rms), liveAudioSamples, context.sampleRate, rms);
+    if (context === liveAudioContext) scheduleMeasurement(context);
   }
 
   function cancelMeasurement() {
     if (liveAudioAnimationFrame !== null) {
-      cancelAnimationFrame(liveAudioAnimationFrame);
+      const frame = liveAudioAnimationFrame;
       liveAudioAnimationFrame = null;
+      cancelAnimationFrame(frame);
     }
   }
 
@@ -119,12 +108,11 @@ export function createLiveAudioInput({
     try {
       if (document.hidden) {
         cancelMeasurement();
-        previousAudioFrameTime = null;
         if (context.state === 'running') await context.suspend();
       } else {
         if (context.state === 'suspended') await context.resume();
         if (context === liveAudioContext && !document.hidden && liveAudioAnimationFrame === null) {
-          liveAudioAnimationFrame = requestAnimationFrame(measureLiveAudioLevel);
+          scheduleMeasurement(context);
         }
       }
     } catch (error) {
@@ -172,31 +160,36 @@ export function createLiveAudioInput({
   }
 
   async function stop() {
-    smoothedLiveInput = 0;
-    previousAudioFrameTime = null;
-
-    document.removeEventListener('visibilitychange', updateVisibility);
-    cancelMeasurement();
-
-    if (liveAudioSource) {
-      liveAudioSource.disconnect();
-
-      liveAudioSource =
-        null;
-    }
-
-    liveAudioAnalyser =
-      null;
-
-    liveAudioSamples =
-      null;
-
+    // Invalidate queued callbacks before releasing any browser resources.
     const stream = liveAudioStream;
     const context = liveAudioContext;
+    const source = liveAudioSource;
+    const analyser = liveAudioAnalyser;
     liveAudioStream = null;
     liveAudioContext = null;
-    stream?.getTracks().forEach(track => track.stop());
-    if (context && context.state !== 'closed') await context.close();
+    liveAudioSource = null;
+    liveAudioAnalyser = null;
+    liveAudioSamples = null;
+
+    function release(action) {
+      try {
+        return action();
+      } catch (error) {
+        console.error('Audio cleanup failed:', error);
+      }
+    }
+
+    release(() => document.removeEventListener('visibilitychange', updateVisibility));
+    release(cancelMeasurement);
+    const tracks = release(() => stream?.getTracks()) ?? [];
+    for (const track of tracks) release(() => track.stop());
+    release(() => source?.disconnect());
+    release(() => analyser?.disconnect());
+    try {
+      if (context && context.state !== 'closed') await context.close();
+    } catch (error) {
+      console.error('Audio cleanup failed:', error);
+    }
   }
 
   return {

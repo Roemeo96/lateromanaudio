@@ -1,7 +1,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 import english from "../src/i18n/en.js";
 import { product } from "../src/product.js";
-import { pages } from "./pages.mjs";
+import { pages, guides } from "./pages.mjs";
+import { productSchema } from "./product-schema.mjs";
+import { assertPresentation, escapeHTML, jsonLD, localPath, render } from "./presentation.mjs";
+
+assertPresentation(product, english.seo.canonical);
+for (const path of [english.links.home, product.image, ...Object.values(product.photos)]) localPath(path);
 
 const projectRoot = new URL("../", import.meta.url);
 const templates = new URL("templates/", projectRoot);
@@ -10,17 +15,6 @@ async function readTemplate(name) {
   return readFile(new URL(name + ".html", templates), "utf8");
 }
 
-function render(template, values) {
-  return template.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (_, key) => {
-    const value = key.split(".").reduce((object, part) => object?.[part], values);
-
-    if (value === undefined) {
-      throw new Error(`Missing template value: ${key}`);
-    }
-
-    return String(value);
-  });
-}
 
 const [header, navigation, footer, social, logo, demoCard, demoSlide, demoThumbnail] = await Promise.all([
   "header", "landing-navigation", "footer", "footer-social", "stacked-logo", "demo-card", "demo-slide", "demo-thumbnail",
@@ -36,6 +30,9 @@ const [placeholderSlide, placeholderThumbnail] = await Promise.all([
 ]);
 const videos = english.demo.videos;
 for (const video of videos) {
+  for (const path of [video.src, video.poster, video.captions, video.transcript]) {
+    if (path) localPath(path);
+  }
   if (video.src && !video.poster) throw new Error("Missing demo poster for " + video.heading);
 }
 const hasDemos = videos.some(video => video.src);
@@ -50,6 +47,11 @@ function renderDemos(template, fallback = template) {
   return videos.map((video, index) => render(video.src ? template : fallback, {
     placeholder: english.demo.placeholder,
     video,
+    track: video.captions ? '<track kind="captions" srclang="en" label="English" src="' + video.captions + '">' : "",
+    alternatives: [
+      video.differences && "<p>" + escapeHTML(video.differences) + "</p>",
+      video.transcript && '<a href="' + video.transcript + '">Read transcript</a>',
+    ].filter(Boolean).join(""),
     number: String(index + 1).padStart(2, "0"),
     inactive: index === 0 ? "" : " inert",
     active: index === 0,
@@ -67,74 +69,49 @@ const demoContent = render(await readTemplate("partials/demo-carousel"), {
   ),
 });
 
-const canPurchase = product.availability.available;
-const discovery = hasDemos ? english.hero.hear : english.hero.explore;
 const destination = hasDemos ? "#demos" : "#features";
-const discoverLink = '<a class="shop-action" href="' + destination + '">' + discovery + '</a>';
-const buyLink = '<a class="shop-action" href="#pedal">' + english.nav.buy + ' ' + product.name + '</a>';
-const demoLink = '<a class="controls-simulation-link" href="#demos">' + (hasDemos ? english.hero.hear : english.demo.heading) + '</a>';
+const discoverLink = '<a class="shop-action" href="' + destination + '">' +
+  escapeHTML(hasDemos ? english.hero.hear : english.hero.explore) + '</a>';
 const productView = {
-  controlsHidden: canPurchase ? "" : "hidden",
-  discoveryAction: canPurchase ? demoLink : discoverLink,
-  finalAction: canPurchase ? buyLink : discoverLink,
-  purchaseDisabled: canPurchase ? "" : "disabled",
-  stickyAction: canPurchase
-    ? '<button type="button" class="sticky-purchase">' + english.purchase.addToCart + '</button>'
-    : '<a class="sticky-purchase" href="#pedal">' + product.availability.label + '</a>',
   ...product,
+  discoveryAction: discoverLink,
+  finalAction: discoverLink,
+  stickyAction: '<a class="sticky-purchase" href="#pedal">' + escapeHTML(product.availability.label) + '</a>',
   uppercaseName: product.name.toUpperCase(),
   riseMaxSeconds: product.timing.riseMaxMs / 1000,
   fallMaxSeconds: product.timing.fallMaxMs / 1000,
-  tagline: product.tagline,
   displayPrice: new Intl.NumberFormat(english.lang, {
     style: "currency",
     currency: product.currency,
   }).format(Number(product.price)),
-  imageUrl: new URL(product.image, english.seo.canonical).href,
-  offerUrl: new URL("#pedal", english.seo.canonical).href,
 };
 
 const pageDescriptions = {
   index: english.seo.description,
-  "weltgeist-manual": `Setup, controls and example signal chains for the ${product.name} expression pedal by Late Roman Audio.`,
+  "weltgeist-manual": `Learn how to connect the ${product.name} expression pedal, check compatibility and set its controls. Includes example signal chains for guitar and bass.`,
   imprint: "Publisher and contact information for Late Roman Audio.",
   privacy: "How Late Roman Audio handles personal data when you visit the website or use the shop.",
 };
 
 const pageTitles = {
   index: english.seo.title,
-  "weltgeist-manual": `${product.name} | Manual`,
+  "weltgeist-manual": `${product.name} Expression Pedal Manual | ${product.manufacturer}`,
   imprint: "Imprint | Late Roman Audio",
   privacy: "Privacy Policy | Late Roman Audio",
 };
 
 const metadataTemplate = await readTemplate("partials/page-meta");
 const socialTemplate = await readTemplate("partials/social-meta");
+const guideTemplate = await readTemplate("partials/guide");
 
-function escapeAttribute(value) {
-  const entities = { "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" };
-  return value.replace(/[&"<>]/g, character => entities[character]);
-}
 
-const productStructuredData = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Product",
-  name: product.name,
-  image: productView.imageUrl,
-  description: english.seo.productDescription,
-  brand: { "@type": "Brand", name: "Late Roman Audio" },
-  offers: {
-    "@type": "Offer",
-    url: productView.offerUrl,
-    priceCurrency: product.currency,
-    price: product.price,
-    availability: product.availability.structuredData,
-  },
-}, null, 2).replaceAll("<", "\\u003c");
+const schema = productSchema(product, english.seo);
+const productStructuredData = jsonLD(schema);
 
 for (const page of pages) {
   const isLanding = page === "index";
   const isManual = page === "weltgeist-manual";
+  const guide = guides[page];
   const siteHeader = render(header, {
     ...english,
     headerClass: isLanding ? " has-mobile-menu" : "",
@@ -143,10 +120,10 @@ for (const page of pages) {
 
   const siteFooter = render(footer, {
     ...english,
-    footerLabel: isLanding || isManual ? english.footer.ariaLabel : english.footer.legalAriaLabel,
+    footerLabel: isLanding || isManual || guide ? english.footer.ariaLabel : english.footer.legalAriaLabel,
     footerLinks: footerLinks
       .filter(([name]) => name !== page)
-      .map(([, href, text]) => `      <a href="${href}">${text}</a>`)
+      .map(([, href, text]) => `      <a href="${href}">${escapeHTML(text)}</a>`)
       .join("\n\n"),
     footerSocial: isLanding ? "\n\n" + render(social, english).trimEnd() : "",
   }).trimEnd();
@@ -162,18 +139,37 @@ for (const page of pages) {
   }).trimEnd();
 
   const metadata = {
-    title: escapeAttribute(pageTitles[page]),
-    description: escapeAttribute(pageDescriptions[page]),
+    title: guide ? guide.title + " | " + product.manufacturer : pageTitles[page],
+    description: guide?.description ?? pageDescriptions[page],
+    socialType: guide ? "article" : "website",
     canonical: new URL(isLanding ? "/" : page + ".html", english.seo.canonical).href,
-    imageUrl: productView.imageUrl,
-    imageAlt: escapeAttribute(english.purchase.imageAlt),
+    imageUrl: new URL(product.photos.overview, english.seo.canonical).href,
+    imageAlt: english.purchase.overviewAlt,
   };
   const pageMetadata = render(metadataTemplate, {
     ...metadata,
-    socialMetadata: isLanding || isManual ? "\n" + render(socialTemplate, metadata).trimEnd() : "",
+    socialMetadata: isLanding || isManual || guide ? "\n" + render(socialTemplate, metadata).trimEnd() : "",
   }).trimEnd();
 
-  const html = render(await readTemplate(page), {
+  const content = await readTemplate(page);
+  const guideData = guide && {
+    heading: guide.heading,
+    articleBody: render(content, { product: productView }),
+    articleSchema: jsonLD({
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "@id": metadata.canonical + "#article",
+      url: metadata.canonical,
+      mainEntityOfPage: metadata.canonical,
+      headline: guide.heading,
+      description: guide.description,
+      inLanguage: english.lang,
+      publisher: schema.manufacturer,
+      mentions: { "@id": schema["@id"] },
+    }),
+  };
+  const html = render(guide ? guideTemplate : content, {
+    ...guideData,
     ...english, product: productView, productStructuredData, pageMetadata, siteHeader, siteFooter, stackedLogo, demoContent,
     demoIntro,
   });

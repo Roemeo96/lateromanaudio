@@ -1,0 +1,65 @@
+.landing-eyebrow, .landing-product-name, .section-heading { text-align: center; }
+
+.landing-eyebrow,
+.guide header p,
+.guide caption {
+  color: var(--text);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.landing-product-name,
+.guide h1 {
+  color: var(--text);
+  font-size: clamp(2.52rem, 10.08vw, 3.36rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 360px) {
+  .landing-product-name,
+  .guide h1 { font-size: 11vw; }
+}
+
+.section-heading,
+.guide h2 {
+  font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.landing-description,
+.guide > p,
+.guide aside p,
+.guide ol,
+.guide table {
+  font-size: clamp(0.8rem, 1.8vw, 1rem);
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+}
+
+.feature-list,
+.guide dt {
+  letter-spacing: 0.12em;
+}
+
+.feature-row dt,
+.guide dt {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.feature-row dd,
+.guide dd {
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+  .feature-row dd,
+  .guide dd { line-height: 1.6; }
+}

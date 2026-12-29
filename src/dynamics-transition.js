@@ -1,7 +1,8 @@
-const clamp = value => Math.max(0, Math.min(1, value));
-const historyDurationMs = 8000;
+import { createSignalHistory, historyDurationMs } from "./signal-history.js";
 
-export function initializeDynamicsTransition(reducedMotion) {
+const clamp = value => Math.max(0, Math.min(1, value));
+
+export function initializeDynamicsTransition(reducedMotion, history = createSignalHistory()) {
   const canvas = document.querySelector(".dynamics-transition");
   const ctx = canvas?.getContext("2d");
   if (!ctx) return;
@@ -9,58 +10,52 @@ export function initializeDynamicsTransition(reducedMotion) {
   const style = getComputedStyle(canvas);
   const ink = style.getPropertyValue("--text");
   const accent = style.getPropertyValue("--tertiary");
-  const history = [];
-  let frame = 0;
+  const point = { input: 0, output: 0 };
+  let outputPath = new Float64Array(0);
+  let frame = null;
   let visible = false;
   let interacted = false;
-  let latest = { input: 0, output: 0 };
   let baseOutput = 0;
-  let reveal = 0;
+  let geometry = null;
+  let lastChange = -Infinity;
+  let currentInput = 0;
+  let currentOutput = 0;
+  let lastInput = 0;
+  let lastOutput = 0;
 
   function updateState(input, output) {
-    if (Number.isFinite(input)) latest.input = clamp(input);
-    if (Number.isFinite(output)) latest.output = clamp(output / 5) * 5;
-    interacted ||= latest.input > 0 || latest.output > 0;
-    schedule();
-  }
-
-  function recordSample(input, output, time = performance.now()) {
-    const sample = {
-      time,
-      input: Number.isFinite(input) ? input : 0,
-      output: Number.isFinite(output) ? clamp(output / 5) * 5 : latest.output,
-    };
-    history.push(sample);
-    latest.input = clamp(Math.abs(sample.input));
-    latest.output = sample.output;
-    interacted ||= sample.input !== 0 || sample.output > 0;
-    schedule();
-  }
-
-  function sampleAt(time, key) {
-    if (history.length === 0) return key === "output" ? baseOutput : 0;
-    let low = 0;
-    let high = history.length;
-    while (low < high) {
-      const middle = (low + high) >>> 1;
-      if (history[middle].time < time) low = middle + 1;
-      else high = middle;
+    if (currentInput !== input || currentOutput !== output) {
+      currentInput = input;
+      currentOutput = output;
+      if (reducedMotion.matches) schedule();
     }
-    if (low === 0) return key === "output" ? baseOutput : 0;
-    const before = history[low - 1];
-    const after = history[low];
-    if (!after) return before[key];
-    const span = after.time - before.time;
-    if (span <= 0) return after[key];
-    const fraction = clamp((time - before.time) / span);
-    return before[key] + (after[key] - before[key]) * fraction;
+    if (!interacted && (input > 0 || output > 0)) {
+      interacted = true;
+      schedule();
+    }
+  }
+
+  function recordSample(input, output, time) {
+    const value = Number.isFinite(input) ? input : 0;
+    const position = Number.isFinite(output) ? clamp(output / 5) * 5 : lastOutput;
+    history.push(time, value, position);
+    if (value !== lastInput || position !== lastOutput) {
+      lastInput = value;
+      lastOutput = position;
+      interacted = true;
+      lastChange = time;
+      if (!reducedMotion.matches) schedule();
+    }
   }
 
   function draw() {
-    frame = 0;
+    frame = null;
+    if (!visible || document.hidden) return;
     const now = performance.now();
-    const { width, height, top } = canvas.getBoundingClientRect();
-    reveal = clamp(1.5 - (top + height / 2) / window.innerHeight);
+    geometry ??= canvas.getBoundingClientRect();
+    const { width, height, top } = geometry;
+    if (!width || !height) return;
+    const reveal = reducedMotion.matches ? 1 : clamp(1.5 - (top + height / 2) / window.innerHeight);
     const scale = Math.min(window.devicePixelRatio, 2);
     const pixelWidth = Math.round(width * scale);
     const pixelHeight = Math.round(height * scale);
@@ -69,7 +64,10 @@ export function initializeDynamicsTransition(reducedMotion) {
       canvas.height = pixelHeight;
     }
 
-    while (history.length > 1 && history[0].time < now - historyDurationMs) history.shift();
+    const start = now - historyDurationMs;
+    history.expireBefore(start);
+    const pixels = Math.ceil(width);
+    if (outputPath.length !== pixels + 1) outputPath = new Float64Array(pixels + 1);
 
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.clearRect(0, 0, width, height);
@@ -83,17 +81,22 @@ export function initializeDynamicsTransition(reducedMotion) {
       ctx.moveTo(0, height / 2);
       ctx.lineTo(width, height / 2);
     } else {
-      const start = now - historyDurationMs;
-      for (let pixel = 0; pixel <= Math.ceil(width); pixel++) {
+      for (let pixel = 0; pixel <= pixels; pixel++) {
         const x = Math.min(width, pixel);
-        const time = start + x / width * historyDurationMs;
-        const y = inputY(sampleAt(time, "input"));
+        if (reducedMotion.matches) {
+          point.input = currentInput;
+          point.output = currentOutput;
+        } else {
+          history.read(start + x / width * historyDurationMs, baseOutput, point);
+        }
+        outputPath[pixel] = outputY(point.output);
+        const y = inputY(point.input);
         if (pixel === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
     }
     ctx.strokeStyle = ink;
-    ctx.globalAlpha = .34;
+    ctx.globalAlpha = .55;
     ctx.lineWidth = 1;
     ctx.stroke();
 
@@ -102,7 +105,7 @@ export function initializeDynamicsTransition(reducedMotion) {
     ctx.moveTo(0, outputY(baseOutput));
     ctx.lineTo(width, outputY(baseOutput));
     ctx.strokeStyle = accent;
-    ctx.globalAlpha = .35;
+    ctx.globalAlpha = .8;
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.setLineDash([]);
@@ -116,11 +119,9 @@ export function initializeDynamicsTransition(reducedMotion) {
       ctx.moveTo(0, outputY(0));
       ctx.lineTo(width, outputY(0));
     } else {
-      const start = now - historyDurationMs;
-      for (let pixel = 0; pixel <= Math.ceil(width); pixel++) {
+      for (let pixel = 0; pixel <= pixels; pixel++) {
         const x = Math.min(width, pixel);
-        const time = start + x / width * historyDurationMs;
-        const y = outputY(sampleAt(time, "output"));
+        const y = outputPath[pixel];
         if (pixel === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
@@ -131,33 +132,49 @@ export function initializeDynamicsTransition(reducedMotion) {
     ctx.stroke();
     ctx.restore();
 
-    if (visible) frame = requestAnimationFrame(draw);
+    // Let the last change travel all the way off the left edge.
+    if (!reducedMotion.matches && lastChange >= start) schedule();
   }
 
   function schedule() {
-    if (visible && !frame) frame = requestAnimationFrame(draw);
+    if (visible && frame === null && !document.hidden) frame = requestAnimationFrame(draw);
+  }
+
+  function invalidateGeometry() {
+    geometry = null;
+    schedule();
   }
 
   function update() {
-    window.removeEventListener("scroll", schedule);
-    if (visible) window.addEventListener("scroll", schedule, { passive: true });
-    schedule();
+    window.removeEventListener("scroll", invalidateGeometry);
+    if (visible && !document.hidden) {
+      window.addEventListener("scroll", invalidateGeometry, { passive: true });
+      invalidateGeometry();
+    } else if (frame !== null) {
+      cancelAnimationFrame(frame);
+      frame = null;
+    }
   }
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     update();
   }).observe(canvas);
-  new ResizeObserver(schedule).observe(canvas);
-  window.addEventListener("resize", schedule);
-  reducedMotion.addEventListener("change", update);
+  const resize = new ResizeObserver(invalidateGeometry);
+  resize.observe(canvas);
+  resize.observe(document.body);
+  window.addEventListener("resize", invalidateGeometry);
+  document.addEventListener("visibilitychange", update);
+  reducedMotion.addEventListener("change", invalidateGeometry);
 
   return {
     updateState,
     recordSample,
     updateParameters(parameters) {
-      baseOutput = Math.max(0, Math.min(5, parameters.base));
-      if (parameters.invert) baseOutput = 5 - baseOutput;
+      const base = Math.max(0, Math.min(5, parameters.base));
+      const next = parameters.invert ? 5 - base : base;
+      if (baseOutput === next) return;
+      baseOutput = next;
       schedule();
     },
   };

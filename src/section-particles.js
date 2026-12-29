@@ -1,5 +1,8 @@
 import { tsParticles } from "@tsparticles/engine";
-import { loadSlim } from "@tsparticles/slim";
+import { loadBasic } from "@tsparticles/basic";
+import { loadExternalRepulseInteraction } from "@tsparticles/interaction-external-repulse";
+import { loadEasingQuadPlugin } from "@tsparticles/plugin-easing-quad";
+import { loadInteractivityPlugin } from "@tsparticles/plugin-interactivity";
 import { loadWobbleUpdater } from "@tsparticles/updater-wobble";
 
 function createParticleOptions() {
@@ -125,8 +128,9 @@ function createParticleOptions() {
       },
     },
 
-    pauseOnBlur: true,
-    pauseOnOutsideViewport: true,
+    // One visibility policy for viewport, tab and motion preference.
+    pauseOnBlur: false,
+    pauseOnOutsideViewport: false,
   };
 }
 
@@ -137,27 +141,35 @@ export async function initializeSectionParticles() {
     return;
   }
 
-  await loadSlim(tsParticles);
+  await loadBasic(tsParticles);
+  await loadInteractivityPlugin(tsParticles);
+  await loadExternalRepulseInteraction(tsParticles);
+  await loadEasingQuadPlugin(tsParticles);
   await loadWobbleUpdater(tsParticles);
+  // Flush queued plugin registrations before the observer starts the canvas.
+  await tsParticles.init();
 
   const containers = new Map();
   const nearby = new Map();
   const wobbleFactors = new WeakMap();
   let currentOutput = 0;
 
+  const paused = () => document.hidden || reducedMotion.matches || document.body.classList.contains("particles-paused");
+
   function syncContainer(element) {
     const container = containers.get(element);
     if (!container) return;
-    if (reducedMotion.matches || !nearby.has(element)) {
+    if (paused() || !nearby.has(element)) {
       container.pause();
       return;
     }
     nearby.set(element, container);
     updateParticleWobble([container], wobbleFactors, currentOutput);
-    if (!container.animationStatus && !document.hidden) container.play();
+    if (!container.animationStatus) container.play();
   }
 
   const observer = new IntersectionObserver(entries => {
+    if (paused()) return;
     for (const { target, isIntersecting } of entries) {
       if (isIntersecting) nearby.set(target, containers.get(target));
       else nearby.delete(target);
@@ -167,7 +179,13 @@ export async function initializeSectionParticles() {
         tsParticles.load({ id: target.id, options: createParticleOptions() }).then(container => {
           containers.set(target, container);
           syncContainer(target);
-        }).catch(error => console.error("Section particles could not be loaded:", error));
+        }).catch(error => {
+          containers.delete(target); // Retry on re-entry, never spin on a persistent error.
+          nearby.delete(target);
+          // The engine registers the container before canvas transfer can fail.
+          tsParticles.items.find(item => item.id.description === target.id)?.destroy();
+          console.warn("Section particles could not be loaded:", error);
+        });
       } else {
         syncContainer(target);
       }
@@ -176,16 +194,19 @@ export async function initializeSectionParticles() {
 
   function updateMotion() {
     observer.disconnect();
+    observer.takeRecords();
     nearby.clear();
-    if (reducedMotion.matches) containers.forEach(container => container?.pause());
+    if (paused()) containers.forEach(container => container?.pause());
     else elements.forEach(element => observer.observe(element));
   }
+  document.addEventListener("particlepausechange", updateMotion);
   reducedMotion.addEventListener("change", updateMotion);
+  document.addEventListener("visibilitychange", updateMotion);
   updateMotion();
 
   return output => {
     currentOutput = output;
-    updateParticleWobble(nearby, wobbleFactors, output);
+    if (nearby.size) updateParticleWobble(nearby, wobbleFactors, output);
   };
 }
 

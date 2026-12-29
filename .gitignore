@@ -1,6 +1,13 @@
 /node_modules/
+.env
+.env.*
+*.pem
+*.pfx
+*.p12
+*.key
 /dist/
 /.vite/
+/test-results/
 
 # Local artwork and video capture pages
 /logos/
@@ -13,3 +20,5 @@
 /imprint.html
 /privacy.html
 /weltgeist-manual.html
+/what-is-an-expression-pedal.html
+/expression-pedal-compatibility.html

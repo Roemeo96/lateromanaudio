@@ -28,11 +28,6 @@
   --focus-ring: var(--tertiary);
 
   --shadow-rgb: 0 0 0;
-  --highlight-rgb: 255 255 255;
-
-  --panel-shadow:
-    0 1.5rem 4rem rgb(var(--shadow-rgb) / 12%),
-    inset 0 1px rgb(var(--highlight-rgb) / 40%);
 
   --texture-overlay: rgb(254 253 249 / 85%);
   --sheet-shadow: 0 3px 12px rgb(var(--text-rgb) / 12%);

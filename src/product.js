@@ -1,23 +1,32 @@
 export const productCurrency = "EUR";
-export const productTiming = { riseMaxMs: 2000, fallMaxMs: 4000 };
 
 const available = false;
+const weightGrams = 300;
+const type = "Dynamics-Controlled Expression Pedal";
 
 export const product = {
+  id: "weltgeist",
   name: "Weltgeist",
+  manufacturer: "Late Roman Audio",
+  category: "Expression Pedal",
+  type,
   price: "239.00",
   currency: productCurrency,
   availability: {
     available,
     label: available ? "Available" : "Coming soon",
-    structuredData: available ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
   },
   image: "/images/weltgeist.webp",
+  photos: {
+    overview: "/images/weltgeist/SOL_0024.webp",
+    detail: "/images/weltgeist/SOL_0021.webp",
+    controls: "/images/weltgeist/SOL_0011.webp",
+  },
   quantity: { min: 1, max: 5 },
   cables: { count: 2, lengthCm: 60 },
-  tagline: "DYNAMICS-CONTROLLED EXPRESSION PEDAL",
+  tagline: type.toUpperCase(),
   origin: "Designed and assembled in Germany.",
-  timing: productTiming,
+  timing: { riseMaxMs: 2000, fallMaxMs: 4000 },
   controls: {
     base: "Base",
     sensitivity: "Sensitivity",
@@ -61,7 +70,8 @@ export const product = {
     },
     weight: {
       label: "Weight",
-      value: "300 g",
+      grams: weightGrams,
+      value: `${weightGrams} g`,
     },
     compatibility: {
       heading: "Compatibility",

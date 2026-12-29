@@ -1,6 +1,7 @@
 :root {
   --font-serif: "Times New Roman", Times, serif;
   --reading-width: 800px;
+  --prose-width: 42rem;
   --section-width: 76rem;
   --section-gutter: clamp(1.25rem, 3vw, 2.5rem);
   --footer-width: 1080px;
@@ -95,12 +96,13 @@ body,
 }
 
 .landing-page {
+  --muted: #60605a;
+  --tertiary: #9e3096;
   --paper-opacity: 85%;
   --paper-primary: var(--paper-ivory);
   --texture-overlay: color-mix(in srgb, var(--paper-ivory) var(--paper-opacity), transparent);
 }
 
-.pedal-showcase,
 .instrument-chapter {
   background-color: var(--paper-primary);
 }
@@ -108,10 +110,6 @@ body,
 .pedal-showcase {
   background-color: #f4f1e6;
   --texture-overlay: color-mix(in srgb, #f4f1e6 var(--paper-opacity), transparent);
-}
-
-.instrument-chapter {
-  --paper-primary: var(--paper-ivory);
 }
 
 /* Landing-page rhythm. Minima include padding; content can always grow. */
@@ -128,7 +126,6 @@ body,
   --group-gap: var(--space-32);
   --internal-gap: var(--space-48);
   --section-inset: clamp(56px, 5vw, var(--space-80));
-  --signal-height: clamp(220px, 17vw, 250px);
 }
 
 @media (max-width: 1024px) {
@@ -146,7 +143,6 @@ body,
     --section-large: 0px;
     --group-gap: var(--space-16);
     --section-inset: var(--space-48);
-    --signal-height: clamp(150px, 42vw, 190px);
   }
 }
 
@@ -177,4 +173,17 @@ body,
 
 .landing-page .site-footer {
   margin-top: 0;
+}
+
+@media (max-height: 480px) {
+  body .site-header { position: relative; }
+  html { scroll-padding-top: 8px; }
+  body .mobile-purchase { display: none; }
+  html:has(.mobile-purchase) { scroll-padding-bottom: 0; }
+}
+.site-header-wordmark { overflow-wrap: anywhere; }
+
+:is(.guide, .legal-page, .manual-content) a {
+  text-decoration-color: var(--tertiary);
+  text-underline-offset: .2em;
 }

@@ -54,26 +54,19 @@
 
 .landing-eyebrow {
   margin: 0;
+}
 
-  color: var(--text);
-
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-align: center;
-  text-transform: uppercase;
+.landing-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  margin: 0;
+  font: inherit;
 }
 
 .landing-product-name {
   margin: 0.4rem 0 0;
-
-  color: var(--text);
-
-  font-size: clamp(2.52rem, 10.08vw, 3.36rem);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-align: center;
-  text-transform: uppercase;
 }
 
 .landing-subtitle {
@@ -139,9 +132,8 @@
 .landing-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: var(--space-16);
-  --content-max: 700px;
+  --content-max: var(--prose-width);
 }
 
 .landing-tagline {
@@ -221,40 +213,4 @@
   .landing-tagline {
     letter-spacing: 0.18em;
   }
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin-top: 1.25rem;
-}
-
-.hero-actions .controls-simulation-link {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: .3em;
-}
-
-.hero-benefit { display: none; }
-
-@media (max-width: 900px) {
-  .hero-benefit {
-    display: block;
-    max-width: 24rem;
-    margin: 1rem 0 0;
-    line-height: 1.45;
-    text-align: center;
-  }
-  .hero-actions { margin-top: 1rem; }
-  .hero-actions .shop-action { flex-basis: 100%; }
-}
-
-@media (max-width: 360px) {
-  .landing-product-name { font-size: 11vw; }
 }

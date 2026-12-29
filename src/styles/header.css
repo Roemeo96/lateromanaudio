@@ -123,12 +123,6 @@
   transform-origin: left;
 }
 
-.site-header-navigation a:focus-visible,
-.site-header-brand:focus-visible {
-  outline: 1px solid var(--text);
-  outline-offset: 0.4rem;
-}
-
 .site-header-cart {
   position: relative;
 
@@ -169,11 +163,8 @@
   flex: 0 0 auto;
 }
 
-.site-header-cart:hover,
-.site-header-cart:focus-visible {
-  color: var(--text);
-}
-
+.site-header-navigation a:focus-visible,
+.site-header-brand:focus-visible,
 .site-header-cart:focus-visible {
   outline: 1px solid var(--text);
   outline-offset: 0.4rem;
@@ -208,6 +199,8 @@
   transition: color 180ms ease;
 }
 
+.site-header-cart:hover,
+.site-header-cart:focus-visible,
 .site-header-menu-toggle:hover,
 .site-header-menu-toggle:focus-visible {
   color: var(--text);
@@ -252,6 +245,8 @@
 
     padding-block: 1rem;
   }
+
+
 
   .site-header.has-mobile-menu
   .site-header-menu-toggle {

@@ -45,7 +45,7 @@
   transition: transform 220ms ease;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .pedal-main-image-button:hover .pedal-showcase-image { transform: scale(1.025); }
 }
 
@@ -177,7 +177,7 @@
   grid-template-columns: 44px 2.5rem 44px;
   height: 3.25rem;
   border-radius: 0;
-  border: 1px solid rgb(var(--text-rgb) / 28%);
+  border: 1px solid rgb(var(--text-rgb) / 55%);
 }
 
 .quantity-adjust {

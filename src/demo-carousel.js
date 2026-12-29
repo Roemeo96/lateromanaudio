@@ -66,17 +66,29 @@ export function initializeDemoCarousel() {
   function select(index) {
     if (index < 0 || index >= slides.length) return;
     if (index !== active) slides[active].querySelector('video')?.pause();
+    const focused = document.activeElement;
+    const atBoundary = (focused === previous && index === 0)
+      || (focused === next && index === slides.length - 1);
+    if (!atBoundary && index !== active && (focused === previous || focused === next)) {
+      carousel.querySelector('[role="status"]').textContent =
+        "Demo " + (index + 1) + " of " + slides.length + ". " + captions[index].querySelector("h3").textContent;
+    }
     active = index;
 
     slides.forEach((slide, i) => {
       slide.classList.toggle('is-before', i < index);
       slide.inert = i !== index;
       captions[i].inert = i !== index;
+      thumbnails[i].tabIndex = i === index ? 0 : -1;
+      indicators[i].tabIndex = i === index ? 0 : -1;
       thumbnails[i].setAttribute('aria-pressed', String(i === index));
       indicators[i].setAttribute('aria-pressed', String(i === index));
     });
     previous.disabled = index === 0;
     next.disabled = index === slides.length - 1;
+    if (atBoundary) {
+      thumbnails[index].focus({ preventScroll: true });
+    }
     revealThumbnail(true);
   }
 
